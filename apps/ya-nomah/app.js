@@ -16,7 +16,9 @@
     ocrPages: null,  // pages for searchable PDF export
     zipOp: 'pack',   // pack | unpack
     zipFiles: [],    // File[] for pack
-    zipEntries: []   // extracted entries for unpack
+    zipEntries: [],  // extracted entries for unpack
+    zipLevel: 55,    // 0..100 potenciómetro de compresión
+    zipSmart: true   // optimizar imágenes y PDFs dentro del ZIP
   };
 
   let uidCounter = 1;
@@ -262,6 +264,10 @@
         ? `<span class="pm-tech-italic">${escapeHtml(item.result.note)}</span>`
         : '';
 
+      const heavyVideoHtml = (item.category === 'video' && item.file.size > 400 * 1048576 && item.status !== 'done')
+        ? '<span class="yn-heavy-hint">Video pesado · lectura directa desde disco (WORKERFS). Recomendado: «Ultra liviano» o extraer MP3.</span>'
+        : '';
+
       const selectHtml = item.targets.length
         ? `<select class="yn-select yn-item-select" data-id="${item.id}" aria-label="Formato destino para ${escapeHtml(item.file.name)}">
             ${item.targets.map((t) => `<option value="${t}" ${t === item.target ? 'selected' : ''}>${t.toUpperCase()} — ${escapeHtml(E.TARGET_LABELS[t] || t)}</option>`).join('')}
@@ -290,6 +296,7 @@
               ${statusTag}
               ${noteHtml}
             </div>
+            ${heavyVideoHtml}
           </div>
           <div class="yn-file-target">
             <span class="yn-arrow-badge" aria-hidden="true">→</span>
@@ -410,27 +417,19 @@
   async function downloadAllConvertedZip() {
     const done = state.queue.filter((i) => i.status === 'done' && i.result);
     if (!done.length) return;
-    loaderShow('Armando paquete ZIP...', 20);
+    loaderShow('Armando paquete ZIP optimizado...', 14);
     try {
-      const JSZip = await E.ensureJsZip();
-      const zip = new JSZip();
-      const usedNames = new Map();
-      for (const item of done) {
-        let name = item.result.filename;
-        if (usedNames.has(name)) {
-          const count = usedNames.get(name) + 1;
-          usedNames.set(name, count);
-          const ext = E.getExt(name);
-          name = `${E.getBaseName(name)}-${count}.${ext}`;
-        } else {
-          usedNames.set(name, 1);
-        }
-        zip.file(name, item.result.blob);
-      }
-      const blob = await zip.generateAsync({ type: 'blob' }, (m) => loaderProgress(Math.round(20 + m.percent * 0.78), 'Empaquetando...'));
+      const files = done.map((item) => new File([item.result.blob], item.result.filename, { type: item.result.blob.type }));
+      const res = await E.packZip(files, 'convertidos-ya-nomah.zip', {
+        level: state.zipLevel,
+        smartOptimize: state.zipSmart
+      }, (p, m) => loaderProgress(p, m));
       loaderFinish(700);
-      triggerDownload(blob, 'convertidos-ya-nomah.zip');
-      showToast('ZIP descargado con todos tus archivos.');
+      triggerDownload(res.blob, res.filename);
+      const savedText = res.savedPct > 0
+        ? ` (${E.formatBytes(res.inputBytes)} → ${E.formatBytes(res.outputBytes)} · -${res.savedPct}%)`
+        : ` (${E.formatBytes(res.outputBytes)})`;
+      showToast(`ZIP descargado${savedText}`, 3800);
     } catch (err) {
       loaderHide();
       showToast('Error al crear ZIP: ' + err.message, 4000);
@@ -591,7 +590,142 @@
     notifyIframeHeight();
   }
 
-  /* ---------- CAJA ZIP ---------- */
+  /* ---------- CAJA ZIP + POTENCIÓMETRO DE COMPRESIÓN ---------- */
+  function setZipCompression(level, smart) {
+    const lvl = Math.max(0, Math.min(100, Math.round(Number(level))));
+    state.zipLevel = Number.isFinite(lvl) ? lvl : 55;
+    if (typeof smart === 'boolean') state.zipSmart = smart;
+
+    const profile = E.describeZipProfile(state.zipLevel, state.zipSmart);
+    const angle = -135 + (state.zipLevel / 100) * 270;
+    const arcLen = ((state.zipLevel / 100) * 197.92).toFixed(2);
+
+    const dial = $('zipKnobDial');
+    const arc = $('zipKnobArc');
+    const knob = $('zipKnob');
+    const readout = $('zipKnobReadout');
+    const badge = $('zipZoneBadge');
+    const detail = $('lblZipProfileDetail');
+    const batchRange = $('rngBatchZipLevel');
+    const batchPct = $('lblBatchZipPct');
+    const chkSmart = $('chkZipSmart');
+
+    if (dial) dial.setAttribute('transform', `rotate(${angle.toFixed(1)} 60 60)`);
+    if (arc) {
+      arc.setAttribute('stroke-dasharray', `${arcLen} 263.89`);
+      arc.setAttribute('stroke', profile.color);
+    }
+    if (readout) readout.textContent = `${state.zipLevel}%`;
+    if (knob) {
+      knob.setAttribute('aria-valuenow', String(state.zipLevel));
+      knob.setAttribute('aria-valuetext', `${state.zipLevel}%, ${profile.zone}`);
+    }
+    if (badge) {
+      badge.textContent = profile.zone;
+      badge.style.background = profile.color;
+      badge.style.color = (profile.color === '#C92325' || profile.color === '#FF5A1F') ? '#FFFFFF' : '#1F2536';
+    }
+    if (detail) detail.textContent = profile.detail;
+    if (batchRange && Number(batchRange.value) !== state.zipLevel) batchRange.value = String(state.zipLevel);
+    if (batchPct) batchPct.textContent = `${state.zipLevel}%`;
+    if (chkSmart && chkSmart.checked !== state.zipSmart) chkSmart.checked = state.zipSmart;
+
+    document.querySelectorAll('[data-zip-preset]').forEach((btn) => {
+      const targetVal = Number(btn.dataset.zipPreset);
+      btn.classList.toggle('is-active', Math.abs(targetVal - state.zipLevel) <= 10);
+    });
+  }
+
+  function bindZipKnob() {
+    const knob = $('zipKnob');
+    if (!knob) return;
+
+    let dragging = false;
+    let startY = 0;
+    let startX = 0;
+    let startVal = state.zipLevel;
+
+    knob.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startY = e.clientY;
+      startX = e.clientX;
+      startVal = state.zipLevel;
+      knob.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    knob.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const delta = (startY - e.clientY) + (e.clientX - startX) * 0.6;
+      setZipCompression(startVal + Math.round(delta * 0.65));
+    });
+
+    const stopDrag = () => { dragging = false; };
+    knob.addEventListener('pointerup', stopDrag);
+    knob.addEventListener('pointercancel', stopDrag);
+
+    knob.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 5 : -5;
+      setZipCompression(state.zipLevel + step);
+    }, { passive: false });
+
+    knob.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setZipCompression(state.zipLevel + 5); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setZipCompression(state.zipLevel - 5); }
+      else if (e.key === 'Home') { e.preventDefault(); setZipCompression(0); }
+      else if (e.key === 'End') { e.preventDefault(); setZipCompression(100); }
+    });
+
+    document.querySelectorAll('[data-zip-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => setZipCompression(Number(btn.dataset.zipPreset)));
+    });
+
+    $('chkZipSmart').addEventListener('change', (e) => {
+      setZipCompression(state.zipLevel, e.target.checked);
+    });
+
+    $('rngBatchZipLevel').addEventListener('input', (e) => {
+      setZipCompression(Number(e.target.value));
+    });
+  }
+
+  async function loadDemoZipFiles() {
+    setMode('zip');
+    setZipOp('pack');
+    const makeSampleImg = async (name, bg, title) => {
+      const c = document.createElement('canvas');
+      c.width = 1600; c.height = 1000;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 1600, 1000);
+      g.addColorStop(0, bg);
+      g.addColorStop(1, '#1F2536');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1600, 1000);
+      for (let i = 0; i < 160; i++) {
+        ctx.fillStyle = `rgba(255,255,255,${(i % 7) * 0.04})`;
+        ctx.fillRect((i * 97) % 1540, (i * 61) % 940, 80, 80);
+      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 58px system-ui, sans-serif';
+      ctx.fillText(title, 90, 510);
+      const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+      return new File([blob], name, { type: 'image/png' });
+    };
+
+    const [img1, img2] = await Promise.all([
+      makeSampleImg('foto-obra-plano-01.png', '#38BDF8', 'PLANO OBRA 01 · 1600x1000'),
+      makeSampleImg('foto-obra-plano-02.png', '#FF5A1F', 'AVANCE TERRENO 02 · 1600x1000')
+    ]);
+    const txtLines = Array.from({ length: 400 }, (_, i) => `Partida ${i + 1},Hormigon H30 / Fierro A630-420H,m3,${(i + 1) * 1.25},89500`).join('\n');
+    const csvFile = new File(['Item,Descripcion,Unidad,Cantidad,Precio\n' + txtLines], 'cubicacion-completa.csv', { type: 'text/csv' });
+
+    state.zipFiles.push(img1, img2, csvFile);
+    $('zipSavingsBanner').classList.add('is-hidden');
+    renderZipPanel();
+    showToast('3 archivos de prueba cargados. Gira el potenciómetro y crea tu ZIP.');
+  }
+
   function setZipOp(op) {
     state.zipOp = op;
     document.querySelectorAll('[data-zip-op]').forEach((btn) => {
@@ -600,6 +734,8 @@
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     $('zipPackFooter').classList.toggle('is-hidden', op !== 'pack');
+    const consoleEl = $('zipKnobConsole');
+    if (consoleEl) consoleEl.classList.toggle('is-hidden', op !== 'pack');
     if (state.mode === 'zip') setMode('zip');
     renderZipPanel();
   }
@@ -952,22 +1088,39 @@
     $('btnZipClear').addEventListener('click', () => {
       state.zipFiles = [];
       state.zipEntries = [];
+      $('zipSavingsBanner').classList.add('is-hidden');
       renderZipPanel();
     });
 
+    $('btnDemoZip').addEventListener('click', loadDemoZipFiles);
+
     $('btnZipCreate').addEventListener('click', async () => {
       if (!state.zipFiles.length) return;
-      loaderShow('Comprimiendo archivos en ZIP...', 15);
+      loaderShow('Optimizando y comprimiendo ZIP...', 10);
       try {
-        const res = await E.packZip(state.zipFiles, $('inpZipName').value, (p, m) => loaderProgress(p, m));
+        const res = await E.packZip(state.zipFiles, $('inpZipName').value, {
+          level: state.zipLevel,
+          smartOptimize: state.zipSmart
+        }, (p, m) => loaderProgress(p, m));
         loaderFinish(700);
         triggerDownload(res.blob, res.filename);
-        showToast(`¡ZIP creado! ${res.filename}`);
+        const banner = $('zipSavingsBanner');
+        const diffMsg = res.savedPct > 0
+          ? `Ahorro real: ${E.formatBytes(res.inputBytes)} → ${E.formatBytes(res.outputBytes)} (-${res.savedPct}% menos peso · DEFLATE ${res.deflateLevel}${res.optimizedCount ? ` · ${res.optimizedCount} optimizado(s)` : ''})`
+          : `ZIP generado: ${E.formatBytes(res.outputBytes)} (DEFLATE ${res.deflateLevel})`;
+        if (banner) {
+          banner.textContent = diffMsg;
+          banner.classList.remove('is-hidden');
+        }
+        showToast(`¡ZIP listo! ${diffMsg}`, 4200);
       } catch (err) {
         loaderHide();
         showToast('Error al crear ZIP: ' + err.message, 4000);
       }
+      notifyIframeHeight();
     });
+
+    bindZipKnob();
 
     // ResizeObserver para incrustación limpia en Blogger
     if (window.ResizeObserver) {
@@ -977,6 +1130,7 @@
 
   function init() {
     bindEvents();
+    setZipCompression(55, true);
     setMode('convert');
     setPdfOp('merge');
     notifyIframeHeight();

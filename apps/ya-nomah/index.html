@@ -212,6 +212,10 @@
             <span class="pm-tech-italic" id="doneDetail">Tus archivos quedaron listos sin salir de tu equipo.</span>
           </div>
           <div class="yn-done-actions">
+            <div class="yn-mini-zip-ctrl">
+              <label for="rngBatchZipLevel" class="yn-opt-label">Compresión ZIP: <strong id="lblBatchZipPct">55%</strong></label>
+              <input type="range" id="rngBatchZipLevel" min="0" max="100" value="55" />
+            </div>
             <button type="button" class="pm-btn yn-btn-green" id="btnDownloadAllZip">
               <svg class="yn-ico yn-ico-dl" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Descargar todo en ZIP</span>
@@ -444,6 +448,76 @@
             <div class="yn-pill-tabs" role="tablist" aria-label="Acción ZIP">
               <button type="button" class="yn-pill-tab is-active" data-zip-op="pack" role="tab" aria-selected="true">Crear ZIP</button>
               <button type="button" class="yn-pill-tab" data-zip-op="unpack" role="tab" aria-selected="false">Abrir / Extraer ZIP</button>
+              <button type="button" class="yn-chip-btn" id="btnDemoZip" title="Cargar 3 archivos de prueba para probar el potenciómetro ZIP">Demo ZIP</button>
+            </div>
+          </div>
+
+          <!-- Potenciómetro rotatorio de compresión ZIP -->
+          <div class="yn-knob-console" id="zipKnobConsole">
+            <div class="yn-knob-stage">
+              <div
+                class="yn-knob"
+                id="zipKnob"
+                role="slider"
+                tabindex="0"
+                aria-label="Potenciómetro de compresión ZIP"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="55"
+                aria-valuetext="55%, Equilibrado"
+                title="Arrastra arriba/abajo, gira la rueda del mouse o usa las flechas"
+              >
+                <svg class="yn-knob-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <!-- Marcas de escala alrededor del dial -->
+                  <g class="yn-knob-ticks" stroke="#1F2536" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(-135 60 60)" />
+                    <line x1="60" y1="8" x2="60" y2="13" transform="rotate(-108 60 60)" opacity="0.5" />
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(-81 60 60)" />
+                    <line x1="60" y1="8" x2="60" y2="13" transform="rotate(-54 60 60)" opacity="0.5" />
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(-27 60 60)" />
+                    <line x1="60" y1="6" x2="60" y2="14" transform="rotate(0 60 60)" />
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(27 60 60)" />
+                    <line x1="60" y1="8" x2="60" y2="13" transform="rotate(54 60 60)" opacity="0.5" />
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(81 60 60)" />
+                    <line x1="60" y1="8" x2="60" y2="13" transform="rotate(108 60 60)" opacity="0.5" />
+                    <line x1="60" y1="7" x2="60" y2="14" transform="rotate(135 60 60)" />
+                  </g>
+                  <!-- Arco base (270 grados, radio 42 => circunferencia 263.89, arco 270° = 197.92) -->
+                  <circle class="yn-knob-track" cx="60" cy="60" r="42" fill="none" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round" stroke-dasharray="197.92 263.89" transform="rotate(135 60 60)" />
+                  <circle id="zipKnobArc" class="yn-knob-arc" cx="60" cy="60" r="42" fill="none" stroke="#22C55E" stroke-width="8" stroke-linecap="round" stroke-dasharray="108.85 263.89" transform="rotate(135 60 60)" />
+                  <!-- Sombra y perilla central -->
+                  <circle cx="62" cy="63" r="30" fill="#1F2536" />
+                  <g id="zipKnobDial" transform="rotate(13.5 60 60)">
+                    <circle cx="60" cy="60" r="30" fill="#FFF8EE" stroke="#1F2536" stroke-width="3" />
+                    <circle cx="60" cy="60" r="22" fill="#FFFFFF" stroke="#1F2536" stroke-width="1.6" stroke-dasharray="3 3" />
+                    <line x1="60" y1="33" x2="60" y2="45" stroke="#C92325" stroke-width="4.5" stroke-linecap="round" />
+                  </g>
+                </svg>
+                <span class="yn-knob-readout" id="zipKnobReadout">55%</span>
+              </div>
+              <span class="pm-tech-italic yn-knob-hint">Gira o arrastra</span>
+            </div>
+
+            <div class="yn-knob-info">
+              <div class="yn-knob-head">
+                <strong class="yn-knob-title">Potenciómetro de compresión</strong>
+                <span class="yn-status-tag" id="zipZoneBadge" style="background:#22C55E;color:#1F2536;">Equilibrado</span>
+              </div>
+              <p class="pm-tech-italic yn-knob-detail" id="lblZipProfileDetail">DEFLATE 5 · Fotos optimizadas (80%, máx. 2560 px)</p>
+
+              <div class="yn-knob-presets" role="group" aria-label="Niveles rápidos de compresión ZIP">
+                <button type="button" class="yn-preset-chip" data-zip-preset="15">Intacto 15%</button>
+                <button type="button" class="yn-preset-chip is-active" data-zip-preset="45">Equilibrado 45%</button>
+                <button type="button" class="yn-preset-chip" data-zip-preset="75">Fuerte 75%</button>
+                <button type="button" class="yn-preset-chip" data-zip-preset="95">Máximo 95%</button>
+              </div>
+
+              <label class="yn-check yn-knob-check">
+                <input type="checkbox" id="chkZipSmart" checked />
+                <span>Optimizar fotos y PDFs adentro (baja mucho más el peso real)</span>
+              </label>
+
+              <div class="yn-zip-savings is-hidden" id="zipSavingsBanner" role="status"></div>
             </div>
           </div>
 

@@ -1170,56 +1170,123 @@
     throw new Error('Formato de documento no soportado: ' + target);
   }
 
-  /* ---------- AUDIO Y VIDEO (FFMPEG WASM SINGLE-THREAD) ---------- */
+  /* ---------- AUDIO Y VIDEO (FFMPEG WASM SINGLE-THREAD + WORKERFS) ---------- */
   async function convertMediaFile(file, target, options = {}, onProgress) {
     const ff = await ensureFFmpeg(onProgress);
     const inExt = getExt(file.name) || 'bin';
     const base = getBaseName(file.name);
-    const inName = `input.${inExt}`;
-    const outName = `output.${target}`;
+    const sizeMB = file.size / 1048576;
+    const outName = `output_${Date.now()}.${target}`;
     const preset = options.videoPreset || 'balanced';
+    const isVideoTarget = target === 'mp4' || target === 'webm' || target === 'gif';
+    const isAudioTarget = !isVideoTarget;
 
+    let lastLog = '';
+    const logHandler = ({ message }) => {
+      if (message) lastLog = String(message);
+    };
     const progressHandler = ({ progress }) => {
-      if (onProgress && Number.isFinite(progress)) {
+      if (onProgress && Number.isFinite(progress) && progress >= 0 && progress <= 1) {
         const pct = Math.min(95, Math.max(20, Math.round(20 + progress * 75)));
         onProgress(pct, `Procesando multimedia (${Math.round(progress * 100)}%)...`);
       }
     };
+    ff.on('log', logHandler);
     ff.on('progress', progressHandler);
 
-    try {
-      if (onProgress) onProgress(22, 'Cargando archivo en FFmpeg...');
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      await ff.writeFile(inName, bytes);
+    const mountDir = `/yn_in_${Date.now()}`;
+    let mounted = false;
+    let fallbackInName = '';
 
-      let args = ['-i', inName];
-      if (target === 'mp4') {
-        const crf = preset === 'small' ? '30' : (preset === 'high' ? '20' : '25');
-        args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', outName);
-      } else if (target === 'webm') {
-        const crf = preset === 'small' ? '38' : (preset === 'high' ? '26' : '32');
-        args.push('-c:v', 'libvpx', '-crf', crf, '-b:v', '1M', '-c:a', 'libvorbis', outName);
-      } else if (target === 'gif') {
-        const width = preset === 'small' ? 360 : (preset === 'high' ? 640 : 480);
-        const fps = preset === 'small' ? 10 : 12;
-        args.push('-vf', `fps=${fps},scale=${width}:-1:flags=lanczos`, '-loop', '0', outName);
-      } else if (target === 'mp3') {
-        const br = preset === 'small' ? '128k' : (preset === 'high' ? '320k' : '192k');
-        args.push('-vn', '-c:a', 'libmp3lame', '-b:a', br, outName);
-      } else if (target === 'wav') {
-        args.push('-vn', '-c:a', 'pcm_s16le', outName);
-      } else if (target === 'ogg') {
-        args.push('-vn', '-c:a', 'libvorbis', '-q:a', '4', outName);
-      } else if (target === 'm4a') {
-        args.push('-vn', '-c:a', 'aac', '-b:a', '192k', outName);
-      } else if (target === 'flac') {
-        args.push('-vn', '-c:a', 'flac', outName);
-      } else {
-        args.push(outName);
+    try {
+      let inputPath = '';
+      if (onProgress) onProgress(18, 'Montando archivo directo desde disco (sin llenar RAM)...');
+
+      // 1) Montar directo con WORKERFS para soportar archivos de varios GB sin copiar a RAM
+      try {
+        await ff.createDir(mountDir);
+        await ff.mount('WORKERFS', { files: [file] }, mountDir);
+        mounted = true;
+        inputPath = `${mountDir}/${file.name}`;
+      } catch (mountErr) {
+        // Fallback a MEMFS solo para archivos moderados (< 250 MB)
+        if (sizeMB > 250) {
+          throw new Error('Tu navegador no permitió montar este video pesado desde disco (WORKERFS). Prueba con Chrome/Edge actualizado o un archivo más liviano.');
+        }
+        fallbackInName = `input_${Date.now()}.${inExt}`;
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        await ff.writeFile(fallbackInName, bytes);
+        inputPath = fallbackInName;
       }
 
-      if (onProgress) onProgress(30, 'Convirtiendo con FFmpeg local...');
-      await ff.exec(args);
+      let note = '';
+      let exitCode = -1;
+
+      // 2) Remux ultra rápido (-c copy) para .mov/.mkv/.m4v -> .mp4 si cabe cómodo en memoria de salida (< 1,2 GB)
+      const canTryFastRemux = target === 'mp4'
+        && ['mov', 'mkv', 'm4v', 'mp4'].includes(inExt)
+        && preset !== 'small'
+        && sizeMB <= 1200;
+
+      if (canTryFastRemux) {
+        if (onProgress) onProgress(32, 'Probando cambio de contenedor rápido (sin recodificar)...');
+        exitCode = await ff.exec(['-i', inputPath, '-c', 'copy', '-movflags', '+faststart', outName]);
+        if (exitCode === 0) {
+          note = 'Cambio rápido sin pérdida de calidad (-c copy).';
+        } else {
+          try { await ff.deleteFile(outName); } catch (_) {}
+        }
+      }
+
+      // 3) Si no aplicó remux o falló (ej. ProRes / audio PCM / video > 1,2 GB), recodificar con perfil seguro
+      if (exitCode !== 0) {
+        const args = ['-i', inputPath];
+        const heavyVideo = sizeMB > 1000 && isVideoTarget;
+
+        if (target === 'mp4') {
+          if (heavyVideo) {
+            // Comprime agresivamente para que la salida quepa en el tope ~1.6 GB de WASM32
+            args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '30', '-vf', "scale='min(1280,iw)':-2", '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', outName);
+            note = 'Video pesado optimizado a máx. 720p/1280px para caber en la RAM del navegador.';
+          } else {
+            const crf = preset === 'small' ? '30' : (preset === 'high' ? '21' : '25');
+            const vf = preset === 'small' ? ['-vf', "scale='min(1280,iw)':-2"] : [];
+            args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-crf', crf, ...vf, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', preset === 'small' ? '96k' : '128k', '-movflags', '+faststart', outName);
+          }
+        } else if (target === 'webm') {
+          const crf = (preset === 'small' || heavyVideo) ? '38' : (preset === 'high' ? '26' : '32');
+          const vf = (preset === 'small' || heavyVideo) ? ['-vf', "scale='min(1280,iw)':-2"] : [];
+          args.push('-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '4', '-crf', crf, '-b:v', '1M', ...vf, '-c:a', 'libvorbis', outName);
+        } else if (target === 'gif') {
+          const width = preset === 'small' ? 360 : (preset === 'high' ? 640 : 480);
+          const fps = preset === 'small' ? 10 : 12;
+          args.push('-vf', `fps=${fps},scale=${width}:-1:flags=lanczos`, '-loop', '0', outName);
+        } else if (target === 'mp3') {
+          const br = preset === 'small' ? '128k' : (preset === 'high' ? '320k' : '192k');
+          args.push('-vn', '-c:a', 'libmp3lame', '-b:a', br, outName);
+        } else if (target === 'wav') {
+          args.push('-vn', '-c:a', 'pcm_s16le', outName);
+        } else if (target === 'ogg') {
+          args.push('-vn', '-c:a', 'libvorbis', '-q:a', '4', outName);
+        } else if (target === 'm4a') {
+          args.push('-vn', '-c:a', 'aac', '-b:a', '192k', outName);
+        } else if (target === 'flac') {
+          args.push('-vn', '-c:a', 'flac', outName);
+        } else {
+          args.push(outName);
+        }
+
+        if (onProgress) {
+          onProgress(28, heavyVideo
+            ? 'Comprimiendo video pesado directo desde disco (puede tardar varios minutos)...'
+            : (isAudioTarget ? 'Extrayendo audio directo desde disco...' : 'Convirtiendo con FFmpeg local...'));
+        }
+        exitCode = await ff.exec(args);
+      }
+
+      if (exitCode !== 0) {
+        throw new Error('FFmpeg no pudo completar la conversión (' + (lastLog.slice(-110) || 'código ' + exitCode) + ').');
+      }
 
       const outData = await ff.readFile(outName);
       const mimeMap = {
@@ -1232,27 +1299,191 @@
         m4a: 'audio/mp4',
         flac: 'audio/flac'
       };
-      return { blob: new Blob([outData.buffer], { type: mimeMap[target] || 'application/octet-stream' }), filename: `${base}.${target}` };
+      const outBlob = new Blob([outData.buffer], { type: mimeMap[target] || 'application/octet-stream' });
+      const savedPct = Math.round((1 - outBlob.size / Math.max(1, file.size)) * 100);
+      if (!note && savedPct > 15) {
+        note = `Reducido ${savedPct}% (${formatBytes(file.size)} → ${formatBytes(outBlob.size)})`;
+      }
+      return { blob: outBlob, filename: `${base}.${target}`, note };
+    } catch (err) {
+      const msg = (err && err.message) ? err.message : String(err);
+      if (/memory|oom|allocation|bounds|abort|rangeerror/i.test(msg) || sizeMB > 1400) {
+        throw new Error('Este archivo excede la memoria disponible del navegador (~1,5 GB de salida). Prueba elegir «Ultra liviano» en Ajustes, extraer solo el audio (MP3/WAV) o dividir el video antes.');
+      }
+      throw err;
     } finally {
+      ff.off('log', logHandler);
       ff.off('progress', progressHandler);
-      try { await ff.deleteFile(inName); } catch (_) {}
+      if (mounted) {
+        try { await ff.unmount(mountDir); } catch (_) {}
+        try { await ff.deleteDir(mountDir); } catch (_) {}
+      }
+      if (fallbackInName) {
+        try { await ff.deleteFile(fallbackInName); } catch (_) {}
+      }
       try { await ff.deleteFile(outName); } catch (_) {}
     }
   }
 
-  /* ---------- CAJA ZIP ---------- */
-  async function packZip(files, zipName, onProgress) {
+  /* ---------- CAJA ZIP CON COMPRESIÓN REGULABLE POR POTENCIÓMETRO ---------- */
+  function describeZipProfile(level = 55, smartOptimize = true) {
+    const lvl = Math.max(0, Math.min(100, Math.round(Number(level) || 0)));
+    const deflateLevel = Math.max(1, Math.min(9, Math.round(1 + (lvl / 100) * 8)));
+
+    if (!smartOptimize || lvl <= 25) {
+      return {
+        level: lvl,
+        deflateLevel,
+        zone: lvl <= 25 ? 'Rápido · Sin pérdida' : 'Solo DEFLATE (intacto)',
+        color: '#38BDF8',
+        detail: `DEFLATE nivel ${deflateLevel} · Archivos 100% originales sin tocar`,
+        imgQuality: 1,
+        imgMaxDim: 0,
+        pdfLevel: null
+      };
+    }
+    if (lvl <= 55) {
+      const t = (lvl - 26) / 29;
+      return {
+        level: lvl,
+        deflateLevel,
+        zone: 'Equilibrado',
+        color: '#22C55E',
+        detail: `DEFLATE ${deflateLevel} · Fotos optimizadas (${Math.round((0.88 - t * 0.08) * 100)}%, máx. 2560 px)`,
+        imgQuality: Number((0.88 - t * 0.08).toFixed(2)),
+        imgMaxDim: 2560,
+        pdfLevel: null
+      };
+    }
+    if (lvl <= 80) {
+      const t = (lvl - 56) / 24;
+      return {
+        level: lvl,
+        deflateLevel,
+        zone: 'Ahorro fuerte',
+        color: '#FF5A1F',
+        detail: `DEFLATE ${deflateLevel} · Fotos (${Math.round((0.76 - t * 0.12) * 100)}%, máx. 1600 px) + PDFs 120 DPI`,
+        imgQuality: Number((0.76 - t * 0.12).toFixed(2)),
+        imgMaxDim: 1600,
+        pdfLevel: 'medium'
+      };
+    }
+    const t = (lvl - 81) / 19;
+    return {
+      level: lvl,
+      deflateLevel,
+      zone: 'Ultra liviano',
+      color: '#C92325',
+      detail: `DEFLATE ${deflateLevel} · Fotos livianas (${Math.round((0.60 - t * 0.16) * 100)}%, máx. 1080 px) + PDFs 96 DPI`,
+      imgQuality: Number((0.60 - t * 0.16).toFixed(2)),
+      imgMaxDim: 1080,
+      pdfLevel: 'strong'
+    };
+  }
+
+  async function optimizeFileForZip(file, profile, onProgress) {
+    const ext = getExt(file.name);
+    const cat = detectCategory(file);
+    const base = getBaseName(file.name);
+
+    // 1) Optimización inteligente de imágenes (evita SVG, GIF animado e ICO)
+    if (cat === 'image' && !['svg', 'gif', 'ico'].includes(ext) && profile.imgMaxDim > 0) {
+      try {
+        const isJpgLike = ['jpg', 'jpeg', 'jfif', 'bmp', 'heic', 'heif'].includes(ext);
+        const canvas = await decodeImageToCanvas(file, {
+          maxSize: profile.imgMaxDim,
+          fillWhite: isJpgLike
+        });
+        // Para PNGs y WebPs usamos WebP si reduce bastante (conserva transparencia); para JPG/HEIC/BMP usamos JPEG
+        const outMime = isJpgLike ? 'image/jpeg' : 'image/webp';
+        const outExt = isJpgLike ? 'jpg' : 'webp';
+        const cand = await canvasToBlobSafe(canvas, outMime, profile.imgQuality);
+        if (cand && cand.size < file.size * 0.94) {
+          return {
+            blob: cand,
+            name: ext === outExt || (ext === 'jpeg' && outExt === 'jpg') ? file.name : `${base}.${outExt}`,
+            optimized: true
+          };
+        }
+      } catch (_) {
+        // Si falla decodificar, se guarda el original sin problema
+      }
+    }
+
+    // 2) Optimización inteligente de PDFs cuando el potenciómetro está en ahorro fuerte / ultra liviano
+    if (cat === 'pdf' && profile.pdfLevel) {
+      try {
+        const res = await compressPdf(file, profile.pdfLevel, onProgress);
+        if (res && res.blob && res.blob.size < file.size * 0.92) {
+          return { blob: res.blob, name: file.name, optimized: true };
+        }
+      } catch (_) {
+        // Mantiene PDF original si no se pudo recomprimir
+      }
+    }
+
+    return { blob: file, name: file.name, optimized: false };
+  }
+
+  async function packZip(files, zipName, zipOpts = {}, onProgress) {
     const JSZip = await ensureJsZip();
     const zip = new JSZip();
+    const profile = describeZipProfile(zipOpts.level ?? 55, zipOpts.smartOptimize !== false);
+    const totalInputBytes = files.reduce((acc, f) => acc + (f.size || 0), 0);
+    const usedNames = new Map();
+    let optimizedCount = 0;
+
     for (let i = 0; i < files.length; i++) {
-      if (onProgress) onProgress(Math.round(((i + 0.5) / files.length) * 50), `Agregando ${files[i].name}...`);
-      zip.file(files[i].name, files[i]);
+      const f = files[i];
+      const basePct = Math.round((i / Math.max(1, files.length)) * 55);
+      const span = 55 / Math.max(1, files.length);
+      if (onProgress) onProgress(basePct + 2, `Optimizando ${f.name} (${i + 1}/${files.length})...`);
+
+      let entryBlob = f;
+      let entryName = f.name || `archivo-${i + 1}`;
+      if (zipOpts.smartOptimize !== false && profile.level >= 26) {
+        const opt = await optimizeFileForZip(f, profile, (subPct, msg) => {
+          if (onProgress) onProgress(Math.round(basePct + (subPct / 100) * span), msg);
+        });
+        entryBlob = opt.blob;
+        entryName = opt.name;
+        if (opt.optimized) optimizedCount++;
+      }
+
+      if (usedNames.has(entryName)) {
+        const count = usedNames.get(entryName) + 1;
+        usedNames.set(entryName, count);
+        const e = getExt(entryName);
+        entryName = e ? `${getBaseName(entryName)}-${count}.${e}` : `${entryName}-${count}`;
+      } else {
+        usedNames.set(entryName, 1);
+      }
+
+      zip.file(entryName, entryBlob, {
+        compression: 'DEFLATE',
+        compressionOptions: { level: profile.deflateLevel }
+      });
     }
-    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }, (meta) => {
-      if (onProgress) onProgress(Math.round(50 + meta.percent * 0.48), `Comprimiendo ZIP (${Math.round(meta.percent)}%)...`);
+
+    const blob = await zip.generateAsync({
+      type: 'blob',
+      compression: 'DEFLATE',
+      compressionOptions: { level: profile.deflateLevel }
+    }, (meta) => {
+      if (onProgress) onProgress(Math.round(58 + meta.percent * 0.40), `Comprimiendo ZIP (DEFLATE ${profile.deflateLevel} · ${Math.round(meta.percent)}%)...`);
     });
+
     const cleanName = (zipName || 'paquete-ya-nomah.zip').replace(/\.zip$/i, '') + '.zip';
-    return { blob, filename: cleanName };
+    const savedPct = Math.round((1 - blob.size / Math.max(1, totalInputBytes)) * 100);
+    return {
+      blob,
+      filename: cleanName,
+      inputBytes: totalInputBytes,
+      outputBytes: blob.size,
+      savedPct,
+      optimizedCount,
+      deflateLevel: profile.deflateLevel
+    };
   }
 
   async function inspectZip(file) {
@@ -1305,6 +1536,7 @@
     runOcrSingleFile,
     buildSearchablePdfFromPages,
     createDocxFromText,
+    describeZipProfile,
     packZip,
     inspectZip,
     ensureJsZip
