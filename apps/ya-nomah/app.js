@@ -341,10 +341,10 @@
     } catch (err) {
       console.error(err);
       item.status = 'error';
-      item.error = err && err.message ? err.message : 'No se pudo convertir este archivo';
+      item.error = (err && err.message) ? err.message : (typeof err === 'string' && err ? err : 'No se pudo convertir este archivo');
       if (manageLoader) {
         loaderHide();
-        showToast('Error: ' + item.error, 4000);
+        showToast('Error: ' + item.error, 4500);
       }
     }
     renderConvertQueue();
@@ -397,7 +397,7 @@
       } catch (err) {
         console.error(err);
         item.status = 'error';
-        item.error = err && err.message ? err.message : 'Error al convertir';
+        item.error = (err && err.message) ? err.message : (typeof err === 'string' && err ? err : 'Error al convertir');
       }
       renderConvertQueue();
     }

@@ -18,10 +18,7 @@
     marked: 'https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js',
     jsyaml: 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js',
     tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
-    ffmpegUmd: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.min.js',
-    ffmpegWorker: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js',
-    ffmpegCoreJs: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js',
-    ffmpegCoreWasm: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm'
+    ffmpegWorkerScript: './ffmpeg-worker.js'
   };
 
   const loadedScripts = new Map();
@@ -128,25 +125,75 @@
     return global.Tesseract;
   }
 
+  class DirectFFmpegClient {
+    constructor(workerUrl) {
+      this.worker = new Worker(workerUrl);
+      this.pending = new Map();
+      this.seq = 1;
+      this.listeners = { log: new Set(), progress: new Set() };
+
+      this.worker.onmessage = (e) => {
+        const msg = e.data || {};
+        if (msg.type === 'LOG') {
+          this.listeners.log.forEach((fn) => fn({ message: msg.message }));
+          return;
+        }
+        if (msg.type === 'PROGRESS') {
+          this.listeners.progress.forEach((fn) => fn({ progress: msg.progress, time: msg.time }));
+          return;
+        }
+        if (msg.id && this.pending.has(msg.id)) {
+          const { resolve, reject } = this.pending.get(msg.id);
+          this.pending.delete(msg.id);
+          if (msg.ok) resolve(msg.data);
+          else reject(new Error(msg.error || 'Error en worker FFmpeg'));
+        }
+      };
+
+      this.worker.onerror = (ev) => {
+        const err = new Error(ev && ev.message ? ev.message : 'El worker FFmpeg se cerró inesperadamente');
+        this.pending.forEach(({ reject }) => reject(err));
+        this.pending.clear();
+      };
+    }
+
+    on(evt, fn) { if (this.listeners[evt]) this.listeners[evt].add(fn); }
+    off(evt, fn) { if (this.listeners[evt]) this.listeners[evt].delete(fn); }
+
+    _call(type, payload, transfer) {
+      return new Promise((resolve, reject) => {
+        const id = this.seq++;
+        this.pending.set(id, { resolve, reject });
+        if (transfer && transfer.length) this.worker.postMessage({ id, type, payload }, transfer);
+        else this.worker.postMessage({ id, type, payload });
+      });
+    }
+
+    load() { return this._call('LOAD'); }
+    createDir(path) { return this._call('MKDIR', { path }); }
+    mount(fsName, opts, mountDir) {
+      if (fsName === 'WORKERFS' && opts && opts.files && opts.files[0]) {
+        return this._call('MOUNT_WORKERFS', { file: opts.files[0], mountDir });
+      }
+      return Promise.reject(new Error('Tipo de montaje no soportado'));
+    }
+    unmount(path) { return this._call('UNMOUNT', { path }); }
+    deleteDir(path) { return this._call('RMDIR', { path }); }
+    writeFile(path, data) { return this._call('WRITE_FILE', { path, data }); }
+    readFile(path) { return this._call('READ_FILE', { path }); }
+    deleteFile(path) { return this._call('UNLINK', { path }); }
+    exec(args) { return this._call('EXEC', { args }); }
+  }
+
   async function ensureFFmpeg(onProgress) {
     if (ffmpegInstance) return ffmpegInstance;
     if (ffmpegLoadingPromise) return ffmpegLoadingPromise;
 
     ffmpegLoadingPromise = (async () => {
-      if (onProgress) onProgress(12, 'Descargando motor FFmpeg WASM (~31 MB, solo la 1ra vez)...');
-      await loadScript(CDN.ffmpegUmd, () => !!(global.FFmpegWASM && global.FFmpegWASM.FFmpeg));
-      const { FFmpeg } = global.FFmpegWASM;
-      const ff = new FFmpeg();
-
-      if (onProgress) onProgress(35, 'Preparando núcleo FFmpeg local...');
-      const [classWorkerURL, coreURL, wasmURL] = await Promise.all([
-        toBlobURL(CDN.ffmpegWorker, 'text/javascript'),
-        toBlobURL(CDN.ffmpegCoreJs, 'text/javascript'),
-        toBlobURL(CDN.ffmpegCoreWasm, 'application/wasm')
-      ]);
-
-      if (onProgress) onProgress(65, 'Iniciando FFmpeg en tu navegador...');
-      await ff.load({ classWorkerURL, coreURL, wasmURL });
+      if (onProgress) onProgress(14, 'Descargando motor FFmpeg WASM (~31 MB, solo la 1ra vez)...');
+      const ff = new DirectFFmpegClient(CDN.ffmpegWorkerScript);
+      if (onProgress) onProgress(42, 'Iniciando núcleo FFmpeg en tu navegador...');
+      await ff.load();
       ffmpegInstance = ff;
       markEngineLoaded('ffmpeg');
       return ff;
