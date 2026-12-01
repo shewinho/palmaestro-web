@@ -1,0 +1,9 @@
+# Archivos privados locales (Centro de Mando, vistas previas y métricas internas)
+# Nunca se suben a GitHub ni a GitHub Pages
+admin/
+config/dashboard-state.json
+
+# Basura del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

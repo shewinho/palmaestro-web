@@ -1,62 +1,151 @@
 /**
  * Pa´l Maestro — Interfaz Dinámica (Blogger + GitHub Pages)
- * Carga config/palmaestro-config.json y renderiza la Caja de Herramientas,
- * cinta de obra, stickers clickeables, contador LED de mates y nota rápida.
+ * Carga config/palmaestro-config.json y preguntas.json para renderizar:
+ * - Menú desplegable de 3 categorías + menú móvil
+ * - Spotlight diario interactivo de ¿Cachai o no? (arranque 2026-12-01)
+ * - Caja de Herramientas separada por categorías (Creadores, Chasquilla, Datazos)
+ * - Cinta de obra, stickers clickeables, contador LED de mates y nota rápida
  */
 (function () {
   const BASE_URL = window.PM_ASSETS_BASE || 'https://shewinho.github.io/palmaestro-web';
 
+  const DEFAULT_CATEGORIES = [
+    {
+      id: 'creadores',
+      title: 'Herramientas para Maestros Creadores',
+      shortTitle: 'Maestros Creadores',
+      anchor: 'creadores',
+      subtitle: 'Gráfica, subtítulos, cuadros y conversores directos en tu navegador',
+      accent: '#FF5A1F',
+      accentText: '#FFFFFF'
+    },
+    {
+      id: 'chasquilla',
+      title: 'Herramientas para Maestros Chasquilla',
+      shortTitle: 'Maestros Chasquilla',
+      anchor: 'chasquilla',
+      subtitle: 'Cortes de planchas, cubicaciones y planillas probadas en obra',
+      accent: '#38BDF8',
+      accentText: '#1F2536'
+    },
+    {
+      id: 'datazos',
+      title: 'Datazos Maestros',
+      shortTitle: 'Datazos Maestros',
+      anchor: 'datazos',
+      subtitle: 'Normativa chilena, recomendados de ferretería y lecturas de taller',
+      accent: '#FFD000',
+      accentText: '#1F2536'
+    }
+  ];
+
   const FALLBACK_CONFIG = {
+    campaignStartDate: '2026-12-01',
     instagramUrl: 'https://www.instagram.com/pal_maestro?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
     instagramHandle: '@pal_maestro',
+    tiktokUrl: 'https://www.tiktok.com/@pal_maestro',
     communityUrl: 'https://www.palmaestro.xyz/p/unete-la-comunidad.html',
     recommendedUrl: 'https://www.palmaestro.xyz/p/la-ferre-de-julio.html',
-    spotifyEmbedUrl: 'https://open.spotify.com/embed/playlist/5Q0M7po6pOm2tTCV2frJnq?utm_source=generator&theme=0',
-    spotifyVideoUrl: 'https://i.imgur.com/r1K8RJY.mp4',
-    mascotNormalUrl: 'https://i.imgur.com/UC74mKB.png',
-    mascotHoverUrl: 'https://i.imgur.com/im8u7vC.png',
+    cachaiPageUrl: 'https://www.palmaestro.xyz/p/cachaiono.html',
     marqueeItems: [
-      'BIENVENIDO AL MESÓN DIGITAL DE PA´L MAESTRO',
-      'TETERA LISTA PARA CHASQUILLEAR',
-      'DIMENSIONADOR DE TABLAS GRATIS',
-      'PLAYLIST PA´ MAESTREAR ACTUALIZADA',
-      'SÍGUENOS EN @PAL_MAESTRO'
+      'MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE',
+      'ARRANCA ¿CACHAI O NO? · PREGUNTA DEL DÍA #001 EN PORTADA',
+      'MAESTROS CREADORES · EL MESÓN GRÁFICO, PA´L SUB, PA´L CUADRO Y YA NOMÁH',
+      'MAESTROS CHASQUILLA · DIMENSIONADOR DE TABLAS Y EXCELS DE OBRA',
+      'DATAZOS MAESTROS · LA FERRE DE JULIO Y GUÍAS DE CONSTRUCCIÓN',
+      'PLAYLIST PA´ MAESTREAR EN SPOTIFY · SÍGUENOS EN @PAL_MAESTRO'
     ],
     quickNote: {
-      label: 'Nota rápida del mesón',
-      text: 'Hola maquinon@s, busquen y vean lo que quieran, se los permito. Todas las herramientas son gratuitas y pensadas para el taller o la casa.'
+      label: 'Nota del mesón',
+      text: 'Hola maquinon@s: partimos la temporada de ¿Cachai o no? con pregunta nueva todos los días. Pasa, prueba las herramientas y si echas de menos alguna, escríbenos por @pal_maestro.'
     },
     matesBaseCount: 4821,
+    categories: DEFAULT_CATEGORIES,
     tools: [
       {
-        id: 'dimensionador',
-        title: 'Dimensionador de Tablas',
-        tech: 'Planchas 1,22×2,44 m · Optimización de cortes · HTML',
-        description: 'Calcula tus cortes de madera antes de ir a la barraca y ahorra material.',
-        url: 'https://www.palmaestro.xyz/p/dimensionador.html',
-        badge: 'Activa',
-        badgeColor: '#22C55E',
+        id: 'meson-grafico',
+        category: 'creadores',
+        title: 'El Mesón Gráfico',
+        tech: 'Tarjetas Win95 · Prensa y recorte · Tipografía viva · Stickers · Quita fondos',
+        description: 'Arma láminas tipo prensa, ventanas retro, stickers troquelados y recortes sin fondo directo en tu navegador.',
+        url: 'https://www.palmaestro.xyz/p/meson-grafico.html',
+        badge: 'Estudio',
+        badgeColor: '#FF5A1F',
         badgeText: '#FFFFFF',
+        theme: 'orange',
+        icon: 'layers'
+      },
+      {
+        id: 'pal-sub',
+        category: 'creadores',
+        title: 'Pa´l Sub',
+        tech: 'Subtítulos palabra por palabra · Overlay CapCut / Premiere · MP4, SRT y ASS',
+        description: 'Subtitula tus Reels y TikToks sin marca de agua, ajusta la altura arrastrando y exporta listo para editar.',
+        url: 'https://www.palmaestro.xyz/p/pal-sub.html',
+        badge: 'Subtítulos',
+        badgeColor: '#C92325',
+        badgeText: '#FFFFFF',
+        theme: 'yellow',
+        icon: 'subtitles'
+      },
+      {
+        id: 'pal-cuadro',
+        category: 'creadores',
+        title: 'Pa´l Cuadro',
+        tech: 'Pósters A5/A4/A3 · Placa Reproductor · Llaveros doble cara · QR Spotify / IMDb',
+        description: 'Prepara cuadros y llaveros en 300 DPI de música, películas, series o regalos con foto propia y código QR.',
+        url: 'https://www.palmaestro.xyz/p/pal-cuadro.html',
+        badge: '300 DPI',
+        badgeColor: '#38BDF8',
+        badgeText: '#1F2536',
         theme: 'blue',
-        icon: 'ruler'
+        icon: 'frame'
+      },
+      {
+        id: 'ya-nomah',
+        category: 'creadores',
+        title: 'Ya Nomáh',
+        tech: 'Conversor universal · Taller PDF · OCR escaneos · Docs · Audio, Video y ZIP',
+        description: 'Transforma fotos, PDFs, planillas, audio y video directo en tu equipo, sin subir tus archivos a la nube.',
+        url: 'https://www.palmaestro.xyz/p/ya-nomah.html',
+        badge: 'Conversor',
+        badgeColor: '#22C55E',
+        badgeText: '#1F2536',
+        theme: 'green',
+        icon: 'convert'
       },
       {
         id: 'descargador',
+        category: 'creadores',
         title: 'Descargador de Videos',
         tech: 'Respaldo rápido · MP4 / Audio · Sin publicidad',
-        description: 'Guarda tutoriales y referencias técnicas para verlos incluso sin señal.',
+        description: 'Guarda tutoriales y referencias técnicas para verlos en terreno incluso cuando no hay señal.',
         url: 'https://www.palmaestro.xyz/p/descargar-videos-gratis.html',
-        badge: 'En proceso',
+        badge: 'En taller',
         badgeColor: '#FFD000',
         badgeText: '#1F2536',
         theme: 'orange',
         icon: 'download'
       },
       {
+        id: 'dimensionador',
+        category: 'chasquilla',
+        title: 'Dimensionador de Tablas',
+        tech: 'Planchas 1,22×2,44 m · Optimización de cortes · Melamina y terciado',
+        description: 'Calcula y ordena tus cortes de madera antes de ir a la barraca para aprovechar mejor cada plancha.',
+        url: 'https://www.palmaestro.xyz/p/dimensionador.html',
+        badge: 'Obra',
+        badgeColor: '#22C55E',
+        badgeText: '#1F2536',
+        theme: 'blue',
+        icon: 'ruler'
+      },
+      {
         id: 'excels',
+        category: 'chasquilla',
         title: 'Excels Útiles',
-        tech: 'Formato .xlsx / Sheets · Cubicaciones y presupuestos',
-        description: 'Tablas probadas en obra para ordenar materiales, costos y avances.',
+        tech: 'Formato .xlsx / Google Sheets · Cubicaciones y presupuestos',
+        description: 'Planillas probadas en obra para ordenar materiales, costos, rendimientos y avances de proyecto.',
         url: 'https://www.palmaestro.xyz/p/utilidades-pamaestro.html',
         badge: 'Planillas',
         badgeColor: '#FFFFFF',
@@ -65,24 +154,77 @@
         icon: 'chart'
       },
       {
-        id: 'mas-utilidades',
-        title: '+ Más Utilidades',
-        tech: 'Calculadoras · Links útiles · Recursos propios',
-        description: 'Revisa todas las herramientas y nuevos programas HTML en camino.',
-        url: 'https://www.palmaestro.xyz/p/utilidades-pamaestro.html',
-        badge: 'Próximamente',
-        badgeColor: '#FFFFFF',
-        badgeText: '#1F2536',
+        id: 'cachai-o-no',
+        category: 'datazos',
+        title: '¿Cachai o no?',
+        tech: 'Pregunta del Día · Ruleta 6 categorías · 120 preguntas de obra en Chile',
+        description: 'Pon a prueba tu oficio con la pregunta diaria de normativa, ferretería y mitos, y comparte tu rango.',
+        url: 'https://www.palmaestro.xyz/p/cachaiono.html',
+        badge: 'Juego Diario',
+        badgeColor: '#C92325',
+        badgeText: '#FFFFFF',
         theme: 'yellow',
-        icon: 'wrench',
-        dashed: true
+        icon: 'wheel'
+      },
+      {
+        id: 'ferre-de-julio',
+        category: 'datazos',
+        title: 'La Ferre de Julio',
+        tech: 'Catálogo curado · Fijaciones, herramientas y hallazgos de ferretería',
+        description: 'Las herramientas y accesorios que Julio recomienda de verdad, con búsqueda rápida por palabra clave.',
+        url: 'https://www.palmaestro.xyz/p/la-ferre-de-julio.html',
+        badge: 'Recomendados',
+        badgeColor: '#FF5A1F',
+        badgeText: '#FFFFFF',
+        theme: 'orange',
+        icon: 'tag'
+      },
+      {
+        id: 'articulos-meson',
+        category: 'datazos',
+        title: 'Artículos y Guías',
+        tech: 'Lecturas técnicas · Soluciones de taller · Normativa explicada en simple',
+        description: 'Notas de obra, datos constructivos y guías prácticas para resolver dudas antes de comprar o construir.',
+        url: 'https://www.palmaestro.xyz/#blog',
+        badge: 'Lecturas',
+        badgeColor: '#38BDF8',
+        badgeText: '#1F2536',
+        theme: 'blue',
+        icon: 'book'
       }
     ],
     stickers: [
       { label: '3/4"', bg: '#FFD000', color: '#1F2536', rotate: -6, icon: 'ruler', message: 'Consejo del maestro: «Mide dos veces, corta una».' },
-      { label: '80°C', bg: '#EF3B39', color: '#FFFFFF', rotate: 4, icon: 'flame', message: 'Agua a 80°C en la tetera, nunca hervida para el mate.' },
+      { label: '80°C', bg: '#C92325', color: '#FFFFFF', rotate: 4, icon: 'flame', message: 'Agua a 80°C en la tetera, nunca hervida para el mate.' },
       { label: 'Chasquilla', bg: '#38BDF8', color: '#1F2536', rotate: -3, icon: 'wrench', message: 'Regla de oro: un buen plano evita 3 viajes a la ferretería.' }
     ]
+  };
+
+  const FALLBACK_DAY1 = {
+    fecha_inicio: '2026-12-01',
+    preguntas: [
+      {
+        id: 'NOR-001',
+        dia: 1,
+        categoria: 'normativa',
+        dificultad: 'terminaciones',
+        pregunta: '¿Qué altura mínima de piso a cielo debe tener un dormitorio o un living, medida en obra terminada?',
+        alternativas: { A: '2,10 m', B: '2,30 m', C: '2,50 m' },
+        correcta: 'B',
+        explicacion: 'La OGUC pide 2,30 m para locales habitables. Ojo: los 2,10 m son para vías de evacuación, no para piezas.',
+        fuente: { documento: 'OGUC (DS 47, versión 2-oct-2026)', referencia: 'Art. 4.1.1', pagina_pdf: 184 },
+        pose_maria: { pregunta: 'senalando', respuesta: 'sonrisa' }
+      }
+    ]
+  };
+
+  const CACHAI_CAT_META = {
+    ferreteria: { nombre: 'Ferretería', bg: '#FF5A1F', fg: '#FFFFFF', invitado: 'julio' },
+    mitos: { nombre: 'Mitos', bg: '#EC4899', fg: '#FFFFFF', invitado: null },
+    normativa: { nombre: 'Normativa', bg: '#FFD000', fg: '#1F2536', invitado: null },
+    diagnostico: { nombre: 'Mi muro', bg: '#38BDF8', fg: '#1F2536', invitado: null },
+    que_compro: { nombre: '¿Qué compro?', bg: '#22C55E', fg: '#1F2536', invitado: 'julio' },
+    error_obra: { nombre: 'Error en obra', bg: '#C92325', fg: '#FFFFFF', invitado: null }
   };
 
   const ICONS = {
@@ -93,7 +235,10 @@
     flame: `<svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4 4 8a4 4 0 1 1-8 0c0-2 1-4 4-8Z"/></svg>`,
     tag: `<svg class="ico-svg ico-tag" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".7" fill="currentColor"/></svg>`,
     wheel: `<svg class="ico-svg ico-wrench" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>`,
-    sparkles: `<svg class="ico-svg ico-wrench" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>`,
+    layers: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    sparkles: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    subtitles: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M6 12h4"/><path d="M14 12h4"/><path d="M6 16h8"/><path d="M17 16h1"/></svg>`,
+    book: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>`,
     frame: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="6.5" y="6.5" width="11" height="8" rx="1"/><line x1="6.5" y1="17.5" x2="12.5" y2="17.5"/><circle cx="16.5" cy="17.5" r="1" fill="currentColor"/></svg>`,
     convert: `<svg class="ico-svg ico-wrench" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`
   };
@@ -101,9 +246,33 @@
   const THEME_STYLES = {
     blue: { pat: 'pat-blue-soft', icoBg: '#38BDF8', icoColor: '#1F2536' },
     orange: { pat: 'pat-orange-soft', icoBg: '#FF5A1F', icoColor: '#FFFFFF' },
-    green: { pat: 'pat-green-soft', icoBg: '#22C55E', icoColor: '#FFFFFF' },
+    green: { pat: 'pat-green-soft', icoBg: '#22C55E', icoColor: '#1F2536' },
     yellow: { pat: 'pat-yellow-soft', icoBg: '#FFD000', icoColor: '#1F2536' }
   };
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function parseLocalISO(iso) {
+    const parts = String(iso || '2026-12-01').split('-').map(Number);
+    return new Date(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 1);
+  }
+
+  function calcDailyDayNumber(startISO, total) {
+    const start = parseLocalISO(startISO || '2026-12-01');
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.floor((today - start) / 86400000);
+    if (diff < 0) return 1;
+    return (diff % (total || 120)) + 1;
+  }
+
+  function formatDayDate(startISO, dayNum) {
+    const start = parseLocalISO(startISO || '2026-12-01');
+    const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + (dayNum - 1));
+    return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -123,31 +292,285 @@
   function renderMarquee(items) {
     const track = document.getElementById('pm-marquee-track');
     if (!track || !Array.isArray(items) || !items.length) return;
-    const html = items.map((t) => `<span>• ${t}</span>`).join('');
+    const html = items.map((t) => `<span>• ${escapeHtml(t)}</span>`).join('');
     track.innerHTML = html + html;
   }
 
-  function renderTools(tools) {
+  /* ==================== MENÚS DESPLEGABLES DE 3 CATEGORÍAS + MÓVIL ==================== */
+  function initDropdownMenus(cfg) {
+    const nav = document.getElementById('pm-main-nav');
+    const toggle = document.getElementById('pm-menu-toggle');
+    const dropdowns = Array.from(document.querySelectorAll('.pm-dropdown'));
+
+    // Sincroniza los submenús con config.json (manteniendo el HTML estático si no hay config extra)
+    if (cfg && Array.isArray(cfg.tools) && dropdowns.length) {
+      dropdowns.forEach((dd) => {
+        const catId = dd.dataset.cat;
+        const list = dd.querySelector('ul');
+        if (!catId || !list) return;
+        const catTools = cfg.tools.filter((t) => (t.category || 'creadores') === catId);
+        if (!catTools.length) return;
+        list.innerHTML = catTools.map((t) => {
+          const shortDesc = (t.tech || t.description || '').split('·').slice(0, 2).join(' · ').trim();
+          const isInternalAnchor = String(t.url || '').includes('#blog');
+          return `<li><a class="${isInternalAnchor ? '' : 'pm-tool-link'}" href="${escapeHtml(t.url)}" role="menuitem"><strong>${escapeHtml(t.title)}</strong><span>${escapeHtml(shortDesc)}</span></a></li>`;
+        }).join('');
+      });
+    }
+
+    function closeAllDropdowns(except) {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        const btn = dd.querySelector('.pm-dd-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector('.pm-dd-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('is-open');
+        closeAllDropdowns(dd);
+        dd.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeAllDropdowns(null);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pm-dropdown')) closeAllDropdowns(null);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns(null);
+        if (nav && nav.classList.contains('is-open')) {
+          nav.classList.remove('is-open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  }
+
+  /* ==================== CAJA DE HERRAMIENTAS SEPARADA EN 3 CATEGORÍAS ==================== */
+  function renderTools(tools, categories, activeFilter) {
     const slot = document.getElementById('pm-tools-slot');
     if (!slot || !Array.isArray(tools)) return;
-    slot.innerHTML = tools.map((tool) => {
-      const st = THEME_STYLES[tool.theme] || THEME_STYLES.blue;
-      const boxClass = tool.dashed ? 'pm-coupon' : 'pm-btn';
-      const iconSvg = ICONS[tool.icon] || ICONS.wrench;
-      return `
-        <a href="${tool.url}" class="pat-trigger ${st.pat} ${boxClass} pm-tool-tile pm-tool-link">
-          <div class="pm-tool-top">
-            <div class="pm-tool-ico" style="background:${st.icoBg}; color:${st.icoColor};">${iconSvg}</div>
-            <span class="pm-badge" style="background:${tool.badgeColor || '#FFF'}; color:${tool.badgeText || '#1F2536'};">${tool.badge || ''}</span>
-          </div>
-          <div>
-            <h3 class="pm-title-xl pm-tool-name">${tool.title}</h3>
-            <div class="pm-tech-italic" style="margin-top:4px;">${tool.tech || ''}</div>
-          </div>
-          <p class="pm-tool-desc">${tool.description || ''}</p>
-        </a>
-      `;
-    }).join('');
+    const cats = (Array.isArray(categories) && categories.length) ? categories : DEFAULT_CATEGORIES;
+    const filter = activeFilter || 'all';
+
+    const dayNum = calcDailyDayNumber('2026-12-01', 120);
+    const dayTag = `Día #${String(dayNum).padStart(3, '0')} Hoy`;
+
+    const groupsHtml = cats
+      .filter((c) => filter === 'all' || c.id === filter)
+      .map((cat) => {
+        const items = tools.filter((t) => (t.category || 'creadores') === cat.id);
+        if (!items.length) return '';
+        const tilesHtml = items.map((tool) => {
+          const st = THEME_STYLES[tool.theme] || THEME_STYLES.blue;
+          const boxClass = tool.dashed ? 'pm-coupon' : 'pm-btn';
+          const iconSvg = ICONS[tool.icon] || ICONS.wrench;
+          const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
+          const isInternalAnchor = String(tool.url || '').includes('#blog');
+          return `
+            <a href="${escapeHtml(tool.url)}" class="pat-trigger ${st.pat} ${boxClass} pm-tool-tile ${isInternalAnchor ? '' : 'pm-tool-link'}">
+              <div class="pm-tool-top">
+                <div class="pm-tool-ico" style="background:${st.icoBg}; color:${st.icoColor};">${iconSvg}</div>
+                <span class="pm-badge" style="background:${tool.badgeColor || '#FFF'}; color:${tool.badgeText || '#1F2536'};">${escapeHtml(badgeText)}</span>
+              </div>
+              <div>
+                <h4 class="pm-title-xl pm-tool-name">${escapeHtml(tool.title)}</h4>
+                <div class="pm-tech-italic" style="margin-top:4px;">${escapeHtml(tool.tech || '')}</div>
+              </div>
+              <p class="pm-tool-desc">${escapeHtml(tool.description || '')}</p>
+            </a>
+          `;
+        }).join('');
+
+        return `
+          <section class="pm-tool-group" id="${escapeHtml(cat.anchor || cat.id)}" aria-label="${escapeHtml(cat.title)}">
+            <div class="pm-group-head">
+              <div>
+                <div class="pm-group-title-wrap">
+                  <span class="pm-group-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>
+                  <h3 class="pm-title-xl pm-group-title">${escapeHtml(cat.title)}</h3>
+                </div>
+                <div class="pm-tech-italic" style="margin-top:3px;">${escapeHtml(cat.subtitle || '')}</div>
+              </div>
+              <span class="pm-group-count">${items.length} ${items.length === 1 ? 'recurso' : 'recursos'}</span>
+            </div>
+            <div class="pm-tools-grid">${tilesHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+    slot.innerHTML = groupsHtml;
+  }
+
+  function wireCategoryTabs(tools, categories) {
+    const bar = document.getElementById('pm-cat-tabs');
+    if (!bar) return;
+    const tabs = Array.from(bar.querySelectorAll('.pm-cat-tab'));
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderTools(tools, categories, filter);
+      });
+    });
+
+    // Si llega con hash #creadores / #chasquilla / #datazos, aseguramos vista completa y scroll suave
+    const hash = (window.location.hash || '').replace('#', '');
+    if (['creadores', 'chasquilla', 'datazos'].includes(hash)) {
+      setTimeout(() => {
+        const target = document.getElementById(hash);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  }
+
+  /* ==================== SPOTLIGHT PORTADA: ¿CACHAI O NO? PREGUNTA DEL DÍA ==================== */
+  async function initDailyCachaiWidget(cfg) {
+    const card = document.getElementById('pm-cachai-daily-home');
+    if (!card) return;
+
+    let banco = FALLBACK_DAY1;
+    try {
+      const res = await fetch(`${BASE_URL}/apps/cachai-o-no-data/preguntas.json?v=${Math.floor(Date.now() / 60000)}`);
+      if (res.ok) banco = await res.json();
+    } catch (_) {
+      // Mantiene FALLBACK_DAY1 (Día #001) sin parpadeos
+    }
+
+    const startISO = banco.fecha_inicio || (cfg && cfg.campaignStartDate) || '2026-12-01';
+    const preguntas = Array.isArray(banco.preguntas) && banco.preguntas.length ? banco.preguntas : FALLBACK_DAY1.preguntas;
+    const dayNum = calcDailyDayNumber(startISO, preguntas.length);
+    const q = preguntas.find((item) => item.dia === dayNum) || preguntas[0];
+    const cm = CACHAI_CAT_META[q.categoria] || CACHAI_CAT_META.normativa;
+    const dateLabel = formatDayDate(startISO, dayNum);
+    const imgBase = `${BASE_URL}/apps/cachai-o-no-data/img/`;
+
+    const dayBadge = document.getElementById('pm-daily-day-badge');
+    const catBadge = document.getElementById('pm-daily-cat-badge');
+    const dateEl = document.getElementById('pm-daily-date-label');
+    const qEl = document.getElementById('pm-daily-question');
+    const optsEl = document.getElementById('pm-daily-options');
+    const fbEl = document.getElementById('pm-daily-feedback');
+    const hostImg = document.getElementById('pm-daily-host-img');
+    const hostName = document.getElementById('pm-daily-host-name');
+    const hostSub = document.getElementById('pm-daily-host-sub');
+
+    if (dayBadge) dayBadge.textContent = `¿Cachai o no? · Día #${String(dayNum).padStart(3, '0')}`;
+    if (catBadge) {
+      catBadge.textContent = cm.nombre;
+      catBadge.style.background = cm.bg;
+      catBadge.style.color = cm.fg;
+    }
+    if (dateEl) {
+      dateEl.textContent = dayNum === 1
+        ? `${dateLabel} · Estreno temporada`
+        : `${dateLabel} · Sincronizada con @pal_maestro`;
+    }
+    if (qEl) qEl.textContent = q.pregunta;
+
+    if (hostImg) {
+      hostImg.src = cm.invitado === 'julio' ? `${imgBase}julio_retrato.png` : `${imgBase}maria_duda_lapiz.png`;
+    }
+    if (hostName) {
+      hostName.textContent = cm.invitado === 'julio' ? 'Especial con Julio Venegas' : 'María Estér del Tránsito';
+    }
+    if (hostSub) {
+      hostSub.textContent = cm.invitado === 'julio'
+        ? 'Hoy pregunta Julio desde la ferretería. Elige tu respuesta o abre el juego completo.'
+        : 'Responde aquí el desafío de hoy o gira la ruleta con 120 preguntas de obra chilena.';
+    }
+
+    const storageKey = 'pm_cachai_home_v1';
+    let savedMap = {};
+    try { savedMap = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) {}
+
+    function renderOptionsAndState(chosenKey) {
+      const answered = Boolean(chosenKey);
+      const isOk = answered && chosenKey === q.correcta;
+      card.classList.toggle('is-answered', answered);
+
+      if (optsEl) {
+        optsEl.innerHTML = Object.entries(q.alternativas || {}).map(([k, val]) => {
+          let extra = '';
+          let mark = k;
+          if (answered) {
+            if (k === q.correcta) { extra = ' is-correct'; mark = '✓'; }
+            else if (k === chosenKey) { extra = ' is-wrong'; mark = '✕'; }
+            else { extra = ' is-dim'; }
+          }
+          return `<button class="pm-btn pm-daily-opt${extra}" data-key="${escapeHtml(k)}" type="button" ${answered ? 'disabled' : ''}><span class="pm-opt-letter">${mark}</span><span>${escapeHtml(val)}</span></button>`;
+        }).join('');
+
+        if (!answered) {
+          optsEl.querySelectorAll('.pm-daily-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const picked = btn.dataset.key;
+              savedMap[String(dayNum)] = { chosen: picked, ok: picked === q.correcta, date: dateLabel };
+              try { localStorage.setItem(storageKey, JSON.stringify(savedMap)); } catch (_) {}
+              renderOptionsAndState(picked);
+            });
+          });
+        }
+      }
+
+      if (answered && fbEl) {
+        const fuenteTxt = q.fuente
+          ? `${q.fuente.documento} · ${q.fuente.referencia}${q.fuente.pagina_pdf ? ' (pág. ' + q.fuente.pagina_pdf + ')' : ''}`
+          : 'Criterio práctico de obra y ferretería chilena · Pa´l Maestro';
+
+        if (hostImg && cm.invitado !== 'julio') {
+          hostImg.src = isOk ? `${imgBase}maria_sonrisa.png` : `${imgBase}maria_sorpresa.png`;
+        }
+
+        fbEl.hidden = false;
+        fbEl.innerHTML = `
+          <div class="pm-daily-verdict ${isOk ? 'ok' : 'bad'}">${isOk ? '¡Le achuntaste a la primera!' : `Casi... la correcta era la ${escapeHtml(q.correcta)}`}</div>
+          <p class="pm-daily-exp">${escapeHtml(q.explicacion)}</p>
+          <div class="pm-tech-italic">Fuente: ${escapeHtml(fuenteTxt)}</div>
+        `;
+      } else if (fbEl) {
+        fbEl.hidden = true;
+      }
+    }
+
+    const prev = savedMap[String(dayNum)];
+    renderOptionsAndState(prev ? prev.chosen : null);
+
+    // Reloj cuenta regresiva hasta la siguiente pregunta diaria (medianoche)
+    const clockEl = document.getElementById('pm-daily-clock');
+    if (clockEl) {
+      const updateClock = () => {
+        const now = new Date();
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const secs = Math.max(0, Math.floor((tomorrow - now) / 1000));
+        const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        clockEl.textContent = `${hh}:${mm}:${ss}`;
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
   }
 
   function renderStickers(stickers) {
@@ -157,7 +580,7 @@
       <button type="button" class="pm-sticker pm-sticker-pill" data-idx="${idx}"
               style="background:${st.bg}; color:${st.color}; transform:rotate(${st.rotate || 0}deg);">
         ${ICONS[st.icon] || ''}
-        <span>${st.label}</span>
+        <span>${escapeHtml(st.label)}</span>
       </button>
     `).join('');
 
@@ -348,6 +771,7 @@
   function initRansomWordmark() {
     const brandTitles = document.querySelectorAll('.pm-brand-title');
     brandTitles.forEach((el) => {
+      if (el.dataset.skipWordmark === 'true') return;
       el.innerHTML = `
         <span class="pm-ransom-wordmark" aria-label="Pa´l Maestro">
           <span class="pm-cut cut-p">p</span>
@@ -392,13 +816,11 @@
         if (hit && hit.classList.contains('pm-cut')) pop(hit);
       }, { passive: true });
 
-      // Ola sutil de bienvenida al entrar al sitio
       setTimeout(() => {
         cuts.forEach((c, i) => setTimeout(() => pop(c), i * 50));
       }, 380);
     });
 
-    // Aplica el guiño de recorte fanzine en los títulos principales de sección
     document.querySelectorAll('h1.pm-title-xl, h2.pm-title-xl, #extras-left h2, #extras-right h2').forEach((h) => {
       const txt = h.textContent.trim();
       if (txt === 'Caja de Herramientas') {
@@ -421,14 +843,17 @@
       const res = await fetch(`${BASE_URL}/config/palmaestro-config.json?v=${Math.floor(Date.now() / 60000)}`);
       if (res.ok) cfg = Object.assign({}, FALLBACK_CONFIG, await res.json());
     } catch (_) {
-      // Usa FALLBACK_CONFIG si aún no está publicado GitHub Pages
+      // Usa FALLBACK_CONFIG si está sin red o en vista previa local
     }
 
+    initDropdownMenus(cfg);
     renderMarquee(cfg.marqueeItems);
-    renderTools(cfg.tools);
+    renderTools(cfg.tools, cfg.categories, 'all');
+    wireCategoryTabs(cfg.tools, cfg.categories);
     renderStickers(cfg.stickers);
     initMateCounter(cfg.matesBaseCount);
     renderQuickNote(cfg.quickNote);
+    initDailyCachaiWidget(cfg);
     if (cfg.recommendedUrl) {
       document.querySelectorAll('a[href*="compras-recomendadas.html"]').forEach((a) => {
         a.setAttribute('href', cfg.recommendedUrl);

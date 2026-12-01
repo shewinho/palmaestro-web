@@ -1,11 +1,159 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' lang='es-CL' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <b:include data='blog' name='all-head-content'/>
   <title><data:view.title.escaped/></title>
+  <b:if cond='data:view.isHomepage'>
+    <meta content='Herramientas gratuitas hechas en Chile para maestros creadores y maestros chasquilla: El Mesón Gráfico, Pa´l Sub, Pa´l Cuadro, Ya Nomáh, Dimensionador de Tablas, Excels de obra, ¿Cachai o no? y La Ferre de Julio.' name='description'/>
+  </b:if>
+  <meta content='es_CL' property='og:locale'/>
+  <meta content='Pa´l Maestro' property='og:site_name'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+
+  <!-- Preconnect fuentes y activos -->
+  <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://shewinho.github.io' rel='preconnect'/>
+
+  <!-- Datos estructurados SEO (Google Rich Results: WebSite + Directorio de Herramientas) -->
+  <script type='application/ld+json'>
+  <![CDATA[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.palmaestro.xyz/#website",
+        "url": "https://www.palmaestro.xyz/",
+        "name": "Pa´l Maestro",
+        "description": "Herramientas web gratuitas para maestros creadores, maestros chasquilla y datazos de construcción hechos en Chile.",
+        "inLanguage": "es-CL",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.palmaestro.xyz/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.palmaestro.xyz/#organization",
+        "name": "Pa´l Maestro",
+        "url": "https://www.palmaestro.xyz/",
+        "sameAs": [
+          "https://www.instagram.com/pal_maestro/",
+          "https://www.tiktok.com/@pal_maestro"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Herramientas gratuitas de Pa´l Maestro",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "WebApplication",
+              "name": "El Mesón Gráfico",
+              "url": "https://www.palmaestro.xyz/p/meson-grafico.html",
+              "applicationCategory": "DesignApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Pa´l Sub",
+              "url": "https://www.palmaestro.xyz/p/pal-sub.html",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Pa´l Cuadro",
+              "url": "https://www.palmaestro.xyz/p/pal-cuadro.html",
+              "applicationCategory": "DesignApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Ya Nomáh",
+              "url": "https://www.palmaestro.xyz/p/ya-nomah.html",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Dimensionador de Tablas",
+              "url": "https://www.palmaestro.xyz/p/dimensionador.html",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "WebApplication",
+              "name": "¿Cachai o no?",
+              "url": "https://www.palmaestro.xyz/p/cachaiono.html",
+              "applicationCategory": "GameApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "WebPage",
+              "name": "La Ferre de Julio",
+              "url": "https://www.palmaestro.xyz/p/la-ferre-de-julio.html",
+              "inLanguage": "es-CL"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "WebPage",
+              "name": "Excels Útiles de Obra",
+              "url": "https://www.palmaestro.xyz/p/utilidades-pamaestro.html",
+              "inLanguage": "es-CL"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  ]]>
+  </script>
 
   <!-- Google AdSense (Preservado de tu respaldo original) -->
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9992214889101486'/>
@@ -28,16 +176,16 @@
     <div class='pm-hazard'/>
     <div class='pm-marquee-view'>
       <div class='pm-marquee-track' id='pm-marquee-track'>
-        <span>• BIENVENIDO AL MESÓN DIGITAL DE PA´L MAESTRO</span>
-        <span>• TETERA LISTA PARA CHASQUILLEAR</span>
-        <span>• DIMENSIONADOR DE TABLAS GRATIS</span>
-        <span>• PLAYLIST PA´ MAESTREAR</span>
-        <span>• SÍGUENOS EN @PAL_MAESTRO</span>
-        <span>• BIENVENIDO AL MESÓN DIGITAL DE PA´L MAESTRO</span>
-        <span>• TETERA LISTA PARA CHASQUILLEAR</span>
-        <span>• DIMENSIONADOR DE TABLAS GRATIS</span>
-        <span>• PLAYLIST PA´ MAESTREAR</span>
-        <span>• SÍGUENOS EN @PAL_MAESTRO</span>
+        <span>• MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE</span>
+        <span>• ARRANCA ¿CACHAI O NO? · PREGUNTA DEL DÍA #001 EN PORTADA</span>
+        <span>• MAESTROS CREADORES · EL MESÓN GRÁFICO, PA´L SUB, PA´L CUADRO Y YA NOMÁH</span>
+        <span>• MAESTROS CHASQUILLA · DIMENSIONADOR DE TABLAS Y EXCELS DE OBRA</span>
+        <span>• DATAZOS MAESTROS · LA FERRE DE JULIO Y GUÍAS DE CONSTRUCCIÓN</span>
+        <span>• MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE</span>
+        <span>• ARRANCA ¿CACHAI O NO? · PREGUNTA DEL DÍA #001 EN PORTADA</span>
+        <span>• MAESTROS CREADORES · EL MESÓN GRÁFICO, PA´L SUB, PA´L CUADRO Y YA NOMÁH</span>
+        <span>• MAESTROS CHASQUILLA · DIMENSIONADOR DE TABLAS Y EXCELS DE OBRA</span>
+        <span>• DATAZOS MAESTROS · LA FERRE DE JULIO Y GUÍAS DE CONSTRUCCIÓN</span>
       </div>
     </div>
     <div class='pm-hazard'/>
@@ -45,41 +193,92 @@
 
   <div class='pm-shell'>
 
-    <!-- ==================== CABECERA PRINCIPAL ==================== -->
+    <!-- ==================== CABECERA PRINCIPAL CON 3 SUBMENÚS SEMÁNTICOS ==================== -->
     <header class='pm-card pm-header'>
-      <a class='pm-brand' expr:href='data:blog.homepageUrl'>
-        <div class='pm-brand-badge'>
-          <svg height='30' viewBox='0 0 40 40' width='30'>
-            <path d='M 11 16 C 5 16, 4 24, 9 27' fill='none' stroke='#FFFFFF' stroke-linecap='round' stroke-width='3'/>
-            <path d='M 27 20 C 31 19, 34 16, 36 13 L 38 15 C 36 20, 32 24, 28 25 Z' fill='#FFD000'/>
-            <path d='M 13 13 C 9 15, 8 24, 10 30 L 30 30 C 32 24, 31 15, 27 13 Z' fill='#FFFFFF'/>
-            <circle cx='20' cy='9' fill='#FFD000' r='2.8'/>
-          </svg>
-        </div>
-        <div>
-          <div class='pm-title-xl pm-brand-title'>
-            <span>Pa´l Maestro</span>
-            <span class='pm-badge' style='background:#38BDF8; transform:rotate(-2deg);'>.XYZ</span>
+      <div class='pm-header-top'>
+        <a class='pm-brand' expr:href='data:blog.homepageUrl'>
+          <div class='pm-brand-badge'>
+            <svg height='30' viewBox='0 0 40 40' width='30'>
+              <path d='M 11 16 C 5 16, 4 24, 9 27' fill='none' stroke='#FFFFFF' stroke-linecap='round' stroke-width='3'/>
+              <path d='M 27 20 C 31 19, 34 16, 36 13 L 38 15 C 36 20, 32 24, 28 25 Z' fill='#FFD000'/>
+              <path d='M 13 13 C 9 15, 8 24, 10 30 L 30 30 C 32 24, 31 15, 27 13 Z' fill='#FFFFFF'/>
+              <circle cx='20' cy='9' fill='#FFD000' r='2.8'/>
+            </svg>
           </div>
-          <div class='pm-tech-italic'>Construcción · Arquitectura · Chasquillería hecha en Chile</div>
-        </div>
-      </a>
+          <div>
+            <div class='pm-title-xl pm-brand-title'>
+              <span>Pa´l Maestro</span>
+              <span class='pm-badge' style='background:#38BDF8; transform:rotate(-2deg);'>.XYZ</span>
+            </div>
+            <div class='pm-tech-italic'>Construcción · Arquitectura · Chasquillería hecha en Chile</div>
+          </div>
+        </a>
 
-      <nav class='pm-nav'>
-        <a class='pat-trigger pm-btn' href='/#herramientas' style='background:#FFD000;'>
-          <svg class='ico-svg ico-wrench' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/></svg>
-          Herramientas
-        </a>
-        <a class='pat-trigger pm-btn' href='/#blog' style='background:#38BDF8;'>
-          <svg class='ico-svg' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z'/><path d='M10 6h8v4h-8V6Z'/></svg>
-          Artículos
-        </a>
-        <a class='pat-trigger pm-btn' href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html' style='background:#FF5A1F; color:#FFFFFF;'>
-          <svg class='ico-svg ico-tag' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><path d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/></svg>
-          Recomendados
-        </a>
-        <form class='pm-search-form' expr:action='data:blog.searchUrl' method='get'>
-          <input name='q' placeholder='Buscar...' type='text'/>
+        <button aria-controls='pm-main-nav' aria-expanded='false' aria-label='Abrir menú de herramientas' class='pm-btn pm-menu-toggle' id='pm-menu-toggle' type='button'>
+          <svg fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24' width='18'><line x1='3' x2='21' y1='6' y2='6'/><line x1='3' x2='21' y1='12' y2='12'/><line x1='3' x2='21' y1='18' y2='18'/></svg>
+          <span>Menú</span>
+        </button>
+      </div>
+
+      <nav aria-label='Menú principal' class='pm-nav' id='pm-main-nav'>
+        <!-- SUBMENÚ 1: HERRAMIENTAS PARA MAESTROS CREADORES -->
+        <div class='pm-dropdown' data-cat='creadores'>
+          <button aria-expanded='false' aria-haspopup='true' class='pat-trigger pm-btn pm-dd-trigger' style='background:#FF5A1F; color:#FFFFFF;' type='button'>
+            <svg class='ico-svg' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>
+            <span>Maestros Creadores</span>
+            <svg class='pm-dd-caret' fill='none' height='13' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' viewBox='0 0 24 24' width='13'><polyline points='6 9 12 15 18 9'/></svg>
+          </button>
+          <div class='pm-submenu' role='menu'>
+            <div class='pm-submenu-head'>Herramientas para Maestros Creadores</div>
+            <ul>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/meson-grafico.html' role='menuitem'><strong>El Mesón Gráfico</strong><span>Tarjetas Win95, prensa, stickers y quita fondos</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/pal-sub.html' role='menuitem'><strong>Pa´l Sub</strong><span>Subtítulos palabra por palabra y overlay sin marca</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/pal-cuadro.html' role='menuitem'><strong>Pa´l Cuadro</strong><span>Pósters 300 DPI, placas y llaveros con QR</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/ya-nomah.html' role='menuitem'><strong>Ya Nomáh</strong><span>Conversor universal PDF, OCR, fotos, audio y ZIP</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/descargar-videos-gratis.html' role='menuitem'><strong>Descargador de Videos</strong><span>Respaldo MP4 y audio para ver sin señal</span></a></li>
+            </ul>
+            <a class='pm-submenu-all' href='/#creadores'>Ver sección Creadores →</a>
+          </div>
+        </div>
+
+        <!-- SUBMENÚ 2: HERRAMIENTAS PARA MAESTROS CHASQUILLA -->
+        <div class='pm-dropdown' data-cat='chasquilla'>
+          <button aria-expanded='false' aria-haspopup='true' class='pat-trigger pm-btn pm-dd-trigger' style='background:#38BDF8; color:#1F2536;' type='button'>
+            <svg class='ico-svg ico-wrench' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/></svg>
+            <span>Maestros Chasquilla</span>
+            <svg class='pm-dd-caret' fill='none' height='13' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' viewBox='0 0 24 24' width='13'><polyline points='6 9 12 15 18 9'/></svg>
+          </button>
+          <div class='pm-submenu' role='menu'>
+            <div class='pm-submenu-head'>Herramientas para Maestros Chasquilla</div>
+            <ul>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/dimensionador.html' role='menuitem'><strong>Dimensionador de Tablas</strong><span>Optimiza cortes en planchas de 1,22×2,44 m</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html' role='menuitem'><strong>Excels Útiles</strong><span>Planillas de cubicaciones, costos y obra</span></a></li>
+            </ul>
+            <a class='pm-submenu-all' href='/#chasquilla'>Ver sección Chasquilla →</a>
+          </div>
+        </div>
+
+        <!-- SUBMENÚ 3: DATAZOS MAESTROS -->
+        <div class='pm-dropdown' data-cat='datazos'>
+          <button aria-expanded='false' aria-haspopup='true' class='pat-trigger pm-btn pm-dd-trigger' style='background:#FFD000; color:#1F2536;' type='button'>
+            <svg class='ico-svg ico-tag' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><circle cx='12' cy='12' r='9'/><path d='M12 3v18M3 12h18'/></svg>
+            <span>Datazos Maestros</span>
+            <svg class='pm-dd-caret' fill='none' height='13' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' viewBox='0 0 24 24' width='13'><polyline points='6 9 12 15 18 9'/></svg>
+          </button>
+          <div class='pm-submenu' role='menu'>
+            <div class='pm-submenu-head'>Datazos Maestros</div>
+            <ul>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cachaiono.html' role='menuitem'><strong>¿Cachai o no? · Pregunta del Día</strong><span>Quiz diario de normativa, ferretería y obra</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html' role='menuitem'><strong>La Ferre de Julio</strong><span>Recomendados de ferretería por palabra clave</span></a></li>
+              <li><a href='/#blog' role='menuitem'><strong>Artículos y Guías</strong><span>Lecturas técnicas y apuntes del taller</span></a></li>
+            </ul>
+            <a class='pm-submenu-all' href='/#datazos'>Ver sección Datazos →</a>
+          </div>
+        </div>
+
+        <form class='pm-search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
+          <label class='pm-sr-only' for='pm-search-input'>Buscar en Pa´l Maestro</label>
+          <input id='pm-search-input' name='q' placeholder='Buscar herramienta o dato...' type='text'/>
           <button aria-label='Buscar' type='submit'>
             <svg fill='none' height='15' stroke='#1F2536' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24' width='15'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>
           </button>
@@ -87,17 +286,96 @@
       </nav>
     </header>
 
-    <!-- ==================== PORTADA: MESÓN DIGITAL (SOLO EN INICIO) ==================== -->
+    <!-- ==================== PORTADA: PREGUNTA DEL DÍA + MESÓN DIGITAL ==================== -->
     <b:if cond='data:view.isHomepage'>
+
+      <!-- DESTACADO DIARIO: ¿CACHAI O NO? (SINCRONIZADO CON REELS DESDE DÍA #001) -->
+      <section aria-label='Pregunta del día de ¿Cachai o no?' class='pm-card pm-daily-spotlight' id='pm-cachai-daily-home'>
+        <div class='pm-washi red'/>
+        <div class='pm-daily-grid'>
+          <div class='pm-daily-main'>
+            <div class='pm-daily-meta'>
+              <span class='pm-badge' id='pm-daily-day-badge' style='background:#C92325; color:#FFFFFF;'>¿Cachai o no? · Día #001</span>
+              <span class='pm-badge' id='pm-daily-cat-badge' style='background:#FFD000; color:#1F2536;'>Normativa</span>
+              <span class='pm-tech-italic' id='pm-daily-date-label'>01/12/2026 · Estreno temporada</span>
+            </div>
+            <h1 class='pm-title-xl pm-daily-question' id='pm-daily-question'>¿Qué altura mínima de piso a cielo debe tener un dormitorio o un living, medida en obra terminada?</h1>
+            <div class='pm-daily-options' id='pm-daily-options'>
+              <button class='pm-btn pm-daily-opt' data-key='A' type='button'><span class='pm-opt-letter'>A</span><span>2,10 m</span></button>
+              <button class='pm-btn pm-daily-opt' data-key='B' type='button'><span class='pm-opt-letter'>B</span><span>2,30 m</span></button>
+              <button class='pm-btn pm-daily-opt' data-key='C' type='button'><span class='pm-opt-letter'>C</span><span>2,50 m</span></button>
+            </div>
+            <div class='pm-daily-feedback' hidden='hidden' id='pm-daily-feedback'/>
+          </div>
+
+          <aside class='pm-daily-side'>
+            <div class='pm-daily-host-card'>
+              <img alt='María Estér del Tránsito — ¿Cachai o no?' id='pm-daily-host-img' loading='eager' src='https://shewinho.github.io/palmaestro-web/apps/cachai-o-no-data/img/maria_duda_lapiz.png'/>
+              <div class='pm-daily-host-copy'>
+                <div class='pm-daily-host-name' id='pm-daily-host-name'>María Estér del Tránsito</div>
+                <div class='pm-tech-italic' id='pm-daily-host-sub'>Responde aquí o juega la ruleta completa con 120 preguntas de obra chilena.</div>
+              </div>
+            </div>
+            <div class='pm-daily-side-actions'>
+              <a class='pm-btn pm-tool-link' href='https://www.palmaestro.xyz/p/cachaiono.html' style='background:#FFD000; color:#1F2536; width:100%; padding:10px 14px; font-size:13px;'>
+                Abrir juego completo y ruleta →
+              </a>
+              <div class='pm-daily-countdown-row'>
+                <span class='pm-tech-italic'>Próximo video y pregunta en</span>
+                <strong class='pm-daily-clock' id='pm-daily-clock'>--:--:--</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <section class='pm-bento' id='herramientas'>
-        <!-- COLUMNA IZQUIERDA: CAJA DE HERRAMIENTAS + CONTADOR LED + STICKERS -->
+        <!-- COLUMNA IZQUIERDA: CAJA DE HERRAMIENTAS SEPARADA EN 3 CATEGORÍAS + CONTADOR LED -->
         <div>
           <div class='pm-card pm-toolbox-card'>
             <div class='pm-washi'/>
-            <span class='pm-badge' style='background:#EF3B39; color:#FFFFFF;'>Menú Principal</span>
-            <h1 class='pm-title-xl' style='font-size:30px; margin:8px 0 4px;'>Caja de Herramientas</h1>
-            <div class='pm-tech-italic'>Utilidades gratuitas en HTML · Actualizadas desde GitHub</div>
-            <div class='pm-tools-grid' id='pm-tools-slot'/>
+            <div class='pm-toolbox-head'>
+              <div>
+                <span class='pm-badge' style='background:#C92325; color:#FFFFFF;'>Directorio Gratuito</span>
+                <h2 class='pm-title-xl' style='font-size:30px; margin:8px 0 4px;'>Caja de Herramientas</h2>
+                <div class='pm-tech-italic'>Tres mesas de trabajo: creadores, chasquillas y datazos de obra</div>
+              </div>
+              <div aria-label='Filtrar herramientas por categoría' class='pm-cat-tabs' id='pm-cat-tabs' role='tablist'>
+                <button aria-selected='true' class='pm-cat-tab is-active' data-filter='all' role='tab' type='button'>Todas</button>
+                <button aria-selected='false' class='pm-cat-tab' data-filter='creadores' role='tab' type='button'>Creadores</button>
+                <button aria-selected='false' class='pm-cat-tab' data-filter='chasquilla' role='tab' type='button'>Chasquilla</button>
+                <button aria-selected='false' class='pm-cat-tab' data-filter='datazos' role='tab' type='button'>Datazos</button>
+              </div>
+            </div>
+
+            <!-- Fallback semántico indexable por Google (reemplazado dinámicamente por palmaestro-ui.js) -->
+            <div class='pm-tools-groups' id='pm-tools-slot'>
+              <section class='pm-tool-group' id='creadores'>
+                <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Creadores</h3>
+                <ul class='pm-seo-fallback'>
+                  <li><a href='https://www.palmaestro.xyz/p/meson-grafico.html'>El Mesón Gráfico — Láminas de prensa, ventanas retro, stickers y quita fondos</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/pal-sub.html'>Pa´l Sub — Subtítulos palabra por palabra y overlay para Reels y TikTok</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/pal-cuadro.html'>Pa´l Cuadro — Pósters 300 DPI, placas reproductor y llaveros con QR</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/ya-nomah.html'>Ya Nomáh — Conversor universal PDF, OCR, fotos, audio, video y ZIP</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/descargar-videos-gratis.html'>Descargador de Videos — Respaldo local MP4 y audio sin publicidad</a></li>
+                </ul>
+              </section>
+              <section class='pm-tool-group' id='chasquilla'>
+                <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Chasquilla</h3>
+                <ul class='pm-seo-fallback'>
+                  <li><a href='https://www.palmaestro.xyz/p/dimensionador.html'>Dimensionador de Tablas — Optimización de cortes en planchas 1,22×2,44 m</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html'>Excels Útiles — Planillas de cubicaciones, presupuestos y avances</a></li>
+                </ul>
+              </section>
+              <section class='pm-tool-group' id='datazos'>
+                <h3 class='pm-title-xl pm-group-title'>Datazos Maestros</h3>
+                <ul class='pm-seo-fallback'>
+                  <li><a href='https://www.palmaestro.xyz/p/cachaiono.html'>¿Cachai o no? — Juego diario de normativa chilena, ferretería y obra</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html'>La Ferre de Julio — Recomendaciones de herramientas y ferretería</a></li>
+                  <li><a href='/#blog'>Artículos y Guías — Lecturas técnicas de construcción y taller</a></li>
+                </ul>
+              </section>
+            </div>
           </div>
 
           <div class='pm-card pm-led-card' id='stickers'>
@@ -121,11 +399,11 @@
           <div class='pat-trigger pm-card pm-radio-card'>
             <div class='pm-washi blue'/>
             <div style='display:flex; justify-content:space-between; align-items:center; gap:8px;'>
-              <span class='pm-badge' style='background:#FFD000; color:#1F2536;'>SIDE A · PLAYLIST</span>
+              <span class='pm-badge' style='background:#FFD000; color:#1F2536;'>LADO A · RADIO TALLER</span>
               <span class='pm-tech-italic' style='color:#7DD3FC;'>Playlist pa´ maestrear</span>
             </div>
             <div class='pm-radio-body'>
-              <iframe allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' frameborder='0' height='152' loading='lazy' src='https://open.spotify.com/embed/playlist/5Q0M7po6pOm2tTCV2frJnq?utm_source=generator&amp;theme=0' style='border-radius:12px;' width='100%'/>
+              <iframe allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' frameborder='0' height='152' loading='lazy' src='https://open.spotify.com/embed/playlist/5Q0M7po6pOm2tTCV2frJnq?utm_source=generator&amp;theme=0' style='border-radius:12px;' title='Playlist Pa´ maestrear en Spotify' width='100%'/>
               <div class='pm-radio-char'>
                 <video autoplay='autoplay' class='pm-radio-video' loop='loop' muted='muted' playsinline='playsinline' src='https://i.imgur.com/r1K8RJY.mp4'/>
                 <a class='pm-btn' href='https://www.instagram.com/pal_maestro/' rel='noopener' style='background:#FFD000; padding:6px 10px; font-size:11px; text-align:center; line-height:1.2;' target='_blank'>
@@ -143,17 +421,17 @@
                 <img alt='Personaje Pa´l Maestro' class='img-normal' src='https://i.imgur.com/UC74mKB.png'/>
                 <img alt='Personaje ofreciendo mate' class='img-hover' src='https://i.imgur.com/im8u7vC.png'/>
               </div>
-              <span class='pm-btn' style='background:#EF3B39; color:#FFFFFF; padding:6px 18px; font-size:12px;'>ÚNETE</span>
+              <span class='pm-btn' style='background:#C92325; color:#FFFFFF; padding:6px 18px; font-size:12px;'>ÚNETE</span>
             </a>
 
             <a class='pat-trigger pat-ig pm-sticker pm-ig-card' href='https://www.instagram.com/pal_maestro?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==' rel='noopener' target='_blank'>
               <div style='display:flex; justify-content:space-between; align-items:center;'>
                 <svg class='ico-svg' fill='none' height='24' stroke='#FFFFFF' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' width='24'><rect height='20' rx='5' width='20' x='2' y='2'/><circle class='ico-cam-lens' cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' fill='#FFFFFF' r='1'/></svg>
-                <span style='font-size:10px; font-weight:800; background:rgba(255,255,255,0.25); padding:2px 8px; border-radius:99px;'>IG</span>
+                <span style='font-size:10px; font-weight:800; background:rgba(0,0,0,0.28); padding:2px 8px; border-radius:99px;'>IG + TIKTOK</span>
               </div>
               <div style='margin-top:14px;'>
-                <div class='pm-title-xl' style='font-size:19px; color:#FFFFFF;'>Pa´l Maestro en IG</div>
-                <div class='pm-tech-italic' style='color:rgba(255,255,255,0.92); margin-top:4px;'>@pal_maestro →</div>
+                <div class='pm-title-xl' style='font-size:19px; color:#FFFFFF;'>Videos diarios</div>
+                <div class='pm-tech-italic' style='color:rgba(255,255,255,0.95); margin-top:4px;'>@pal_maestro →</div>
               </div>
             </a>
           </div>
@@ -161,8 +439,8 @@
           <!-- Nota rápida editable desde config.json -->
           <div class='pm-card pm-note-card'>
             <div class='pm-washi red'/>
-            <div id='pm-note-label' style='font-size:11px; font-weight:800; color:#8D4B26; text-transform:uppercase;'>Nota rápida del mesón</div>
-            <p id='pm-note-text' style='font-size:12.5px; margin:6px 0 0; line-height:1.48;'>Hola maquinon@s, busquen y vean lo que quieran, se los permito.</p>
+            <div id='pm-note-label' style='font-size:11px; font-weight:800; color:#683316; text-transform:uppercase;'>Nota del mesón</div>
+            <p id='pm-note-text' style='font-size:12.5px; margin:6px 0 0; line-height:1.48;'>Hola maquinon@s: partimos la temporada de ¿Cachai o no? con pregunta nueva todos los días.</p>
           </div>
         </div>
       </section>
@@ -178,7 +456,7 @@
             <b:if cond='data:view.isMultipleItems'>
               <div class='pm-section-head'>
                 <div>
-                  <span class='pm-badge' style='background:#22C55E; color:#FFFFFF;'>Blogger Feed</span>
+                  <span class='pm-badge' style='background:#22C55E; color:#1F2536;'>Cuaderno de Obra</span>
                   <h2 class='pm-title-xl' style='font-size:30px; margin:8px 0 4px;'>
                     <b:if cond='data:view.isLabelSearch'>
                       Etiqueta: <data:view.search.label/>
@@ -188,7 +466,7 @@
                       Pa´ leer e indagar
                     </b:if>
                   </h2>
-                  <div class='pm-tech-italic'>Artículos, ensayos de obra y curiosidades de diseño</div>
+                  <div class='pm-tech-italic'>Apuntes de construcción, datos de taller y curiosidades de diseño</div>
                 </div>
               </div>
 
@@ -220,7 +498,7 @@
                       </div>
                       <div class='pm-post-foot'>
                         <span class='pm-tech-italic'>Artículo</span>
-                        <a expr:href='data:post.url' style='font-weight:800; color:#EF3B39;'>Leer recorte →</a>
+                        <a expr:href='data:post.url' style='font-weight:800; color:#C92325;'>Leer recorte →</a>
                       </div>
                     </div>
                   </article>
@@ -318,7 +596,7 @@
 
       <!-- Tu feed de Instagram de CommonNinja preservado -->
       <section class='pm-card pm-widget-box' style='margin-top:22px;'>
-        <h2 class='pm-title-xl' style='font-size:22px; margin:0 0 12px;'>Pa´l Maestro en INSTAGRAAAM</h2>
+        <h2 class='pm-title-xl' style='font-size:22px; margin:0 0 12px;'>Lo último en @pal_maestro</h2>
         <script defer='defer' src='https://cdn.commoninja.com/sdk/latest/commonninja.js'/>
         <div class='commonninja_component pid-4dfbf880-b8d1-423e-bd3b-7993d2021188'/>
       </section>
@@ -326,30 +604,30 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class='pm-footer'>
-      <div><strong>Pa´l Maestro</strong> · Hecho en Chile con mate, planos y código libre sobre Blogger.</div>
+      <div><strong>Pa´l Maestro</strong> · Hecho en Chile con mate, planos y herramientas propias.</div>
       <div class='pm-tech-italic' style='color:#7DD3FC;'>
-        <a href='https://www.palmaestro.xyz'>palmaestro.xyz</a> · <a href='https://www.instagram.com/pal_maestro/' rel='noopener' target='_blank'>@pal_maestro</a>
+        <a href='https://www.palmaestro.xyz'>palmaestro.xyz</a> · <a href='https://www.instagram.com/pal_maestro/' rel='noopener' target='_blank'>Instagram</a> · <a href='https://www.tiktok.com/@pal_maestro' rel='noopener' target='_blank'>TikTok</a>
       </div>
     </footer>
   </div>
 
   <!-- ==================== BARRA INFERIOR MÓVIL TIPO APP ==================== -->
-  <nav class='pm-mobile-bar'>
-    <a href='/#herramientas' style='color:#EF3B39;'>
+  <nav aria-label='Accesos rápidos móvil' class='pm-mobile-bar'>
+    <a href='/#creadores' style='color:#C92325;'>
+      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>
+      Creadores
+    </a>
+    <a href='/#chasquilla'>
       <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/></svg>
-      Tools
+      Chasquilla
     </a>
-    <a href='/#blog'>
-      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z'/><path d='M10 6h8v4h-8V6Z'/></svg>
-      Blog
+    <a href='/#datazos'>
+      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><circle cx='12' cy='12' r='9'/><path d='M12 3v18M3 12h18'/></svg>
+      Datazos
     </a>
-    <a href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html'>
-      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><path d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/></svg>
-      Compras
-    </a>
-    <a href='https://www.instagram.com/pal_maestro/' rel='noopener' style='color:#EC4899;' target='_blank'>
-      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><rect height='20' rx='5' width='20' x='2' y='2'/><circle cx='12' cy='12' r='4'/></svg>
-      IG
+    <a href='https://www.palmaestro.xyz/p/cachaiono.html' style='color:#1C2754;'>
+      <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><line x1='12' x2='12.01' y1='17' y2='17'/></svg>
+      Día #1
     </a>
   </nav>
 

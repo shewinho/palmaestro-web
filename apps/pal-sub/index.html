@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pa´l Sub de Pa´l Maestro: genera subtítulos palabra por palabra gratis y directo en tu navegador. Edita altura, tipografía y exporta en MP4, Overlay para CapCut/Premiere, SRT y ASS sin marca de agua." />
+  <title>Pa´l Sub · Subtítulos Automáticos Gratis · Pa´l Maestro</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pa´l Sub",
+    "url": "https://www.palmaestro.xyz/p/pal-sub.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-CL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Caveat:wght@700&family=Fredoka:wght@700&family=Inter:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Grotesk:wght@700&family=Titan+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../loader/palmaestro-loader.js"></script>
+  <script defer src="./mediabunny.min.js"></script>
+</head>
+<body>
+  <div class="ps-app">
+    <!-- Encabezado oficial estilo Mesón Digital Pa'l Maestro -->
+    <header class="ps-header">
+      <div class="ps-brand">
+        <div class="ps-brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M6 12h4"/><path d="M14 12h4"/><path d="M6 16h8"/><path d="M17 16h1"/></svg>
+        </div>
+        <div>
+          <div class="ps-brand-row">
+            <h1 class="pm-title-xl ps-title">Pa´l<span class="pm-zine-accent">Sub</span></h1>
+            <span class="pm-badge ps-badge-free">Gratis · En tu navegador</span>
+          </div>
+          <p class="pm-tech-italic ps-tech-sub">Subtítulos palabra por palabra · Arrastra la altura · Exporta Overlay para CapCut/Premiere, MP4, SRT y ASS</p>
+        </div>
+      </div>
+      <div class="ps-header-actions">
+        <button type="button" class="ps-chip-btn" id="btnDemo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span>Probar Demo</span>
+        </button>
+        <button type="button" class="ps-chip-btn" id="btnImportSrt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Importar .SRT</span>
+        </button>
+        <input type="file" id="inpSrt" accept=".srt,.vtt" hidden />
+      </div>
+    </header>
+
+    <!-- Galería visual de estilos de subtítulos -->
+    <section class="ps-presets-bar" aria-label="Estilos visuales">
+      <div class="ps-presets-top">
+        <span class="ps-presets-label">ESTILOS DE SUBTÍTULOS · MESÓN EDITORIAL:</span>
+        <div class="ps-cat-tabs" id="presetTabs">
+          <button type="button" class="ps-cat-tab active" data-cat="all">Todos (16)</button>
+          <button type="button" class="ps-cat-tab" data-cat="palmaestro">Pa´l Maestro</button>
+          <button type="button" class="ps-cat-tab" data-cat="dynamic">Dinámicos</button>
+          <button type="button" class="ps-cat-tab" data-cat="social">Redes</button>
+          <button type="button" class="ps-cat-tab" data-cat="business">Limpios</button>
+          <button type="button" class="ps-cat-tab" data-cat="retro">Retro</button>
+        </div>
+      </div>
+      <div class="ps-presets-grid" id="presetBar"></div>
+    </section>
+
+    <main class="ps-grid">
+      <!-- COLUMNA IZQUIERDA: CONTROLES -->
+      <aside class="ps-col-left">
+        <!-- 1. VIDEO Y TRANSCRIPCION LOCAL -->
+        <section class="ps-card">
+          <div class="ps-card-head">
+            <h2>1. Video y Transcripción</h2>
+            <span class="ps-tag" id="vidMeta">Sin video</span>
+          </div>
+
+          <label class="ps-dropzone" id="dropzone">
+            <input type="file" id="inpVideo" accept="video/*,audio/*,.mov,.mp4,.webm,.m4v,.mp3,.wav,.m4a" hidden />
+            <span class="ps-dz-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+            </span>
+            <strong id="dzTitle">Sube tu video o audio aquí (MP4, MOV, WebM, MP3, WAV)</strong>
+            <small>Tu archivo se procesa directo en tu navegador, sin subirse a servidores externos.</small>
+          </label>
+
+          <div class="ps-row">
+            <label>Motor de voz local
+              <select id="selModel">
+                <option value="onnx-community/whisper-base_timestamped" selected>Rápido · Base (~150 MB)</option>
+                <option value="onnx-community/whisper-small_timestamped">Preciso Español · Small (~300 MB)</option>
+              </select>
+            </label>
+            <label>Idioma
+              <select id="selLang">
+                <option value="spanish" selected>Español (Chile / Latam)</option>
+                <option value="english">Inglés</option>
+                <option value="portuguese">Portugués</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="button" class="ps-btn ps-btn-pri ps-btn-lg" id="btnTranscribe">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <span>Transcribir automáticamente</span>
+          </button>
+
+          <div class="ps-progress-wrap" id="aiProgWrap" hidden>
+            <div class="ps-progress-bar"><div class="ps-progress-fill" id="aiProgFill"></div></div>
+            <small id="aiProgTxt">Preparando motor de transcripción...</small>
+          </div>
+        </section>
+
+        <!-- 2. ESTILO, TIPOGRAFIA Y POSICION -->
+        <section class="ps-card">
+          <div class="ps-card-head">
+            <h2>2. Diseño, Animación y Posición</h2>
+            <button type="button" class="ps-btn ps-btn-sm" id="btnCenterPos">Centrar</button>
+          </div>
+
+          <div class="ps-row">
+            <label>Animación
+              <select id="selAnim">
+                <option value="pill" selected>Pastilla / Caja Activa</option>
+                <option value="pulse">Pulso + Brillo</option>
+                <option value="glide">Deslizamiento suave</option>
+                <option value="pop">Rebote elástico</option>
+                <option value="karaoke">Destacado karaoke</option>
+                <option value="slide">Deslizado editorial</option>
+                <option value="typewriter">Golpe palabra por palabra</option>
+              </select>
+            </label>
+            <label>Tipografía
+              <select id="selFont">
+                <option value="Allo" selected>Allo (Oficial Pa´l Maestro)</option>
+                <option value="Titan One">Titan One (Redondeada gruesa)</option>
+                <option value="Fredoka">Fredoka Bold (Suave redonda)</option>
+                <option value="Montserrat">Montserrat Black</option>
+                <option value="Playfair Display">Playfair Display (Editorial)</option>
+                <option value="Anton">Anton (Impacto gigante)</option>
+                <option value="Oswald">Oswald Bold</option>
+                <option value="Caveat">Caveat (Manuscrita)</option>
+                <option value="Bangers">Bangers (Cómic obra)</option>
+                <option value="Space Grotesk">Space Grotesk</option>
+                <option value="Inter">Inter Bold</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ps-row">
+            <label>Fondo / Caja del texto
+              <select id="selBoxStyle">
+                <option value="pill_active">Pastilla solo en palabra activa</option>
+                <option value="none">Sin caja (texto limpio)</option>
+                <option value="white_card">Tarjeta blanca</option>
+                <option value="black_bar">Barra negra cine</option>
+                <option value="charcoal">Caja gris carbón</option>
+                <option value="marker">Destacador / Subrayado</option>
+              </select>
+            </label>
+            <label>Resplandor (<span id="valGlow">0</span>px)
+              <input type="range" id="rngGlow" min="0" max="40" value="0" />
+            </label>
+          </div>
+
+          <div class="ps-row">
+            <label>Altura Y (<span id="valPosY">74</span>%)
+              <input type="range" id="rngPosY" min="10" max="92" value="74" />
+            </label>
+            <label>Posición X (<span id="valPosX">50</span>%)
+              <input type="range" id="rngPosX" min="15" max="85" value="50" />
+            </label>
+          </div>
+
+          <div class="ps-row">
+            <label>Tamaño (<span id="valSize">68</span>px)
+              <input type="range" id="rngSize" min="28" max="130" value="68" />
+            </label>
+            <label>Palabras por bloque (<span id="valWpl">3</span>)
+              <input type="range" id="rngWpl" min="1" max="6" value="3" />
+            </label>
+          </div>
+
+          <div class="ps-row">
+            <label>Ancho máx. (<span id="valMaxW">84</span>%)
+              <input type="range" id="rngMaxW" min="40" max="96" value="84" />
+            </label>
+            <label>Grosor borde (<span id="valStroke">8</span>px)
+              <input type="range" id="rngStroke" min="0" max="18" value="8" />
+            </label>
+          </div>
+
+          <div class="ps-colors">
+            <label>Texto <input type="color" id="colText" value="#FFFFFF" /></label>
+            <label>Activa <input type="color" id="colActive" value="#FFD000" /></label>
+            <label>Borde <input type="color" id="colStroke" value="#1F2536" /></label>
+            <label>Caja/Pill <input type="color" id="colBox" value="#EF3B39" /></label>
+          </div>
+
+          <div class="ps-checks">
+            <label class="ps-chk"><input type="checkbox" id="chkUpper" checked /> MAYÚSCULAS</label>
+            <label class="ps-chk"><input type="checkbox" id="chkItalic" /> Cursiva</label>
+            <label class="ps-chk"><input type="checkbox" id="chkTilt" /> Inclinación dinámica</label>
+            <label class="ps-chk"><input type="checkbox" id="chkShadow" checked /> Sombra</label>
+          </div>
+        </section>
+
+        <!-- 3. EXPORTACION PARA EDITORES DE VIDEO -->
+        <section class="ps-card ps-card-export">
+          <div class="ps-card-head">
+            <h2>3. Exportar para Editor o Listo</h2>
+            <span class="ps-tag ps-tag-green">Sin marca de agua</span>
+          </div>
+
+          <p class="ps-hint"><b>Dato de edición:</b> si usas CapCut, Premiere o DaVinci, exporta el <b>Overlay Chroma Verde (MP4)</b> o <b>Transparente (WebM)</b> para mover o escalar los subtítulos directo en tu línea de tiempo.</p>
+
+          <div class="ps-export-grid">
+            <button type="button" class="ps-btn ps-btn-green" id="btnExpChroma">
+              Overlay Chroma Verde (MP4)
+              <small>Chroma Key en 1 clic en CapCut, Premiere o DaVinci</small>
+            </button>
+            <button type="button" class="ps-btn ps-btn-blue" id="btnExpAlpha">
+              Overlay Transparente (WebM Alfa)
+              <small>Fondo transparente directo al timeline</small>
+            </button>
+            <button type="button" class="ps-btn ps-btn-pri" id="btnExpFull">
+              Video Final Completo (MP4)
+              <small>Video original + audio + subtítulos quemados</small>
+            </button>
+            <div class="ps-row" style="gap:8px">
+              <button type="button" class="ps-btn" id="btnExpSrt">Descargar .SRT</button>
+              <button type="button" class="ps-btn" id="btnExpAss">Descargar .ASS (Estilizado)</button>
+            </div>
+          </div>
+
+          <div class="ps-row" style="margin-top:4px">
+            <label>Color Chroma (si tus subs son verdes, usa azul)
+              <select id="selChromaColor">
+                <option value="#00FF00" selected>Verde Chroma (#00FF00)</option>
+                <option value="#0000FF">Azul Chroma (#0000FF)</option>
+                <option value="#FF00FF">Magenta Chroma (#FF00FF)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ps-progress-wrap" id="expProgWrap" hidden>
+            <div class="ps-progress-bar"><div class="ps-progress-fill" id="expProgFill"></div></div>
+            <div class="ps-row" style="justify-content:space-between">
+              <small id="expProgTxt">Exportando...</small>
+              <button type="button" class="ps-btn ps-btn-sm ps-btn-red" id="btnCancelExp">Cancelar</button>
+            </div>
+          </div>
+          <div id="expOut"></div>
+        </section>
+      </aside>
+
+      <!-- COLUMNA DERECHA: PREVIEW INTERACTIVO + EDITOR DE PALABRAS -->
+      <section class="ps-col-right">
+        <div class="ps-stage-card">
+          <div class="ps-stage-top">
+            <div class="ps-stage-btns">
+              <button type="button" class="ps-btn ps-btn-green" id="btnPlay">Reproducir</button>
+              <button type="button" class="ps-btn ps-btn-sm" id="btnPreviewMode">Vista: Video + Subs</button>
+            </div>
+            <span class="ps-time" id="timeDisplay">00:00.0 / 00:00.0</span>
+          </div>
+
+          <div class="ps-canvas-wrap" id="canvasWrap">
+            <canvas id="cv" width="1080" height="1920"></canvas>
+            <div class="ps-drag-tip">Arrastra los subtítulos en la pantalla para ajustar su altura</div>
+          </div>
+
+          <input type="range" id="rngSeek" class="ps-seek" min="0" max="10" step="0.02" value="0" aria-label="Línea de tiempo del video" />
+        </div>
+
+        <!-- EDITOR DE PALABRAS Y TIEMPOS -->
+        <section class="ps-card">
+          <div class="ps-card-head">
+            <h2>Editor de Palabras y Tiempos <span class="ps-tag" id="wordCount">0 palabras</span></h2>
+            <button type="button" class="ps-btn ps-btn-sm" id="btnAddWord">+ Agregar palabra</button>
+          </div>
+          <small class="ps-hint">Haz clic en cualquier palabra para corregir tildes, chilenismos o ajustar su tiempo exacto.</small>
+          <div class="ps-words-list" id="wordsList"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
