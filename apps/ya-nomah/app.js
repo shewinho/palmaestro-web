@@ -755,12 +755,44 @@
 
   function renderZipPanel() {
     const el = $('zipFileList');
+    const heavyBanner = $('zipHeavyBanner');
     if (state.zipOp === 'pack') {
       $('btnZipCreate').disabled = state.zipFiles.length === 0;
       if (!state.zipFiles.length) {
         el.innerHTML = '<p class="yn-empty-mini">Suelta archivos arriba para empaquetarlos en un .ZIP limpio.</p>';
+        if (heavyBanner) heavyBanner.classList.add('is-hidden');
         return;
       }
+
+      const totalBytes = state.zipFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+      const hasHeavyVideo = state.zipFiles.some((f) => E.detectCategory(f) === 'video' && f.size > 100 * 1048576);
+      const isIframe = window.self !== window.top;
+      const canStreamDisk = !isIframe && typeof window.showSaveFilePicker === 'function';
+
+      if (heavyBanner) {
+        if (totalBytes >= 200 * 1048576) {
+          heavyBanner.classList.remove('is-hidden');
+          heavyBanner.classList.toggle('is-stream-ok', canStreamDisk);
+          const videoNote = hasHeavyVideo
+            ? ' Nota: los videos (.mov/.mp4) ya vienen comprimidos; para achicarlos usa «Conversor Total → MP4 (Ultra liviano)».'
+            : '';
+          if (canStreamDisk) {
+            heavyBanner.innerHTML = `<span><strong>Modo disco directo listo (${escapeHtml(E.formatBytes(totalBytes))}):</strong> el ZIP se escribirá directo a tu disco (ZIP64) sin llenar la RAM.${videoNote}</span>`;
+          } else {
+            const directUrl = 'https://shewinho.github.io/palmaestro-web/apps/ya-nomah/#zip';
+            heavyBanner.innerHTML = `
+              <span><strong>Paquete pesado (${escapeHtml(E.formatBytes(totalBytes))}):</strong> para crear ZIPs de varios GB sin límite de RAM, ábrelo en pestaña directa (Chrome/Edge) y se guardará directo al disco.${videoNote}</span>
+              <a class="pm-btn" href="${directUrl}" target="_blank" rel="noopener">Abrir modo disco (GB) ↗</a>`;
+          }
+        } else if (hasHeavyVideo) {
+          heavyBanner.classList.remove('is-hidden');
+          heavyBanner.classList.remove('is-stream-ok');
+          heavyBanner.innerHTML = '<span><strong>Dato técnico:</strong> los videos (.mov/.mp4) ya vienen comprimidos; el ZIP los empaqueta rápido sin reducir mucho su peso. Para achicar un video usa «Conversor Total → MP4 (Ultra liviano)».</span>';
+        } else {
+          heavyBanner.classList.add('is-hidden');
+        }
+      }
+
       el.innerHTML = state.zipFiles.map((f, idx) => `
         <div class="yn-mini-row">
           <div class="yn-mini-row-info">
@@ -772,6 +804,7 @@
           </div>
         </div>`).join('');
     } else {
+      if (heavyBanner) heavyBanner.classList.add('is-hidden');
       if (!state.zipEntries.length) {
         el.innerHTML = '<p class="yn-empty-mini">Suelta un archivo .ZIP en la zona superior para explorar y extraer su contenido.</p>';
         return;
@@ -1068,7 +1101,7 @@
       if (extBtn) {
         const item = state.zipEntries[Number(extBtn.dataset.zipExtract)];
         if (item) {
-          const blob = await item.entry.async('blob');
+          const blob = typeof item.getBlob === 'function' ? await item.getBlob() : await item.entry.async('blob');
           triggerDownload(blob, item.name);
         }
         return;
@@ -1077,7 +1110,7 @@
       if (sendBtn) {
         const item = state.zipEntries[Number(sendBtn.dataset.zipSend)];
         if (item) {
-          const blob = await item.entry.async('blob');
+          const blob = typeof item.getBlob === 'function' ? await item.getBlob() : await item.entry.async('blob');
           const file = new File([blob], item.name, { type: blob.type });
           setMode('convert');
           addFilesToConvertQueue([file]);
@@ -1096,26 +1129,54 @@
 
     $('btnZipCreate').addEventListener('click', async () => {
       if (!state.zipFiles.length) return;
-      loaderShow('Optimizando y comprimiendo ZIP...', 10);
+      const totalBytes = state.zipFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+      const cleanName = ($('inpZipName').value || 'paquete-ya-nomah.zip').replace(/\.zip$/i, '') + '.zip';
+      let fileHandle = null;
+
+      // Para paquetes >= 200 MB pedimos destino en disco DENTRO del clic para streaming sin llenar RAM
+      if (totalBytes >= 200 * 1048576 && typeof window.showSaveFilePicker === 'function') {
+        try {
+          fileHandle = await window.showSaveFilePicker({
+            suggestedName: cleanName,
+            types: [{ description: 'Archivo ZIP', accept: { 'application/zip': ['.zip'] } }]
+          });
+        } catch (pickErr) {
+          if (pickErr && pickErr.name === 'AbortError') {
+            showToast('Guardado cancelado.');
+            return;
+          }
+          if (pickErr && pickErr.name === 'SecurityError') {
+            showToast('Abre Ya Nomáh en pestaña directa (botón amarillo arriba) para guardar ZIPs de varios GB directo al disco.', 5000);
+            return;
+          }
+        }
+      }
+
+      loaderShow(fileHandle ? 'Escribiendo ZIP directo al disco...' : 'Optimizando y comprimiendo ZIP...', 8);
       try {
-        const res = await E.packZip(state.zipFiles, $('inpZipName').value, {
+        const res = await E.packZip(state.zipFiles, cleanName, {
           level: state.zipLevel,
-          smartOptimize: state.zipSmart
+          smartOptimize: state.zipSmart,
+          fileHandle
         }, (p, m) => loaderProgress(p, m));
         loaderFinish(700);
-        triggerDownload(res.blob, res.filename);
+        if (!res.savedToDisk && res.blob) {
+          triggerDownload(res.blob, res.filename);
+        }
         const banner = $('zipSavingsBanner');
+        const diskTag = res.savedToDisk ? 'Guardado directo al disco · ' : '';
         const diffMsg = res.savedPct > 0
-          ? `Ahorro real: ${E.formatBytes(res.inputBytes)} → ${E.formatBytes(res.outputBytes)} (-${res.savedPct}% menos peso · DEFLATE ${res.deflateLevel}${res.optimizedCount ? ` · ${res.optimizedCount} optimizado(s)` : ''})`
-          : `ZIP generado: ${E.formatBytes(res.outputBytes)} (DEFLATE ${res.deflateLevel})`;
+          ? `${diskTag}Ahorro real: ${E.formatBytes(res.inputBytes)} → ${E.formatBytes(res.outputBytes)} (-${res.savedPct}% menos peso · DEFLATE ${res.deflateLevel}${res.optimizedCount ? ` · ${res.optimizedCount} optimizado(s)` : ''})`
+          : `${diskTag}ZIP generado: ${E.formatBytes(res.outputBytes)} (DEFLATE ${res.deflateLevel})`;
         if (banner) {
           banner.textContent = diffMsg;
           banner.classList.remove('is-hidden');
         }
-        showToast(`¡ZIP listo! ${diffMsg}`, 4200);
+        showToast(`¡ZIP listo! ${diffMsg}`, 4500);
       } catch (err) {
         loaderHide();
-        showToast('Error al crear ZIP: ' + err.message, 4000);
+        const msg = (err && err.message) ? err.message : String(err || 'Error al crear ZIP');
+        showToast('Error al crear ZIP: ' + msg, 5000);
       }
       notifyIframeHeight();
     });
@@ -1131,7 +1192,8 @@
   function init() {
     bindEvents();
     setZipCompression(55, true);
-    setMode('convert');
+    const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+    setMode(['convert', 'pdf', 'ocr', 'zip'].includes(hash) ? hash : 'convert');
     setPdfOp('merge');
     notifyIframeHeight();
   }

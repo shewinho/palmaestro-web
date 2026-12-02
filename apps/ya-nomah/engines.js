@@ -11,6 +11,7 @@
     pdfjsWorker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
     jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
     jszip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js',
+    zipjs: 'https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.53/dist/zip-full.min.js',
     xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
     mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
     docx: 'https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js',
@@ -86,6 +87,17 @@
   async function ensureJsZip() {
     await loadScript(CDN.jszip, () => !!global.JSZip);
     return global.JSZip;
+  }
+
+  async function ensureZipJs() {
+    await loadScript(CDN.zipjs, () => !!(global.zip && global.zip.ZipWriter));
+    if (!global.zip._ynConfigured) {
+      try {
+        global.zip.configure({ useWebWorkers: true, useCompressionStream: true });
+      } catch (_) {}
+      global.zip._ynConfigured = true;
+    }
+    return global.zip;
   }
 
   async function ensureXlsx() {
@@ -259,7 +271,8 @@
     if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / 1048576).toFixed(2) + ' MB';
+    if (bytes < 1073741824) return (bytes / 1048576).toFixed(2) + ' MB';
+    return (bytes / 1073741824).toFixed(2) + ' GB';
   }
 
   function detectCategory(file) {
@@ -1472,81 +1485,160 @@
     return { blob: file, name: file.name, optimized: false };
   }
 
+  const PRECOMPRESSED_EXTS = new Set([
+    'mp4', 'mov', 'mkv', 'webm', 'm4v', 'avi', 'ogv',
+    'mp3', 'aac', 'm4a', 'ogg', 'flac', 'opus',
+    'zip', 'rar', '7z', 'gz', 'bz2', 'xz', 'zst',
+    'woff2', 'avif', 'webp'
+  ]);
+
   async function packZip(files, zipName, zipOpts = {}, onProgress) {
-    const JSZip = await ensureJsZip();
-    const zip = new JSZip();
+    const zip = await ensureZipJs();
     const profile = describeZipProfile(zipOpts.level ?? 55, zipOpts.smartOptimize !== false);
     const totalInputBytes = files.reduce((acc, f) => acc + (f.size || 0), 0);
-    const usedNames = new Map();
-    let optimizedCount = 0;
+    const cleanName = (zipName || 'paquete-ya-nomah.zip').replace(/\.zip$/i, '') + '.zip';
+    const fileHandle = zipOpts.fileHandle || null;
 
-    for (let i = 0; i < files.length; i++) {
-      const f = files[i];
-      const basePct = Math.round((i / Math.max(1, files.length)) * 55);
-      const span = 55 / Math.max(1, files.length);
-      if (onProgress) onProgress(basePct + 2, `Optimizando ${f.name} (${i + 1}/${files.length})...`);
-
-      let entryBlob = f;
-      let entryName = f.name || `archivo-${i + 1}`;
-      if (zipOpts.smartOptimize !== false && profile.level >= 26) {
-        const opt = await optimizeFileForZip(f, profile, (subPct, msg) => {
-          if (onProgress) onProgress(Math.round(basePct + (subPct / 100) * span), msg);
-        });
-        entryBlob = opt.blob;
-        entryName = opt.name;
-        if (opt.optimized) optimizedCount++;
-      }
-
-      if (usedNames.has(entryName)) {
-        const count = usedNames.get(entryName) + 1;
-        usedNames.set(entryName, count);
-        const e = getExt(entryName);
-        entryName = e ? `${getBaseName(entryName)}-${count}.${e}` : `${entryName}-${count}`;
-      } else {
-        usedNames.set(entryName, 1);
-      }
-
-      zip.file(entryName, entryBlob, {
-        compression: 'DEFLATE',
-        compressionOptions: { level: profile.deflateLevel }
-      });
+    if (!fileHandle && totalInputBytes > 700 * 1048576) {
+      throw new Error('Para paquetes de más de 700 MB usa el modo «Guardar directo a disco» (en Chrome/Edge en pestaña directa) para no llenar la RAM del navegador.');
     }
 
-    const blob = await zip.generateAsync({
-      type: 'blob',
-      compression: 'DEFLATE',
-      compressionOptions: { level: profile.deflateLevel }
-    }, (meta) => {
-      if (onProgress) onProgress(Math.round(58 + meta.percent * 0.40), `Comprimiendo ZIP (DEFLATE ${profile.deflateLevel} · ${Math.round(meta.percent)}%)...`);
+    let writable = null;
+    let blobWriter = null;
+    if (fileHandle) {
+      writable = await fileHandle.createWritable();
+    } else {
+      blobWriter = new zip.BlobWriter('application/zip');
+    }
+
+    const zipWriter = new zip.ZipWriter(writable || blobWriter, {
+      zip64: true,
+      bufferedWrite: true
     });
 
-    const cleanName = (zipName || 'paquete-ya-nomah.zip').replace(/\.zip$/i, '') + '.zip';
-    const savedPct = Math.round((1 - blob.size / Math.max(1, totalInputBytes)) * 100);
-    return {
-      blob,
-      filename: cleanName,
-      inputBytes: totalInputBytes,
-      outputBytes: blob.size,
-      savedPct,
-      optimizedCount,
-      deflateLevel: profile.deflateLevel
-    };
+    const usedNames = new Map();
+    let optimizedCount = 0;
+    let processedBytes = 0;
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const origSize = Math.max(1, f.size || 0);
+        const fileStartPct = Math.round((processedBytes / Math.max(1, totalInputBytes)) * 92);
+        const fileWeightPct = (origSize / Math.max(1, totalInputBytes)) * 92;
+
+        if (onProgress) {
+          onProgress(
+            Math.max(4, Math.min(94, fileStartPct)),
+            `Preparando ${f.name} (${i + 1}/${files.length})...`
+          );
+        }
+
+        let entryBlob = f;
+        let entryName = f.name || `archivo-${i + 1}`;
+        // Evita intentar optimizar imágenes/PDFs descomunales (> 120 MB) en canvas RAM
+        if (zipOpts.smartOptimize !== false && profile.level >= 26 && f.size < 120 * 1048576) {
+          const opt = await optimizeFileForZip(f, profile, (subPct, msg) => {
+            if (onProgress) {
+              const p = Math.round(fileStartPct + (subPct / 100) * fileWeightPct * 0.45);
+              onProgress(Math.min(94, p), `[${i + 1}/${files.length}] ${msg}`);
+            }
+          });
+          entryBlob = opt.blob;
+          entryName = opt.name;
+          if (opt.optimized) optimizedCount++;
+        }
+
+        if (usedNames.has(entryName)) {
+          const count = usedNames.get(entryName) + 1;
+          usedNames.set(entryName, count);
+          const e = getExt(entryName);
+          entryName = e ? `${getBaseName(entryName)}-${count}.${e}` : `${entryName}-${count}`;
+        } else {
+          usedNames.set(entryName, 1);
+        }
+
+        const outExt = getExt(entryName);
+        // Archivos ya comprimidos (videos, zips, mp3, webp) se guardan en nivel 0 para fluir a velocidad de disco
+        const entryDeflateLevel = PRECOMPRESSED_EXTS.has(outExt) ? 0 : profile.deflateLevel;
+        const modeLabel = fileHandle ? 'Escribiendo directo a disco' : 'Comprimiendo';
+
+        await zipWriter.add(entryName, new zip.BlobReader(entryBlob), {
+          level: entryDeflateLevel,
+          zip64: true,
+          onprogress: (written, total) => {
+            if (onProgress && total > 0) {
+              const ratio = Math.min(1, written / total);
+              const pct = Math.min(96, Math.max(5, Math.round(fileStartPct + ratio * fileWeightPct)));
+              onProgress(pct, `${modeLabel}: ${entryName} (${Math.round(ratio * 100)}%)`);
+            }
+          }
+        });
+
+        processedBytes += origSize;
+      }
+
+      if (onProgress) onProgress(97, 'Cerrando índice ZIP64...');
+      const finalBlob = await zipWriter.close();
+
+      if (fileHandle) {
+        let outSize = totalInputBytes;
+        let outName = cleanName;
+        try {
+          const savedFile = await fileHandle.getFile();
+          outSize = savedFile.size;
+          outName = savedFile.name || cleanName;
+        } catch (_) {}
+        const savedPct = Math.round((1 - outSize / Math.max(1, totalInputBytes)) * 100);
+        return {
+          blob: null,
+          savedToDisk: true,
+          filename: outName,
+          inputBytes: totalInputBytes,
+          outputBytes: outSize,
+          savedPct,
+          optimizedCount,
+          deflateLevel: profile.deflateLevel
+        };
+      }
+
+      const savedPct = Math.round((1 - finalBlob.size / Math.max(1, totalInputBytes)) * 100);
+      return {
+        blob: finalBlob,
+        savedToDisk: false,
+        filename: cleanName,
+        inputBytes: totalInputBytes,
+        outputBytes: finalBlob.size,
+        savedPct,
+        optimizedCount,
+        deflateLevel: profile.deflateLevel
+      };
+    } catch (err) {
+      if (writable) {
+        try { await writable.abort(); } catch (_) {}
+      }
+      const msg = (err && err.message) ? err.message : String(err || 'Error al crear ZIP');
+      if (/memory|oom|allocation|array length|rangeerror/i.test(msg)) {
+        throw new Error('El paquete supera la memoria RAM disponible del navegador. Ábrelo en pestaña directa (Chrome/Edge) para guardar directo al disco sin límite de tamaño.');
+      }
+      throw err;
+    }
   }
 
   async function inspectZip(file) {
-    const JSZip = await ensureJsZip();
-    const zip = await JSZip.loadAsync(await file.arrayBuffer());
-    const entries = [];
-    zip.forEach((relPath, entry) => {
-      if (!entry.dir) {
-        entries.push({
-          path: relPath,
-          name: relPath.split('/').pop() || relPath,
-          uncompressedSize: entry._data ? entry._data.uncompressedSize : 0,
-          entry
-        });
-      }
-    });
+    const zip = await ensureZipJs();
+    const reader = new zip.ZipReader(new zip.BlobReader(file));
+    const rawEntries = await reader.getEntries();
+    const entries = rawEntries
+      .filter((entry) => !entry.directory)
+      .map((entry) => ({
+        path: entry.filename,
+        name: entry.filename.split('/').pop() || entry.filename,
+        uncompressedSize: entry.uncompressedSize || 0,
+        async getBlob() {
+          return entry.getData(new zip.BlobWriter());
+        }
+      }));
     return entries;
   }
 
