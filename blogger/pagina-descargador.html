@@ -1,0 +1,23 @@
+<!-- Pegar en Blogger → Páginas → /p/descargar-videos-gratis.html en Vista HTML -->
+<div style="position:relative;">
+  <div id="pm-descargador-loading" style="display:flex;justify-content:center;padding:32px 0;">
+    <palmaestro-loader loop size="230" show-status></palmaestro-loader>
+  </div>
+  <iframe
+    id="pm-descargador-frame"
+    class="iframe-wrapper-maestro"
+    src="https://shewinho.github.io/palmaestro-web/apps/descargador/"
+    title="Descargador de Videos · Pa´l Maestro"
+    style="width:100%;min-height:820px;border:0;display:none;"
+    onload="document.getElementById('pm-descargador-loading').style.display='none';this.style.display='block';"
+    allowfullscreen>
+  </iframe>
+</div>
+<script>
+  window.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'pm-descargador-height') {
+      var fr = document.getElementById('pm-descargador-frame');
+      if (fr) fr.style.minHeight = Math.max(720, Number(ev.data.height || 820)) + 'px';
+    }
+  });
+</script>
