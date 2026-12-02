@@ -27,6 +27,14 @@
       .pm-bar-track.visible { display: block; }
       .pm-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF5A1F 0%, #EF3B39 65%, #38BDF8 100%); transition: width 60ms linear; }
       @keyframes pmSparklePop { 0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.7; } 50% { transform: scale(1.18) rotate(18deg); opacity: 1; } }
+      @keyframes pmLoaderBoil {
+        0%   { filter: url(#pm-loader-boil-0); }
+        25%  { filter: url(#pm-loader-boil-1); }
+        50%  { filter: url(#pm-loader-boil-2); }
+        75%  { filter: url(#pm-loader-boil-3); }
+      }
+      svg.pm-svg { animation: pmLoaderBoil 0.56s steps(1) infinite; }
+      @media (prefers-reduced-motion: reduce) { svg.pm-svg { animation: none; filter: none; } }
       .pm-sparkle { transform-box: fill-box; transform-origin: center; animation: pmSparklePop 1.2s ease-in-out infinite; }
     </style>
     <div class="pm-wrap">
@@ -36,6 +44,10 @@
       </div>
       <svg class="pm-svg" viewBox="0 0 360 205" role="img" aria-label="Cargando Pa´l Maestro">
         <defs>
+          <filter id="pm-loader-boil-0"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="pm-loader-boil-1"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="pm-loader-boil-2"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="pm-loader-boil-3"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
           <clipPath id="pm-kettle-clip"><path d="M 150 82 C 130 88, 121 114, 126 135 C 128 141, 134 144, 142 144 L 218 144 C 226 144, 232 141, 234 135 C 239 114, 230 88, 210 82 Z" /></clipPath>
           <clipPath id="pm-mate-clip"><path d="M 204 143 A 29 7.5 0 0 0 261 143 C 262 161, 259 177, 253 186 L 247 180 L 240 187 L 233 180 L 226 187 L 219 180 L 212 186 C 206 177, 203 161, 204 143 Z" /></clipPath>
           <radialGradient id="pm-fire-glow" cx="50%" cy="60%" r="55%">

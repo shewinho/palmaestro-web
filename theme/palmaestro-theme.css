@@ -886,14 +886,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--pm-ink);
   color: var(--pm-yellow);
 }
-.pm-tools-groups {
-  display: flex;
-  flex-direction: column;
+.pm-tools-groups,
+#pm-tools-slot {
+  display: flex !important;
+  flex-direction: column !important;
   gap: 22px;
   margin-top: 18px;
 }
 .pm-tool-group {
   scroll-margin-top: 20px;
+  min-width: 0;
 }
 .pm-group-head {
   display: flex;
@@ -949,8 +951,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 16px;
   text-align: left;
   color: var(--pm-ink);
+  min-width: 0;
+  overflow: hidden;
 }
-.pm-tool-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+.pm-tool-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .pm-tool-ico {
   width: 42px;
   height: 42px;
@@ -961,7 +965,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: center;
   flex-shrink: 0;
 }
-.pm-tool-name { font-size: 20px; margin: 0; }
+.pm-tool-name { font-size: 20px; margin: 0; overflow-wrap: break-word; max-width: 100%; }
 .pm-tool-desc { font-size: 12.5px; font-weight: 500; color: #334155; margin: 0; line-height: 1.4; }
 
 /* Contador LED + Stickers */
@@ -1419,4 +1423,55 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .pm-article-wrap { padding: 18px 16px; }
   .pm-mobile-bar { display: flex !important; }
   #pm-toast { bottom: 78px; }
+}
+
+/* 16. EFECTO CARTOON ANTIGUO / LINE BOIL SUTIL (6-7 FPS FANZINE ARTESANAL) */
+@keyframes pmLineBoil {
+  0%   { filter: url(#pm-boil-0); }
+  25%  { filter: url(#pm-boil-1); }
+  50%  { filter: url(#pm-boil-2); }
+  75%  { filter: url(#pm-boil-3); }
+}
+@keyframes pmLineBoilHi {
+  0%   { filter: url(#pm-boil-hi-0); }
+  25%  { filter: url(#pm-boil-hi-1); }
+  50%  { filter: url(#pm-boil-hi-2); }
+  75%  { filter: url(#pm-boil-hi-3); }
+}
+.pm-boil-ready .pm-brand-badge,
+.pm-boil-ready .pm-ransom-wordmark,
+.pm-boil-ready .pm-zine-accent,
+.pm-boil-ready .pm-badge,
+.pm-boil-ready .pm-sticker,
+.pm-boil-ready .pm-washi,
+.pm-boil-ready .pm-tool-ico,
+.pm-boil-ready .pm-mascot-frame,
+.pm-boil-ready .pm-daily-host-card img,
+.pm-boil-ready .pm-boil {
+  animation: pmLineBoil 0.58s steps(1) infinite;
+  will-change: filter;
+}
+.pm-boil-ready .pm-btn:hover,
+.pm-boil-ready .pm-boil-hi {
+  animation: pmLineBoilHi 0.52s steps(1) infinite;
+}
+.pm-boil-ready .pat-trigger:hover.pat-ig {
+  animation: pmGlide32 1.6s linear infinite, pmLineBoilHi 0.52s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-boil-ready .pm-brand-badge,
+  .pm-boil-ready .pm-ransom-wordmark,
+  .pm-boil-ready .pm-zine-accent,
+  .pm-boil-ready .pm-badge,
+  .pm-boil-ready .pm-sticker,
+  .pm-boil-ready .pm-washi,
+  .pm-boil-ready .pm-tool-ico,
+  .pm-boil-ready .pm-mascot-frame,
+  .pm-boil-ready .pm-daily-host-card img,
+  .pm-boil-ready .pm-boil,
+  .pm-boil-ready .pm-btn:hover,
+  .pm-boil-ready .pm-boil-hi {
+    animation: none !important;
+    filter: none !important;
+  }
 }

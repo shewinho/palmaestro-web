@@ -296,6 +296,122 @@
     track.innerHTML = html + html;
   }
 
+  /* ==================== RETROCOMPATIBILIDAD CON PLANTILLA BLOGGER ANTERIOR ==================== */
+  function upgradeLegacyBloggerMarkup(cfg) {
+    // 1. Corrige el contenedor de herramientas si aún trae la clase vieja pm-tools-grid
+    const slot = document.getElementById('pm-tools-slot');
+    if (slot) {
+      slot.classList.remove('pm-tools-grid');
+      slot.classList.add('pm-tools-groups');
+
+      // Inyecta las pestañas de filtro si no existen en la plantilla vieja
+      const toolbox = slot.closest('.pm-toolbox-card');
+      if (toolbox && !document.getElementById('pm-cat-tabs')) {
+        const tabsBar = document.createElement('div');
+        tabsBar.className = 'pm-cat-tabs';
+        tabsBar.id = 'pm-cat-tabs';
+        tabsBar.setAttribute('role', 'tablist');
+        tabsBar.setAttribute('aria-label', 'Filtrar herramientas por categoría');
+        tabsBar.style.marginTop = '12px';
+        tabsBar.innerHTML = `
+          <button aria-selected="true" class="pm-cat-tab is-active" data-filter="all" role="tab" type="button">Todas</button>
+          <button aria-selected="false" class="pm-cat-tab" data-filter="creadores" role="tab" type="button">Creadores</button>
+          <button aria-selected="false" class="pm-cat-tab" data-filter="chasquilla" role="tab" type="button">Chasquilla</button>
+          <button aria-selected="false" class="pm-cat-tab" data-filter="datazos" role="tab" type="button">Datazos</button>
+        `;
+        slot.parentNode.insertBefore(tabsBar, slot);
+      }
+    }
+
+    // 2. Actualiza la cabecera vieja al menú de 3 submenús si aún no existen .pm-dropdown
+    const nav = document.querySelector('header.pm-header nav.pm-nav');
+    if (nav && !nav.querySelector('.pm-dropdown')) {
+      nav.id = nav.id || 'pm-main-nav';
+      const searchForm = nav.querySelector('.pm-search-form');
+      const header = nav.closest('header.pm-header');
+      const brand = header ? header.querySelector('.pm-brand') : null;
+      if (header && brand && !header.querySelector('.pm-header-top')) {
+        const topWrap = document.createElement('div');
+        topWrap.className = 'pm-header-top';
+        brand.parentNode.insertBefore(topWrap, brand);
+        topWrap.appendChild(brand);
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.id = 'pm-menu-toggle';
+        toggleBtn.className = 'pm-btn pm-menu-toggle';
+        toggleBtn.setAttribute('aria-controls', nav.id);
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.setAttribute('aria-label', 'Abrir menú de herramientas');
+        toggleBtn.innerHTML = '<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="18"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg><span>Menú</span>';
+        topWrap.appendChild(toggleBtn);
+      }
+
+      const defs = [
+        { id: 'creadores', label: 'Maestros Creadores', head: 'Herramientas para Maestros Creadores', bg: '#FF5A1F', fg: '#FFFFFF', ico: ICONS.layers, all: '/#creadores', allTxt: 'Ver sección Creadores →' },
+        { id: 'chasquilla', label: 'Maestros Chasquilla', head: 'Herramientas para Maestros Chasquilla', bg: '#38BDF8', fg: '#1F2536', ico: ICONS.wrench, all: '/#chasquilla', allTxt: 'Ver sección Chasquilla →' },
+        { id: 'datazos', label: 'Datazos Maestros', head: 'Datazos Maestros', bg: '#FFD000', fg: '#1F2536', ico: ICONS.wheel, all: '/#datazos', allTxt: 'Ver sección Datazos →' }
+      ];
+      nav.innerHTML = defs.map((d) => `
+        <div class="pm-dropdown" data-cat="${d.id}">
+          <button aria-expanded="false" aria-haspopup="true" class="pat-trigger pm-btn pm-dd-trigger" style="background:${d.bg}; color:${d.fg};" type="button">
+            ${d.ico}
+            <span>${d.label}</span>
+            <svg class="pm-dd-caret" fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewBox="0 0 24 24" width="13"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="pm-submenu" role="menu">
+            <div class="pm-submenu-head">${d.head}</div>
+            <ul></ul>
+            <a class="pm-submenu-all" href="${d.all}">${d.allTxt}</a>
+          </div>
+        </div>
+      `).join('');
+      if (searchForm) nav.appendChild(searchForm);
+    }
+
+    // 3. Inyecta el Spotlight diario de ¿Cachai o no? en portada si la plantilla vieja no lo trae
+    const bento = document.getElementById('herramientas');
+    if (bento && document.body.classList.contains('pm-home-view') && !document.getElementById('pm-cachai-daily-home')) {
+      const sec = document.createElement('section');
+      sec.className = 'pm-card pm-daily-spotlight';
+      sec.id = 'pm-cachai-daily-home';
+      sec.setAttribute('aria-label', 'Pregunta del día de ¿Cachai o no?');
+      sec.innerHTML = `
+        <div class="pm-washi red"></div>
+        <div class="pm-daily-grid">
+          <div class="pm-daily-main">
+            <div class="pm-daily-meta">
+              <span class="pm-badge" id="pm-daily-day-badge" style="background:#C92325; color:#FFFFFF;">¿Cachai o no? · Día #001</span>
+              <span class="pm-badge" id="pm-daily-cat-badge" style="background:#FFD000; color:#1F2536;">Normativa</span>
+              <span class="pm-tech-italic" id="pm-daily-date-label">01/12/2026 · Estreno temporada</span>
+            </div>
+            <h2 class="pm-title-xl pm-daily-question" id="pm-daily-question">¿Qué altura mínima de piso a cielo debe tener un dormitorio o un living, medida en obra terminada?</h2>
+            <div class="pm-daily-options" id="pm-daily-options"></div>
+            <div class="pm-daily-feedback" hidden id="pm-daily-feedback"></div>
+          </div>
+          <aside class="pm-daily-side">
+            <div class="pm-daily-host-card">
+              <img alt="María Estér del Tránsito — ¿Cachai o no?" id="pm-daily-host-img" src="${BASE_URL}/apps/cachai-o-no-data/img/maria_duda_lapiz.png" />
+              <div class="pm-daily-host-copy">
+                <div class="pm-daily-host-name" id="pm-daily-host-name">María Estér del Tránsito</div>
+                <div class="pm-tech-italic" id="pm-daily-host-sub">Responde aquí o juega la ruleta completa con 120 preguntas de obra chilena.</div>
+              </div>
+            </div>
+            <div class="pm-daily-side-actions">
+              <a class="pm-btn pm-tool-link" href="${escapeHtml((cfg && cfg.cachaiPageUrl) || 'https://www.palmaestro.xyz/p/cachaiono.html')}" style="background:#FFD000; color:#1F2536; width:100%; padding:10px 14px; font-size:13px;">
+                Abrir juego completo y ruleta →
+              </a>
+              <div class="pm-daily-countdown-row">
+                <span class="pm-tech-italic">Próximo video y pregunta en</span>
+                <strong class="pm-daily-clock" id="pm-daily-clock">--:--:--</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+      bento.parentNode.insertBefore(sec, bento);
+    }
+  }
+
   /* ==================== MENÚS DESPLEGABLES DE 3 CATEGORÍAS + MÓVIL ==================== */
   function initDropdownMenus(cfg) {
     const nav = document.getElementById('pm-main-nav');
@@ -835,7 +951,32 @@
     });
   }
 
+  function initBoilFilters() {
+    if (document.getElementById('pm-boil-svg-defs')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('id', 'pm-boil-svg-defs');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
+    svg.innerHTML = `
+      <defs>
+        <filter id="pm-boil-0" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-1" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-3" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-hi-0" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.35" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-hi-1" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.35" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-hi-2" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.35" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="pm-boil-hi-3" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.35" xChannelSelector="R" yChannelSelector="G"/></filter>
+      </defs>
+    `;
+    document.body.appendChild(svg);
+    document.documentElement.classList.add('pm-boil-ready');
+  }
+
   async function boot() {
+    initBoilFilters();
     initHandLogo();
     initRansomWordmark();
     let cfg = FALLBACK_CONFIG;
@@ -846,6 +987,7 @@
       // Usa FALLBACK_CONFIG si está sin red o en vista previa local
     }
 
+    upgradeLegacyBloggerMarkup(cfg);
     initDropdownMenus(cfg);
     renderMarquee(cfg.marqueeItems);
     renderTools(cfg.tools, cfg.categories, 'all');
