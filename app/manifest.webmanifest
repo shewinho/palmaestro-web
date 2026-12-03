@@ -1,0 +1,55 @@
+{
+  "name": "Pa´l Maestro · Herramientas de Obra y Creadores",
+  "short_name": "Pa´l Maestro",
+  "description": "App gratuita de Pa´l Maestro Chile: Cubicación Maestra (Pintura, Cerámicos y Hormigón IDIEM 25 kg), ¿Cachai o no?, La Ferre de Julio, El Mesón Gráfico, Pa´l Sub, Pa´l Cuadro, Ya Nomáh y Descargador.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1C2754",
+  "theme_color": "#1C2754",
+  "lang": "es-CL",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cubicación Maestra",
+      "short_name": "Cubicación",
+      "description": "Pintura, Cerámicos y Hormigón IDIEM 25 kg",
+      "url": "./index.html#tool/cubicacion",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "¿Cachai o no? (Día)",
+      "short_name": "¿Cachai?",
+      "description": "Pregunta diaria y ruleta de obra",
+      "url": "./index.html#tab/cachai",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Descargador Maestro",
+      "short_name": "Descargador",
+      "description": "Descarga videos y audio gratis",
+      "url": "./index.html#tool/descargador",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

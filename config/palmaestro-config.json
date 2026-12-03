@@ -200,6 +200,19 @@
       "badgeText": "#1F2536",
       "theme": "blue",
       "icon": "book"
+    },
+    {
+      "id": "app-movil",
+      "category": "datazos",
+      "title": "App Pa´l Maestro (Celular)",
+      "tech": "Gratis · Android, iPhone y PC · Modo sin señal en obra",
+      "description": "Instala Pa´l Maestro en tu pantalla de inicio con Cubicación, ¿Cachai o no?, La Ferre y todas las herramientas.",
+      "url": "https://shewinho.github.io/palmaestro-web/app/",
+      "badge": "Instalar App",
+      "badgeColor": "#22C55E",
+      "badgeText": "#1F2536",
+      "theme": "yellow",
+      "icon": "download"
     }
   ],
   "stickers": [

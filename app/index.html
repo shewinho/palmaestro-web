@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1C2754" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pa´l Maestro" />
+  <meta name="description" content="App gratuita instalable de Pa´l Maestro Chile: Cubicación Maestra (Pintura, Cerámicos y Hormigón IDIEM 25 kg), ¿Cachai o no?, La Ferre de Julio, El Mesón Gráfico, Pa´l Sub, Pa´l Cuadro, Ya Nomáh y Descargador." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>App Pa´l Maestro · Herramientas de Obra y Creadores</title>
+  <link rel="stylesheet" href="../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="pma-shell" id="pmaShell">
+    <!-- BARRA SUPERIOR FIJA -->
+    <header class="pma-topbar">
+      <div class="pma-brand">
+        <img class="pma-logo" src="./icon-192.png" alt="Pa´l Maestro" width="38" height="38" />
+        <div class="pma-brand-txt">
+          <strong>Pa´l Maestro</strong>
+          <span id="pmaNetStatus">App Oficial · Chile</span>
+        </div>
+      </div>
+      <div class="pma-top-actions">
+        <button type="button" class="pma-install-btn" id="btnInstallApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Instalar App
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="pma-main" id="pmaMain">
+      <!-- TAB 1: INICIO -->
+      <section class="pma-view active" id="view-inicio">
+        <!-- Banner instalación (se oculta si ya está instalada como standalone) -->
+        <div class="pma-hero-banner" id="pmaInstallBanner">
+          <div>
+            <span class="pma-pill-yellow">Gratis · Sin anuncios · Funciona sin señal</span>
+            <h1>Lleva el Mesón Digital en tu bolsillo</h1>
+            <p>Instala Pa´l Maestro en tu celular para usar Cubicación IDIEM, ¿Cachai o no? y todas tus herramientas a pantalla completa.</p>
+          </div>
+          <button type="button" class="pma-cta-btn" id="btnHeroInstall">Instalar en mi celular</button>
+        </div>
+
+        <!-- Buscador rápido -->
+        <div class="pma-search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="pmaSearch" placeholder="Buscar herramienta (ej: hormigón, pintura, subtítulos, cerámica)..." autocomplete="off" />
+        </div>
+        <div id="pmaSearchResults" class="pma-cards-grid" hidden></div>
+
+        <!-- Pregunta del día ¿Cachai o no? -->
+        <section class="pma-daily-card" id="pmaDailyCard" aria-live="polite">
+          <div class="pma-daily-head">
+            <span class="pma-pill-red" id="pmaDailyBadge">Pregunta del Día</span>
+            <button type="button" class="pma-link-mini" data-nav="cachai">Abrir Ruleta →</button>
+          </div>
+          <h2 class="pma-daily-q" id="pmaDailyQ">Cargando pregunta de hoy...</h2>
+          <div class="pma-daily-opts" id="pmaDailyOpts"></div>
+          <div class="pma-daily-exp" id="pmaDailyExp" hidden></div>
+        </section>
+
+        <!-- Accesos rápidos -->
+        <div class="pma-sec-head">
+          <h2>Más usadas en obra y taller</h2>
+          <button type="button" class="pma-link-mini" data-nav="chasquilla">Ver todas →</button>
+        </div>
+        <div class="pma-cards-grid" id="pmaQuickGrid"></div>
+
+        <!-- Comunidad y sitio -->
+        <div class="pma-community-strip">
+          <a href="https://www.palmaestro.xyz/" target="_blank" rel="noopener">Web palmaestro.xyz</a>
+          <a href="https://www.instagram.com/pal_maestro" target="_blank" rel="noopener">Instagram @pal_maestro</a>
+          <a href="https://www.tiktok.com/@pal_maestro" target="_blank" rel="noopener">TikTok @pal_maestro</a>
+        </div>
+      </section>
+
+      <!-- TAB 2: MAESTROS CHASQUILLA -->
+      <section class="pma-view" id="view-chasquilla" hidden>
+        <div class="pma-cat-header" style="background:#38BDF8;color:#1F2536;">
+          <span class="pma-pill-white">Obra y Terreno</span>
+          <h2>Herramientas para Maestros Chasquilla</h2>
+          <p>Cubicaciones verificadas para Chile (sacos de 25 kg), cortes de planchas y planillas de obra.</p>
+        </div>
+        <div class="pma-cards-grid" id="pmaChasquillaGrid"></div>
+      </section>
+
+      <!-- TAB 3: MAESTROS CREADORES -->
+      <section class="pma-view" id="view-creadores" hidden>
+        <div class="pma-cat-header" style="background:#FF5A1F;color:#FFFFFF;">
+          <span class="pma-pill-yellow">Gráfica · Video · Archivos</span>
+          <h2>Herramientas para Maestros Creadores</h2>
+          <p>Estudio gráfico, subtítulos sin marca de agua, cuadros 300 DPI, conversor local y descargador gratis.</p>
+        </div>
+        <div class="pma-cards-grid" id="pmaCreadoresGrid"></div>
+      </section>
+
+      <!-- TAB 4: ¿CACHAI O NO? EMBEBIDO -->
+      <section class="pma-view pma-view-embed" id="view-cachai" hidden>
+        <iframe id="frameCachai" class="pma-embed-frame" title="¿Cachai o no? · Pa´l Maestro" loading="lazy"></iframe>
+      </section>
+
+      <!-- TAB 5: LA FERRE DE JULIO EMBEBIDO -->
+      <section class="pma-view pma-view-embed" id="view-ferre" hidden>
+        <iframe id="frameFerre" class="pma-embed-frame" title="La Ferre de Julio · Pa´l Maestro" loading="lazy"></iframe>
+      </section>
+
+      <!-- VISOR INTERNO DE HERRAMIENTA (FULLSCREEN DENTRO DE LA APP) -->
+      <section class="pma-tool-stage" id="pmaToolStage" hidden>
+        <div class="pma-tool-bar">
+          <button type="button" class="pma-back-btn" id="btnToolBack">← Volver</button>
+          <strong id="pmaToolTitle">Herramienta</strong>
+          <a id="pmaToolExt" class="pma-ext-btn" href="#" target="_blank" rel="noopener">Abrir aparte</a>
+        </div>
+        <iframe id="pmaToolFrame" class="pma-tool-frame" title="Herramienta Pa´l Maestro" allowfullscreen></iframe>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (MÓVIL) / LATERAL (PC) -->
+    <nav class="pma-nav" aria-label="Navegación principal">
+      <button type="button" class="pma-nav-item active" data-nav="inicio">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="pma-nav-item" data-nav="chasquilla">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Chasquilla</span>
+      </button>
+      <button type="button" class="pma-nav-item" data-nav="creadores">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Creadores</span>
+      </button>
+      <button type="button" class="pma-nav-item" data-nav="cachai">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>¿Cachai?</span>
+      </button>
+      <button type="button" class="pma-nav-item" data-nav="ferre">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>La Ferre</span>
+      </button>
+    </nav>
+
+    <!-- MODAL INSTRUCCIONES INSTALACIÓN iOS / ESCRITORIO -->
+    <div class="pma-modal-backdrop" id="pmaInstallModal" hidden>
+      <div class="pma-modal" role="dialog" aria-modal="true" aria-labelledby="pmaModalTitle">
+        <div class="pma-modal-head">
+          <strong id="pmaModalTitle">Cómo instalar Pa´l Maestro</strong>
+          <button type="button" class="pma-modal-close" id="btnCloseInstallModal" aria-label="Cerrar">&times;</button>
+        </div>
+        <div id="pmaInstallSteps" class="pma-modal-body"></div>
+      </div>
+    </div>
+
+    <div class="pma-toast" id="pmaToast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
