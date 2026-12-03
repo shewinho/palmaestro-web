@@ -20,10 +20,10 @@
       { sel: '[data-tour="concrete-mode"]', title: 'Modo Obra o Modo Técnico IDIEM', body: 'Alterna entre carretillas/baldes/receta por 1 saco (terreno) y tabla técnica kg/m³ con razón a/c.', click: false }
     ],
     descargador: [
-      { sel: '[data-tour="url-box"]', title: 'Pega cualquier enlace', body: 'Detecta automáticamente YouTube, TikTok, Instagram, X, Vimeo, SoundCloud o archivos directos (.mp4/.mp3).' },
-      { sel: '[data-tour="format-box"]', title: 'Elige formato y calidad', body: 'Selecciona Video + Audio, Solo Audio (MP3, WAV, M4A, OGG) y resolución hasta Full HD o máxima.' },
-      { sel: '[data-tour="download-btn"]', title: 'Analiza y descarga sin anuncios', body: 'Sin popups molestos: descarga directa si es enlace .mp4 o a través de tu motor en la nube.' },
-      { sel: '[data-tour="pro-panel"]', title: 'Comando yt-dlp + Ya Nomáh', body: 'También te arma el comando exacto de yt-dlp para más de 1.000 sitios y conecta directo con Ya Nomáh.' }
+      { sel: '[data-tour="url-box"]', title: 'Pega cualquier enlace público', body: 'Acepta TikTok, Instagram, YouTube, X, Facebook, Vimeo, Reddit, SoundCloud o archivos directos.' },
+      { sel: '[data-tour="format-box"]', title: 'Elige Video o Solo Audio', body: 'Cambia en un toque entre Video (MP4/WebM) o Solo Audio (MP3, M4A, WAV, OGG).' },
+      { sel: '[data-tour="download-btn"]', title: 'Busca y descarga en 1 clic', body: 'Verás la miniatura y el título al instante, con un botón directo para guardar sin anuncios.' },
+      { sel: '[data-tour="pro-panel"]', title: 'Sin popups + Ya Nomáh', body: 'Si después quieres recortar o cambiar el formato de tu archivo, abre Ya Nomáh directo desde acá.' }
     ],
     'pal-sub': [
       { sel: '.ps-header', title: 'Pa´l Sub: subtítulos sin marca de agua', body: 'Genera subtítulos palabra por palabra directo en tu navegador, ideal para Reels y TikToks.' },
