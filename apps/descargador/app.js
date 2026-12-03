@@ -16,9 +16,15 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
+  let lastSentHeight = 0;
   function postHeight() {
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'pm-descargador-height', height: document.documentElement.scrollHeight + 24 }, '*');
+      const appEl = $('dvApp');
+      const h = Math.ceil((appEl ? appEl.offsetHeight : document.body.scrollHeight)) + 20;
+      if (Math.abs(h - lastSentHeight) > 4) {
+        lastSentHeight = h;
+        window.parent.postMessage({ type: 'pm-descargador-height', height: h }, '*');
+      }
     }
   }
 
@@ -110,7 +116,7 @@
     }
     box.innerHTML = h.map((item, idx) => `
       <div class="dv-hist-item">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${esc(item.label)}:</b> ${esc(item.url.replace(/^https?:\/\//, '').slice(0, 34))}</span>
+        <span><b>${esc(item.label)}:</b> ${esc(item.url.replace(/^https?:\/\//, '').slice(0, 34))}</span>
         <button type="button" data-hidx="${idx}">Usar</button>
       </div>
     `).join('');

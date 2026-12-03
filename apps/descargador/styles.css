@@ -26,8 +26,9 @@ html, body { margin: 0; padding: 0; background: transparent; overflow-x: hidden;
   border-radius: 999px; padding: 8px 14px; font-family: inherit;
   font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 3px 3px 0 #1F2536;
 }
-.dv-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 16px; align-items: start; }
+.dv-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 16px; align-items: start; width: 100%; }
 .dv-card {
+  min-width: 0; max-width: 100%; width: 100%; overflow-wrap: anywhere;
   background: #FFFFFF; border: 2.5px solid #1F2536; border-radius: 18px;
   box-shadow: 6px 6px 0 #1F2536; padding: 18px;
 }
@@ -82,25 +83,27 @@ html, body { margin: 0; padding: 0; background: transparent; overflow-x: hidden;
 .dv-result {
   margin-top: 16px; padding: 14px; border-radius: 14px;
   border: 2.5px solid #1F2536; background: #FFF8EE; font-size: 13.5px; line-height: 1.5;
+  width: 100%; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
 }
 .dv-preview-card {
-  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; min-width: 0; width: 100%;
 }
 .dv-thumb {
-  width: 112px; height: 74px; object-fit: cover; border-radius: 10px;
-  border: 2px solid #1F2536; flex-shrink: 0; background: #1C2754;
+  width: 112px; height: 74px; max-width: 100%; object-fit: cover; border-radius: 10px;
+  border: 2px solid #1F2536; flex-shrink: 0; background: #1C2754; display: block;
 }
-.dv-preview-meta { flex: 1; min-width: 180px; }
-.dv-preview-title { font-weight: 900; font-size: 14.5px; color: #1F2536; margin-bottom: 4px; }
-.dv-preview-sub { font-size: 12px; color: #475569; margin-bottom: 10px; }
+.dv-preview-meta { flex: 1 1 180px; min-width: 0; max-width: 100%; }
+.dv-preview-title { font-weight: 900; font-size: 14.5px; color: #1F2536; margin-bottom: 4px; overflow-wrap: anywhere; word-break: break-word; }
+.dv-preview-sub { font-size: 12px; color: #475569; margin-bottom: 10px; overflow-wrap: anywhere; }
 .dv-dl-link {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%;
   background: #22C55E; color: #1F2536; border: 2.5px solid #1F2536;
   border-radius: 11px; padding: 10px 16px; font-weight: 900; font-size: 14px;
   text-decoration: none; box-shadow: 3px 3px 0 #1F2536; cursor: pointer;
 }
 
 .dv-blueprint {
+  min-width: 0; max-width: 100%; width: 100%; overflow-wrap: anywhere;
   background: #1C2754; color: #FFFFFF; border: 2.5px solid #1F2536;
   border-radius: 18px; box-shadow: 6px 6px 0 #1F2536; padding: 18px;
   background-image:
@@ -129,11 +132,12 @@ html, body { margin: 0; padding: 0; background: transparent; overflow-x: hidden;
 }
 .dv-history { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .dv-hist-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; width: 100%;
   background: rgba(255,255,255,0.08); border-radius: 9px; padding: 7px 9px; font-size: 11.5px;
 }
+.dv-hist-item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dv-hist-item button {
-  border: 1px solid #FFFFFF; background: transparent; color: #FFD000;
+  flex-shrink: 0; border: 1px solid #FFFFFF; background: transparent; color: #FFD000;
   border-radius: 7px; padding: 3px 8px; font-weight: 800; font-size: 11px; cursor: pointer;
 }
 .dv-toast {
@@ -141,30 +145,33 @@ html, body { margin: 0; padding: 0; background: transparent; overflow-x: hidden;
   background: #1F2536; color: #FFFFFF; border: 2px solid #FFD000;
   border-radius: 12px; padding: 9px 16px; font-weight: 800; font-size: 13px;
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9999;
+  max-width: calc(100vw - 24px); text-align: center;
 }
 .dv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@media (max-width: 860px) { .dv-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .dv-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
-  .dv-app { padding: 10px 8px 28px; }
+  .dv-app { padding: 10px 10px 28px; }
   .dv-header { gap: 10px; margin-bottom: 12px; }
-  .dv-brand { align-items: flex-start; gap: 10px; }
+  .dv-brand { align-items: flex-start; gap: 10px; min-width: 0; width: 100%; }
+  .dv-brand > div:last-child { min-width: 0; flex: 1; }
   .dv-brand-icon { width: 42px; height: 42px; border-radius: 12px; box-shadow: 3px 3px 0 #1F2536; }
-  .dv-title { font-size: 23px !important; }
+  .dv-title { font-size: 22px !important; }
   .dv-sub { font-size: 12px; }
   .dv-header-actions { width: 100%; justify-content: space-between; }
-  .dv-card, .dv-blueprint { padding: 14px 12px; border-radius: 15px; box-shadow: 4px 4px 0 #1F2536; }
+  .dv-card, .dv-blueprint { padding: 14px 12px; border-radius: 15px; box-shadow: 3px 3px 0 #1F2536; }
   .dv-head-row h2 { font-size: 15.5px; }
   .dv-url-row { flex-direction: column; gap: 8px; }
-  .dv-url-inp { width: 100%; font-size: 15px; padding: 12px; }
+  .dv-url-inp { width: 100%; font-size: 15px; padding: 11px 12px; }
   .dv-btn-paste { width: 100%; padding: 11px 14px; }
-  .dv-mode-tabs { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .dv-mode-btn { padding: 10px 8px; font-size: 12.5px; gap: 5px; }
-  .dv-format-grid { grid-template-columns: 1fr; gap: 9px; }
+  .dv-mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dv-mode-btn { padding: 10px 6px; font-size: 12px; gap: 5px; }
+  .dv-format-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .dv-actions { flex-direction: column; gap: 8px; }
   .dv-btn-main, .dv-btn-sec { width: 100%; justify-content: center; }
-  .dv-preview-card { flex-direction: column; align-items: stretch; }
+  .dv-result { padding: 12px; }
+  .dv-preview-card { flex-direction: column; align-items: stretch; gap: 10px; }
   .dv-thumb { width: 100%; height: 155px; }
-  .dv-preview-meta { min-width: 0; }
+  .dv-preview-meta { flex: 1 1 auto; min-width: 0; width: 100%; }
   .dv-dl-link { width: 100%; justify-content: center; text-align: center; }
 }

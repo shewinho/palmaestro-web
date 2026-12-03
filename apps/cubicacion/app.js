@@ -14,9 +14,15 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
+  let lastSentHeight = 0;
   function postHeight() {
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'pm-cubicacion-height', height: document.documentElement.scrollHeight + 24 }, '*');
+      const appEl = $('cmApp');
+      const h = Math.ceil((appEl ? appEl.offsetHeight : document.body.scrollHeight)) + 20;
+      if (Math.abs(h - lastSentHeight) > 4) {
+        lastSentHeight = h;
+        window.parent.postMessage({ type: 'pm-cubicacion-height', height: h }, '*');
+      }
     }
   }
 
