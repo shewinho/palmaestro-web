@@ -1,6 +1,7 @@
-body { margin: 0; background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow-x: hidden; max-width: 100%; }
 [hidden] { display: none !important; }
-.dv-app { max-width: 1120px; margin: 0 auto; padding: 16px 14px 36px; }
+.dv-app { max-width: 1120px; width: 100%; margin: 0 auto; padding: 14px 12px 36px; overflow-x: clip; }
 .dv-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .dv-brand { display: flex; align-items: center; gap: 12px; }
 .dv-brand-icon {
@@ -45,8 +46,8 @@ body { margin: 0; background: transparent; }
 }
 .dv-btn-paste {
   border: 2px solid #1F2536; background: #FFD000; color: #1F2536;
-  border-radius: 12px; padding: 0 18px; font-family: inherit; font-weight: 900;
-  font-size: 13.5px; cursor: pointer; box-shadow: 3px 3px 0 #1F2536;
+  border-radius: 12px; padding: 11px 18px; min-height: 44px; font-family: inherit; font-weight: 900;
+  font-size: 14px; cursor: pointer; box-shadow: 3px 3px 0 #1F2536; white-space: nowrap;
 }
 .dv-mode-tabs {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
@@ -145,6 +146,25 @@ body { margin: 0; background: transparent; }
 
 @media (max-width: 860px) { .dv-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
-  .dv-format-grid, .dv-mode-tabs { grid-template-columns: 1fr; }
-  .dv-url-row { flex-direction: column; }
+  .dv-app { padding: 10px 8px 28px; }
+  .dv-header { gap: 10px; margin-bottom: 12px; }
+  .dv-brand { align-items: flex-start; gap: 10px; }
+  .dv-brand-icon { width: 42px; height: 42px; border-radius: 12px; box-shadow: 3px 3px 0 #1F2536; }
+  .dv-title { font-size: 23px !important; }
+  .dv-sub { font-size: 12px; }
+  .dv-header-actions { width: 100%; justify-content: space-between; }
+  .dv-card, .dv-blueprint { padding: 14px 12px; border-radius: 15px; box-shadow: 4px 4px 0 #1F2536; }
+  .dv-head-row h2 { font-size: 15.5px; }
+  .dv-url-row { flex-direction: column; gap: 8px; }
+  .dv-url-inp { width: 100%; font-size: 15px; padding: 12px; }
+  .dv-btn-paste { width: 100%; padding: 11px 14px; }
+  .dv-mode-tabs { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dv-mode-btn { padding: 10px 8px; font-size: 12.5px; gap: 5px; }
+  .dv-format-grid { grid-template-columns: 1fr; gap: 9px; }
+  .dv-actions { flex-direction: column; gap: 8px; }
+  .dv-btn-main, .dv-btn-sec { width: 100%; justify-content: center; }
+  .dv-preview-card { flex-direction: column; align-items: stretch; }
+  .dv-thumb { width: 100%; height: 155px; }
+  .dv-preview-meta { min-width: 0; }
+  .dv-dl-link { width: 100%; justify-content: center; text-align: center; }
 }

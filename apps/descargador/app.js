@@ -240,5 +240,10 @@
   syncPlatformUi();
   renderHistory();
   warmUpEngine();
+  postHeight();
+  setTimeout(postHeight, 300);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe($('dvApp'));
+  }
   window.addEventListener('resize', postHeight);
 })();

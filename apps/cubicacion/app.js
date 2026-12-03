@@ -552,5 +552,10 @@
   const params = new URLSearchParams(window.location.search);
   if (params.get('tab') === 'ceramicos') $('tabBtnCeramicos').click();
   else if (params.get('tab') === 'hormigon') $('tabBtnHormigon').click();
+  postHeight();
+  setTimeout(postHeight, 300);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe($('cmApp'));
+  }
   window.addEventListener('resize', postHeight);
 })();

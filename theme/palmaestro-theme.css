@@ -1247,11 +1247,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .iframe-wrapper-maestro {
   width: 100% !important;
-  min-height: 820px !important;
+  min-height: 820px;
   border: 2.5px solid var(--pm-ink);
   border-radius: 14px;
   overflow: hidden;
-  background: #FFFFFF;
+  background: #FFF8EE;
+  display: block;
+}
+@media (max-width: 600px) {
+  .iframe-wrapper-maestro {
+    border-width: 2px;
+    border-radius: 12px;
+  }
 }
 
 /* 14. WIDGETS INFERIORES (LO MÁS MEJOR, IG COMMONNINJA, ETIQUETAS) */

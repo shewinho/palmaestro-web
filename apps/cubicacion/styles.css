@@ -1,12 +1,18 @@
-body {
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
   margin: 0;
+  padding: 0;
   background: transparent;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 [hidden] { display: none !important; }
 .cm-app {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
-  padding: 16px 14px 36px;
+  padding: 14px 12px 36px;
+  overflow-x: clip;
 }
 .cm-header {
   display: flex;
