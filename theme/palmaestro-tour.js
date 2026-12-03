@@ -11,12 +11,13 @@
 
   const TOURS = {
     cubicacion: [
-      { sel: '[data-tour="tabs"]', title: 'Elige tu módulo de cubicación', body: 'Cambia entre Pintura por m² y Dosificador de Hormigón / Mortero (sacos de 25 kg) en un clic.' },
+      { sel: '[data-tour="tabs"]', title: 'Elige tu módulo de cubicación', body: 'Cambia entre Pintura por m², Cerámicos y Porcelanatos, y Hormigón / Mortero IDIEM (25 kg) en un clic.' },
       { sel: '[data-tour="paint-surfaces"]', title: 'Carga tus muros y descuenta vanos', body: 'Agrega todos los muros o cielos que necesites y descuenta puertas y ventanas automáticamente.' },
       { sel: '[data-tour="paint-result"]', title: 'Compra óptima en Chile y WhatsApp', body: 'Te calcula litros exactos, combinación de tinetas/galones y un botón para mandar el resumen a obra.' },
-      { sel: '#tabBtnHormigon', title: 'Pasa a Hormigón IDIEM (NCh 170)', body: 'Haz clic en la pestaña de Hormigón para dosificar G15–G30 o morteros con sacos de 25 kg.', click: true },
-      { sel: '[data-tour="concrete-mode"]', title: 'Modo Obra o Modo Técnico IDIEM', body: 'Alterna entre carretillas/baldes/receta por 1 saco (terreno) y tabla técnica kg/m³ con razón a/c.', click: false },
-      { sel: '[data-tour="concrete-result"]', title: 'Ficha lista para pedir materiales', body: 'Copia los materiales totales y la receta por cada saco de 25 kg lista para compartir.' }
+      { sel: '#tabBtnCeramicos', title: 'Pasa a Cerámicos y Porcelanato', body: 'Trae tus mismos muros desde Pintura y calcula cajas, adhesivo de 25 kg, llana dentada y fragüe.', click: true },
+      { sel: '[data-tour="tile-result"]', title: 'Cajas, adhesivo y fragüe exactos', body: 'Te indica si necesitas adhesivo flexible C2, doble encolado y separadores según el formato elegido.' },
+      { sel: '#tabBtnHormigon', title: 'Pasa a Hormigón IDIEM (NCh 170)', body: 'Haz clic en Hormigón para dosificar G15–G30 o morteros con sacos de 25 kg.', click: true },
+      { sel: '[data-tour="concrete-mode"]', title: 'Modo Obra o Modo Técnico IDIEM', body: 'Alterna entre carretillas/baldes/receta por 1 saco (terreno) y tabla técnica kg/m³ con razón a/c.', click: false }
     ],
     descargador: [
       { sel: '[data-tour="url-box"]', title: 'Pega cualquier enlace', body: 'Detecta automáticamente YouTube, TikTok, Instagram, X, Vimeo, SoundCloud o archivos directos (.mp4/.mp3).' },

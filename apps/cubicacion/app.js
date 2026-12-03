@@ -361,11 +361,196 @@
     catch (_) { showToast('No se pudo copiar automáticamente'); }
   });
 
-  // Inicialización + lectura opcional de ?tab=hormigon
+  // ==================== MÓDULO 2: CERÁMICOS Y PORCELANATOS ====================
+  const TILE_PRESETS = {
+    '30x30':  { w: 30, l: 30,  boxM2: 1.80, thickMm: 7.5 },
+    '30x60':  { w: 30, l: 60,  boxM2: 1.44, thickMm: 8.5 },
+    '45x45':  { w: 45, l: 45,  boxM2: 2.02, thickMm: 8.5 },
+    '60x60':  { w: 60, l: 60,  boxM2: 1.44, thickMm: 9.5 },
+    '60x120': { w: 60, l: 120, boxM2: 1.44, thickMm: 10.0 },
+    '20x120': { w: 20, l: 120, boxM2: 1.44, thickMm: 9.5 }
+  };
+
+  let tileSurfaces = [
+    { id: 1, name: 'Muro baño A', w: 2.4, h: 2.3, qty: 2 },
+    { id: 2, name: 'Muro baño B', w: 1.8, h: 2.3, qty: 2 }
+  ];
+  let tileSeq = 3;
+  let lastTilesSummary = '';
+
+  function renderTileSurfaces() {
+    const box = $('tileSurfacesList');
+    box.innerHTML = tileSurfaces.map((s) => `
+      <div class="cm-wall-row" data-tid="${s.id}">
+        <label class="cm-field"><span>Muro / Piso</span><input type="text" data-k="name" value="${s.name.replace(/"/g, '&quot;')}" /></label>
+        <label class="cm-field"><span>Ancho (m)</span><input type="number" data-k="w" min="0.1" step="0.1" value="${s.w}" /></label>
+        <label class="cm-field"><span>Alto/Largo (m)</span><input type="number" data-k="h" min="0.1" step="0.1" value="${s.h}" /></label>
+        <label class="cm-field"><span>Cant.</span><input type="number" data-k="qty" min="1" step="1" value="${s.qty}" /></label>
+        <button type="button" class="cm-wall-del" data-tdel="${s.id}" title="Quitar superficie" aria-label="Quitar superficie">&times;</button>
+      </div>
+    `).join('');
+
+    box.querySelectorAll('.cm-wall-row').forEach((row) => {
+      const id = Number(row.dataset.tid);
+      row.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const item = tileSurfaces.find((x) => x.id === id);
+          if (!item) return;
+          const k = inp.dataset.k;
+          item[k] = k === 'name' ? inp.value : Math.max(0, Number(inp.value) || 0);
+          calcTiles();
+        });
+      });
+      const del = row.querySelector('[data-tdel]');
+      if (del) {
+        del.addEventListener('click', () => {
+          if (tileSurfaces.length <= 1) { showToast('Deja al menos una superficie'); return; }
+          tileSurfaces = tileSurfaces.filter((x) => x.id !== id);
+          renderTileSurfaces();
+          calcTiles();
+        });
+      }
+    });
+    postHeight();
+  }
+
+  function calcTiles() {
+    const grossArea = tileSurfaces.reduce((acc, s) => acc + (Number(s.w) || 0) * (Number(s.h) || 0) * Math.max(1, Number(s.qty) || 1), 0);
+    const doors = Math.max(0, Number($('tDoors').value) || 0) * 1.6;
+    const windows = Math.max(0, Number($('tWindows').value) || 0) * 1.44;
+    const extra = Math.max(0, Number($('tExtraDeduct').value) || 0);
+    const deduct = doors + windows + extra;
+    const netArea = Math.max(0, grossArea - deduct);
+
+    const material = $('tMaterial').value; // ceramica | porcelanato
+    const fmtKey = $('tFormat').value;
+    const preset = TILE_PRESETS[fmtKey];
+    $('tCustomDimRow').hidden = fmtKey !== 'custom';
+    const tileW = preset ? preset.w : Math.max(5, Number($('tCustomW').value) || 30);
+    const tileL = preset ? preset.l : Math.max(5, Number($('tCustomL').value) || 60);
+    const thickMm = preset ? preset.thickMm : (material === 'porcelanato' ? 9.5 : 8.0);
+    const maxSide = Math.max(tileW, tileL);
+
+    const boxM2 = Math.max(0.2, Number($('tBoxM2').value) || 1.44);
+    const wastePct = Math.max(0, Number($('tPattern').value) || 10);
+    const areaWithWaste = netArea * (1 + wastePct / 100);
+    const boxes = areaWithWaste > 0 ? Math.ceil(areaWithWaste / boxM2) : 0;
+    const boughtM2 = boxes * boxM2;
+
+    const tileAreaM2 = (tileW / 100) * (tileL / 100);
+    const totalTiles = boughtM2 > 0 ? Math.ceil(boughtM2 / tileAreaM2) : 0;
+
+    // Llana dentada y rendimiento adhesivo (Guía Maestra de Bolsillo Chile)
+    let trowelMm = 8;
+    let adhKgPerM2 = 5.0;
+    let doubleButter = false;
+    if (maxSide <= 30) { trowelMm = 6; adhKgPerM2 = 4.0; }
+    else if (maxSide <= 45) { trowelMm = 8; adhKgPerM2 = 5.0; }
+    else if (maxSide <= 60) { trowelMm = 10; adhKgPerM2 = 6.2; doubleButter = material === 'porcelanato'; }
+    else { trowelMm = 12; adhKgPerM2 = 7.5; doubleButter = true; }
+    if (doubleButter && maxSide <= 60) adhKgPerM2 = 6.8;
+
+    const substrate = $('tSubstrate').value;
+    let adhType = material === 'porcelanato'
+      ? 'Adhesivo flexible porcelanato (tipo C2 / AC especial)'
+      : 'Adhesivo cerámico estándar (tipo AC / C1)';
+    if (substrate === 'tabique') {
+      adhType = 'Adhesivo en pasta o flexible DA / C2 (apto para tabique yeso-cartón RH / fibrocemento)';
+    }
+
+    const totalAdhKg = netArea * adhKgPerM2 * 1.05; // +5% pérdida mezcla
+    const adhBags25 = totalAdhKg > 0 ? Math.ceil(totalAdhKg / 25) : 0;
+
+    // Fragüe (kg/m²) = ((L + A) / (L * A)) * espesor_mm * junta_mm * 1.6 / 10 (con L,A en cm)
+    const jointMm = Math.max(1, Number($('tJoint').value) || 3);
+    const groutKgPerM2 = ((tileL + tileW) / (tileL * tileW)) * thickMm * jointMm * 0.16;
+    const totalGroutKg = netArea * groutKgPerM2 * 1.15; // +15% pérdida en aplicación
+    const groutBags1kg = totalGroutKg > 0 ? Math.ceil(totalGroutKg) : 0;
+
+    // Crucetas / separadores (~3 por palmeta en muro/piso)
+    const spacers = totalTiles > 0 ? Math.ceil((totalTiles * 3) / 50) * 50 : 0;
+
+    // Costo referencial opcional en CLP
+    const priceM2 = Math.max(0, Number($('tPriceM2').value) || 0);
+    const estCostClp = Math.round(boughtM2 * priceM2);
+
+    $('tOutNetArea').textContent = `${fmt(netArea, 1)} m²`;
+    $('tOutBoxes').textContent = `${fmtInt(boxes)} cajas`;
+    $('tOutAdhBags').textContent = `${fmtInt(adhBags25)} sacos`;
+
+    $('tOutBreakdown').innerHTML = `
+      <strong>Lista de compra (${material === 'porcelanato' ? 'Porcelanato' : 'Cerámica'} ${tileW}×${tileL} cm)</strong>
+      <ul class="cm-list">
+        <li><span>Superficie bruta / descuentos</span><b>${fmt(grossArea, 1)} m² / -${fmt(deduct, 1)} m²</b></li>
+        <li><span>Área con ${wastePct}% merma cortes</span><b>${fmt(areaWithWaste, 2)} m²</b></li>
+        <li><span>Cajas a comprar (${fmt(boxM2, 2)} m²/caja)</span><b>${fmtInt(boxes)} cajas (${fmt(boughtM2, 2)} m² · ~${fmtInt(totalTiles)} palmetas)</b></li>
+        <li><span>Adhesivo (sacos de 25 kg)</span><b>${fmtInt(adhBags25)} sacos (~${fmt(totalAdhKg, 1)} kg)</b></li>
+        <li><span>Fragüe (junta ${jointMm} mm)</span><b>${fmt(totalGroutKg, 1)} kg (pedir ${fmtInt(groutBags1kg)} kg)</b></li>
+        <li><span>Crucetas / separadores (${jointMm} mm)</span><b>~${fmtInt(spacers)} unidades</b></li>
+        ${estCostClp > 0 ? `<li><span>Costo estimado revestimiento</span><b>$${estCostClp.toLocaleString('es-CL')} CLP</b></li>` : ''}
+      </ul>`;
+
+    $('tOutSpecs').innerHTML = `
+      <strong>Especificación técnica de pegado:</strong>
+      <ul class="cm-list">
+        <li><span>Adhesivo recomendado</span><b>${adhType}</b></li>
+        <li><span>Llana dentada sugerida</span><b>${trowelMm} × ${trowelMm} mm${doubleButter ? ' + doble encolado' : ''}</b></li>
+        <li><span>Corte recomendado</span><b>${material === 'porcelanato' ? 'Disco diamantado borde continuo / turbo fino porcelanato' : 'Cortadora manual o disco continuo cerámica'}</b></li>
+      </ul>`;
+
+    $('tOutTip').innerHTML = material === 'porcelanato'
+      ? '<strong>Dato de obra:</strong> El porcelanato absorbe menos de 0,5% de agua — nunca uses adhesivo estándar de cerámica porque se despega. En palmetas de 60×60 cm o más aplica <strong>doble encolado</strong> (muro/piso + reverso de palmeta).'
+      : '<strong>Dato de obra:</strong> Revisa que todas las cajas sean del mismo <strong>lote y tono</strong> antes de pegar, y deja mínimo 24 horas antes de fraguar.';
+
+    lastTilesSummary = [
+      `CUBICACIÓN CERÁMICOS / PORCELANATO · Pa´l Maestro`,
+      `Material: ${material === 'porcelanato' ? 'Porcelanato' : 'Cerámica'} ${tileW}×${tileL} cm`,
+      `Área neta: ${fmt(netArea, 1)} m² | Con ${wastePct}% merma: ${fmt(areaWithWaste, 2)} m²`,
+      `Cajas a comprar (${fmt(boxM2, 2)} m²/caja): ${fmtInt(boxes)} cajas (${fmt(boughtM2, 2)} m²)${estCostClp > 0 ? ` · Ref: $${estCostClp.toLocaleString('es-CL')} CLP` : ''}`,
+      `Adhesivo: ${fmtInt(adhBags25)} sacos 25 kg (${adhType}) · Llana ${trowelMm} mm${doubleButter ? ' + doble encolado' : ''}`,
+      `Fragüe junta ${jointMm} mm: ${fmtInt(groutBags1kg)} kg | Separadores: ~${fmtInt(spacers)} u.`,
+      `Calculado en palmaestro.xyz/p/cubicacion.html`
+    ].join('\n');
+    postHeight();
+  }
+
+  $('tFormat').addEventListener('change', () => {
+    const p = TILE_PRESETS[$('tFormat').value];
+    if (p) $('tBoxM2').value = p.boxM2;
+    calcTiles();
+  });
+  $('btnAddTileSurf').addEventListener('click', () => {
+    tileSurfaces.push({ id: tileSeq++, name: `Superficie ${tileSeq - 1}`, w: 2.4, h: 2.3, qty: 1 });
+    renderTileSurfaces();
+    calcTiles();
+  });
+  $('btnImportWallsFromPaint').addEventListener('click', () => {
+    tileSurfaces = walls.map((w, i) => ({ id: i + 1, name: w.name, w: w.w, h: w.h, qty: w.qty }));
+    tileSeq = tileSurfaces.length + 1;
+    $('tDoors').value = $('pDoors').value;
+    $('tWindows').value = $('pWindows').value;
+    $('tExtraDeduct').value = $('pExtraDeduct').value;
+    renderTileSurfaces();
+    calcTiles();
+    showToast('Muros y descuentos importados desde Pintura');
+  });
+  ['tDoors', 'tWindows', 'tExtraDeduct', 'tMaterial', 'tCustomW', 'tCustomL', 'tBoxM2', 'tPattern', 'tJoint', 'tPriceM2', 'tSubstrate'].forEach((id) => {
+    $(id).addEventListener('input', calcTiles);
+    $(id).addEventListener('change', calcTiles);
+  });
+  $('btnCopyTiles').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(lastTilesSummary); showToast('Cubicación de cerámicos copiada para WhatsApp'); }
+    catch (_) { showToast('No se pudo copiar automáticamente'); }
+  });
+
+  // Inicialización + lectura opcional de ?tab=ceramicos o ?tab=hormigon
   renderWalls();
   calcPaint();
+  renderTileSurfaces();
+  calcTiles();
   syncGeomBoxes();
   const params = new URLSearchParams(window.location.search);
-  if (params.get('tab') === 'hormigon') $('tabBtnHormigon').click();
+  if (params.get('tab') === 'ceramicos') $('tabBtnCeramicos').click();
+  else if (params.get('tab') === 'hormigon') $('tabBtnHormigon').click();
   window.addEventListener('resize', postHeight);
 })();

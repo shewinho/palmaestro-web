@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Cubicación Maestra de Pa´l Maestro: calcula pintura en galones y tinetas descontando puertas/ventanas y dosifica hormigón y mortero con sacos de 25 kg según método Faury–IDIEM / NCh 170 en Chile." />
+  <meta name="description" content="Cubicación Maestra de Pa´l Maestro: calcula pintura en galones y tinetas, cajas de cerámica y porcelanato con adhesivo y fragüe, y dosifica hormigón y mortero con sacos de 25 kg según método Faury–IDIEM / NCh 170 en Chile." />
   <link rel="canonical" href="https://www.palmaestro.xyz/p/cubicacion.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
-  <meta property="og:title" content="Cubicación Maestra · Pintura y Hormigón IDIEM (25 kg) · Pa´l Maestro" />
-  <meta property="og:description" content="Calcula litros, galones y tinetas de pintura y dosifica hormigón G15–G30 en Modo Obra (carretillas/baldes) o Modo Técnico IDIEM (NCh 170)." />
+  <meta property="og:title" content="Cubicación Maestra · Pintura, Cerámicos y Hormigón IDIEM · Pa´l Maestro" />
+  <meta property="og:description" content="Calcula pintura en tinetas/galones, cajas de cerámica y porcelanato con adhesivo/fragüe y dosifica hormigón G15–G30 en Modo Obra o Modo Técnico IDIEM." />
   <meta property="og:url" content="https://www.palmaestro.xyz/p/cubicacion.html" />
-  <title>Cubicación Maestra · Pintura y Hormigón IDIEM · Pa´l Maestro</title>
+  <title>Cubicación Maestra · Pintura, Cerámicos y Hormigón IDIEM · Pa´l Maestro</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Cubicación Maestra · Pa´l Maestro",
     "url": "https://www.palmaestro.xyz/p/cubicacion.html",
-    "description": "Calculadora chilena gratuita de cubicación de pintura por m² y dosificación de hormigón y mortero con sacos de 25 kg (método Faury–IDIEM / NCh 170).",
+    "description": "Calculadora chilena gratuita de cubicación de pintura, cerámicos y porcelanatos (cajas, adhesivo 25 kg y fragüe) y dosificación de hormigón/mortero según método Faury–IDIEM / NCh 170.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
     "inLanguage": "es-CL",
@@ -46,7 +46,7 @@
             <h1 class="pm-title-xl cm-title">Cubicación <span class="pm-zine-accent">Maestra</span></h1>
             <span class="pm-badge" style="background:#38BDF8;color:#1F2536;">Chile · Sacos 25 kg</span>
           </div>
-          <p class="pm-tech-italic cm-sub">Pintura por m² (galones y tinetas) · Dosificador de Hormigón y Mortero · Referencia NCh 170 / IDIEM</p>
+          <p class="pm-tech-italic cm-sub">Pintura por m² · Cerámicos y Porcelanatos (cajas, adhesivo y fragüe) · Hormigón y Mortero NCh 170 / IDIEM</p>
         </div>
       </div>
       <div class="cm-header-actions">
@@ -61,11 +61,15 @@
     <nav class="cm-tabs" role="tablist" aria-label="Módulos de cubicación" data-tour="tabs">
       <button type="button" class="cm-tab active" role="tab" aria-selected="true" data-tab="pintura" id="tabBtnPintura">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M10 10v4a2 2 0 0 0 2 2h0v5"/></svg>
-        Pintura y Rendimiento (m²)
+        Pintura (m²)
+      </button>
+      <button type="button" class="cm-tab" role="tab" aria-selected="false" data-tab="ceramicos" id="tabBtnCeramicos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+        Cerámicos y Porcelanato
       </button>
       <button type="button" class="cm-tab" role="tab" aria-selected="false" data-tab="hormigon" id="tabBtnHormigon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M6 13V8a6 6 0 0 1 12 0v5"/><line x1="12" y1="2" x2="12" y2="4"/></svg>
-        Hormigón y Mortero (IDIEM · 25 kg)
+        Hormigón IDIEM (25 kg)
       </button>
     </nav>
 
@@ -166,7 +170,134 @@
       </div>
     </section>
 
-    <!-- ==================== MÓDULO 2: HORMIGÓN IDIEM ==================== -->
+    <!-- ==================== MÓDULO 2: CERÁMICOS Y PORCELANATOS ==================== -->
+    <section class="cm-panel" id="panel-ceramicos" role="tabpanel" hidden>
+      <div class="cm-grid">
+        <div class="cm-card" data-tour="tile-surfaces">
+          <div class="cm-card-head">
+            <h2>1. Muros y pisos a revestir</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="cm-btn-mini" style="background:#FFD000;" id="btnImportWallsFromPaint">Traer muros de Pintura</button>
+              <button type="button" class="cm-btn-mini" id="btnAddTileSurf">+ Agregar superficie</button>
+            </div>
+          </div>
+          <div id="tileSurfacesList" class="cm-walls"></div>
+
+          <h3 class="cm-sec-title">Descuentos de vanos (puertas / ventanas / duchas)</h3>
+          <div class="cm-row-3">
+            <label class="cm-field">
+              <span>Puertas (0,8 × 2,0 m)</span>
+              <input type="number" id="tDoors" min="0" step="1" value="1" />
+            </label>
+            <label class="cm-field">
+              <span>Ventanas (1,2 × 1,2 m)</span>
+              <input type="number" id="tWindows" min="0" step="1" value="0" />
+            </label>
+            <label class="cm-field">
+              <span>Otros descuentos (m²)</span>
+              <input type="number" id="tExtraDeduct" min="0" step="0.1" value="0" />
+            </label>
+          </div>
+
+          <h3 class="cm-sec-title">2. Formato, colocación y precio (Chile)</h3>
+          <div class="cm-row-2">
+            <label class="cm-field">
+              <span>Material</span>
+              <select id="tMaterial">
+                <option value="ceramica" selected>Cerámica esmaltada (adhesivo AC estándar)</option>
+                <option value="porcelanato">Porcelanato (adhesivo flexible C2)</option>
+              </select>
+            </label>
+            <label class="cm-field">
+              <span>Formato de palmeta</span>
+              <select id="tFormat">
+                <option value="30x30">30 × 30 cm (caja ~1,80 m²)</option>
+                <option value="30x60" selected>30 × 60 cm muro/piso (caja ~1,44 m²)</option>
+                <option value="45x45">45 × 45 cm (caja ~2,02 m²)</option>
+                <option value="60x60">60 × 60 cm gran formato (caja ~1,44 m²)</option>
+                <option value="60x120">60 × 120 cm gran formato (caja ~1,44 m²)</option>
+                <option value="20x120">20 × 120 cm tipo tabla (caja ~1,44 m²)</option>
+                <option value="custom">Medida personalizada (cm)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="tCustomDimRow" class="cm-row-2" hidden>
+            <label class="cm-field"><span>Ancho palmeta (cm)</span><input type="number" id="tCustomW" min="5" step="1" value="30" /></label>
+            <label class="cm-field"><span>Largo palmeta (cm)</span><input type="number" id="tCustomL" min="5" step="1" value="60" /></label>
+          </div>
+
+          <div class="cm-row-3">
+            <label class="cm-field">
+              <span>Rendimiento caja (m²)</span>
+              <input type="number" id="tBoxM2" min="0.2" step="0.01" value="1.44" />
+            </label>
+            <label class="cm-field">
+              <span>Patrón / merma cortes</span>
+              <select id="tPattern">
+                <option value="10" selected>Recto (+10% merma)</option>
+                <option value="12">Trabado / ladrillo (+12%)</option>
+                <option value="15">Diagonal 45° (+15%)</option>
+              </select>
+            </label>
+            <label class="cm-field">
+              <span>Junta / cantería (mm)</span>
+              <select id="tJoint">
+                <option value="2">2 mm (rectificado)</option>
+                <option value="3" selected>3 mm (estándar)</option>
+                <option value="5">5 mm (rústico)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="cm-row-2">
+            <label class="cm-field">
+              <span>Precio referencial m² (CLP, opcional)</span>
+              <input type="number" id="tPriceM2" min="0" step="500" value="0" placeholder="Ej: 12990" />
+            </label>
+            <label class="cm-field">
+              <span>Sustrato base</span>
+              <select id="tSubstrate">
+                <option value="estuco" selected>Radier / Estuco / Albañilería</option>
+                <option value="tabique">Tabique yeso-cartón RH / fibrocemento</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="cm-blueprint" data-tour="tile-result">
+          <div class="cm-bp-head">
+            <span class="pm-badge" style="background:#FF5A1F;color:#FFFFFF;">Cubicación de revestimiento</span>
+            <button type="button" class="cm-btn-copy" id="btnCopyTiles">Copiar para WhatsApp</button>
+          </div>
+          <div class="cm-kpi-grid">
+            <div class="cm-kpi">
+              <strong id="tOutNetArea">0 m²</strong>
+              <span>Área neta</span>
+            </div>
+            <div class="cm-kpi cm-kpi-accent">
+              <strong id="tOutBoxes">0 cajas</strong>
+              <span>Cajas a comprar</span>
+            </div>
+            <div class="cm-kpi">
+              <strong id="tOutAdhBags">0 sacos</strong>
+              <span>Adhesivo 25 kg</span>
+            </div>
+          </div>
+
+          <div class="cm-detail-box" id="tOutBreakdown"></div>
+          <div class="cm-recipe-box" id="tOutSpecs"></div>
+          <div class="cm-tip-box" id="tOutTip"></div>
+          <div class="cm-bp-footer">
+            <a href="https://www.palmaestro.xyz/p/la-ferre-de-julio.html" target="_top" class="cm-ferre-link">
+              Ver llanas dentadas, crucetas y discos diamantados en La Ferre de Julio →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 3: HORMIGÓN IDIEM ==================== -->
     <section class="cm-panel" id="panel-hormigon" role="tabpanel" hidden>
       <div class="cm-grid">
         <div class="cm-card" data-tour="concrete-inputs">
