@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pa'l Fondo de Pa'l Maestro: genera y descarga gratis fondos animados en MP4 sin marca de agua (topográfico, mármol líquido, aurora, papel explainer, plano técnico, ondas y bokeh) en 9:16, 16:9 y 1:1." />
+  <title>Pa´l Fondo · Generador de Fondos Animados Gratis · Pa'l Maestro</title>
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="../../loader/palmaestro-loader.js"></script>
+  <script src="./mediabunny.min.js"></script>
+</head>
+<body>
+  <div class="pf-app">
+    <header class="pf-header">
+      <div class="pf-brand">
+        <div class="pf-brand-icon" aria-hidden="true">🎞️</div>
+        <div>
+          <div class="pf-brand-row">
+            <h1 class="pm-title-xl pf-title">Pa´l<span class="pm-zine-accent">Fondo</span></h1>
+            <span class="pm-badge pf-badge-free">100% Gratis · MP4 Loop</span>
+          </div>
+          <p class="pm-tech-italic pf-tech-sub">Generador de fondos animados para Reels, TikTok y YouTube · Topográfico, Mármol, Aurora, Papel y más · Sin marca de agua</p>
+        </div>
+      </div>
+      <div class="pf-header-actions">
+        <button type="button" class="pf-chip-btn" id="btnRandLook">🎲 Estilo al azar</button>
+        <button type="button" class="pf-chip-btn" id="btnSnapPng">🖼️ Guardar PNG</button>
+      </div>
+    </header>
+
+    <!-- Presets rápidos -->
+    <section class="pf-presets-bar" aria-label="Presets rápidos">
+      <span class="pf-presets-label">PRESETS:</span>
+      <div class="pf-presets" id="presetBar"></div>
+    </section>
+
+    <main class="pf-grid">
+      <!-- CONTROLES -->
+      <aside class="pf-col-left">
+        <section class="pf-card">
+          <div class="pf-card-head">
+            <h2>1. Tipo de Fondo Animado</h2>
+            <span class="pf-tag" id="tagEngine">10 estilos</span>
+          </div>
+          <div class="pf-types-grid" id="typesGrid"></div>
+        </section>
+
+        <section class="pf-card">
+          <div class="pf-card-head">
+            <h2>2. Colores y Estética</h2>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="pf-btn pf-btn-sm" id="btnSwapColors">🔄 Invertir</button>
+              <button type="button" class="pf-btn pf-btn-sm" id="btnRandColors">🎨 Paleta</button>
+            </div>
+          </div>
+
+          <div class="pf-colors">
+            <label>Fondo <input type="color" id="colBg" value="#090B10" /></label>
+            <label>Principal <input type="color" id="colMain" value="#FFFFFF" /></label>
+            <label>Acento <input type="color" id="colAcc" value="#FFD000" /></label>
+          </div>
+
+          <div class="pf-row">
+            <label>Velocidad (<span id="valSpeed">1.0</span>x)
+              <input type="range" id="rngSpeed" min="0.2" max="3.0" step="0.1" value="1.0" />
+            </label>
+            <label>Escala / Zoom (<span id="valScale">1.0</span>)
+              <input type="range" id="rngScale" min="0.4" max="2.5" step="0.05" value="1.0" />
+            </label>
+          </div>
+
+          <div class="pf-row">
+            <label>Densidad / Niveles (<span id="valDensity">10</span>)
+              <input type="range" id="rngDensity" min="3" max="22" step="1" value="10" />
+            </label>
+            <label>Grosor de línea (<span id="valStroke">2.5</span>px)
+              <input type="range" id="rngStroke" min="0.8" max="10" step="0.2" value="2.5" />
+            </label>
+          </div>
+
+          <div class="pf-row">
+            <label>Opacidad trazo (<span id="valAlpha">85</span>%)
+              <input type="range" id="rngAlpha" min="15" max="100" step="1" value="85" />
+            </label>
+            <label>Grano de cine (<span id="valGrain">10</span>%)
+              <input type="range" id="rngGrain" min="0" max="45" step="1" value="10" />
+            </label>
+          </div>
+
+          <div class="pf-row">
+            <label>Viñeta oscura (<span id="valVig">30</span>%)
+              <input type="range" id="rngVig" min="0" max="80" step="2" value="30" />
+            </label>
+            <label class="pf-chk" style="margin-top:14px">
+              <input type="checkbox" id="chkLoop" checked /> 🔁 Loop perfecto sin salto
+            </label>
+          </div>
+        </section>
+
+        <section class="pf-card">
+          <div class="pf-card-head">
+            <h2>3. Formato y Exportación MP4</h2>
+            <span class="pf-tag pf-tag-green">Sin marca de agua</span>
+          </div>
+
+          <div class="pf-row">
+            <label>Relación y Resolución
+              <select id="selRes">
+                <option value="1080x1920" selected>📱 Vertical 9:16 · 1080×1920 (TikTok/Reels)</option>
+                <option value="1920x1080">📺 Horizontal 16:9 · 1920×1080 (YouTube)</option>
+                <option value="1080x1080">⬜ Cuadrado 1:1 · 1080×1080 (Instagram)</option>
+                <option value="720x1280">⚡ Vertical Rápido · 720×1280</option>
+                <option value="1280x720">⚡ Horizontal Rápido · 1280×720</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="pf-row">
+            <label>Duración (segundos)
+              <select id="selDur">
+                <option value="5">5 segundos (loop rápido)</option>
+                <option value="10" selected>10 segundos (recomendado)</option>
+                <option value="15">15 segundos</option>
+                <option value="30">30 segundos</option>
+              </select>
+            </label>
+            <label>FPS
+              <select id="selFps">
+                <option value="30" selected>30 fps (estándar)</option>
+                <option value="60">60 fps (ultra fluido)</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="button" class="pf-btn pf-btn-pri pf-btn-lg" id="btnExport">🎬 Exportar Video MP4</button>
+
+          <div class="pf-progress-wrap" id="expProgWrap" hidden>
+            <div class="pf-progress-bar"><div class="pf-progress-fill" id="expProgFill"></div></div>
+            <div class="pf-row" style="justify-content:space-between">
+              <small id="expProgTxt">Renderizando...</small>
+              <button type="button" class="pf-btn pf-btn-sm pf-btn-red" id="btnCancel">Cancelar</button>
+            </div>
+          </div>
+
+          <div id="expOut"></div>
+        </section>
+      </aside>
+
+      <!-- VISTA PREVIA EN VIVO -->
+      <section class="pf-col-right">
+        <div class="pf-stage-card">
+          <div class="pf-stage-top">
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="button" class="pf-btn pf-btn-green pf-btn-sm" id="btnTogglePlay">⏸️ Pausar vista previa</button>
+              <button type="button" class="pf-btn pf-btn-sm" id="btnNewSeed">🔀 Nueva semilla</button>
+            </div>
+            <span class="pf-meta" id="stageMeta">1080×1920 · 10s · 30fps</span>
+          </div>
+
+          <div class="pf-canvas-wrap">
+            <canvas id="cv" width="1080" height="1920"></canvas>
+          </div>
+
+          <p class="pf-hint">💡 <b>Tip:</b> Con <b>🔁 Loop perfecto</b> activado, el último cuadro empata exactamente con el primero para que puedas repetir el clip infinitamente en CapCut, Premiere, DaVinci o OBS.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
