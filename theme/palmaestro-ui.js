@@ -678,9 +678,9 @@
             svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><path d="M0 45H320M0 90H320M0 135H320M80 0V180M160 0V180M240 0V180" stroke="#38BDF8" stroke-opacity="0.18"/><path d="M40 118L160 44L280 118" fill="none" stroke="#FFD000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="118" width="188" height="36" fill="rgba(255,248,238,0.12)" stroke="#FFF8EE" stroke-width="2"/><line x1="160" y1="44" x2="160" y2="118" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="108" y="126" width="104" height="20" rx="5" fill="#FFD000"/><text x="160" y="140" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">ZINC 5V · OSB</text></svg>`
           },
           {
-            short: 'Pintura y Metalcon',
-            title: 'Pintura, Cerámicos y Tabiques Metalcon',
-            desc: 'Saca litros de pintura por manos, cajas de cerámica + adhesivo Bekron y perfiles montantes/canales a 40 o 60 cm.',
+            short: 'Enfierradura SVG',
+            title: 'Enfierradura, estribos y alambre N°18',
+            desc: 'Calcula barras de fierro, largo de estribos con dibujo SVG en vivo, traslapes y kilos de alambre negro N°18.',
             svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="26" y="28" width="126" height="124" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><path d="M26 70H152M26 112H152M68 28V152M110 28V152" stroke="#38BDF8" stroke-width="2"/><rect x="44" y="76" width="90" height="26" rx="6" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="89" y="93" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">CERÁMICOS</text><rect x="168" y="28" width="126" height="124" rx="10" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><path d="M188 46V134M216 46V134M244 46V134M272 46V134" stroke="#38BDF8" stroke-width="5"/><line x1="180" y1="46" x2="280" y2="46" stroke="#FFD000" stroke-width="5"/><line x1="180" y1="134" x2="280" y2="134" stroke="#FFD000" stroke-width="5"/><text x="231" y="96" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#FFFFFF">METALCON 40cm</text></svg>`
           }
         ]
@@ -934,6 +934,34 @@
   let hoverLockUntilLeave = false;
   let activeModalTool = null;
   let activeModalFeatureIdx = 0;
+  let lastSlideDir = '';
+  let lastModalFeatDir = '';
+  let modalCloseTimer = null;
+  const preloadedPreviews = new Set();
+
+  function getPreviewUrl(toolId, num) {
+    return `${BASE_URL}/theme/previews/${encodeURIComponent(toolId)}-${num}.webp?v=20261214`;
+  }
+
+  function preloadPreviewsFor(toolsArr) {
+    (toolsArr || []).forEach((t) => {
+      if (!t || !t.id) return;
+      [1, 2, 3].forEach((n) => {
+        const u = getPreviewUrl(t.id, n);
+        if (preloadedPreviews.has(u)) return;
+        preloadedPreviews.add(u);
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = u;
+      });
+    });
+  }
+
+  function renderFeatureMedia(toolId, idx, feat, eager) {
+    const src = getPreviewUrl(toolId, idx + 1);
+    const alt = escapeHtml(`${feat.title || feat.short || toolId}`);
+    return `<img src="${escapeHtml(src)}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${feat.svg || ''}</div>`;
+  }
 
   /* ==================== MODAL EXPANDIDO DE HERRAMIENTA (BOCETO 2) ==================== */
   function ensureWiiModal() {
@@ -962,17 +990,23 @@
 
   function closeWiiModal() {
     const backdrop = document.getElementById('pm-wii-modal-backdrop');
-    if (!backdrop) return;
-    backdrop.classList.remove('is-open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    activeModalTool = null;
+    if (!backdrop || !backdrop.classList.contains('is-open')) return;
+    if (modalCloseTimer) { clearTimeout(modalCloseTimer); modalCloseTimer = null; }
+    backdrop.classList.add('is-closing');
     hoverLockUntilLeave = true;
+    modalCloseTimer = setTimeout(() => {
+      backdrop.classList.remove('is-open', 'is-closing');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      activeModalTool = null;
+      modalCloseTimer = null;
+    }, 170);
   }
 
   function stepWiiModalFeature(delta) {
     if (!activeModalTool) return;
     const total = activeModalTool._showcase.features.length;
+    lastModalFeatDir = delta >= 0 ? 'next' : 'prev';
     activeModalFeatureIdx = (activeModalFeatureIdx + delta + total) % total;
     renderWiiModalContent();
   }
@@ -985,6 +1019,7 @@
     const feat = sc.features[activeModalFeatureIdx] || sc.features[0];
     const cat = tool._cat || { shortTitle: 'Herramienta', accent: '#FFD000' };
     const isInternalAnchor = String(tool.url || '').includes('#blog');
+    const featAnimClass = lastModalFeatDir === 'next' ? ' anim-feat-next' : (lastModalFeatDir === 'prev' ? ' anim-feat-prev' : '');
 
     frame.setAttribute('data-theme', tool.category || 'chasquilla');
     frame.innerHTML = `
@@ -1003,14 +1038,14 @@
         </ul>
         <a href="${escapeHtml(tool.url)}" class="pm-wii-enter-btn ${isInternalAnchor ? '' : 'pm-tool-link'}" id="pm-wii-enter-btn">
           <span>ENTRAR</span>
-          <span aria-hidden="true">→</span>
+          <span class="pm-wii-enter-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="pm-wii-func-carousel" id="pm-wii-func-carousel">
         <button type="button" class="pm-wii-func-nav prev" id="pm-wii-func-prev" aria-label="Función anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 4L6 12l10 8z"/></svg></button>
-        <div class="pm-wii-func-box" id="pm-wii-func-box">
-          <div class="pm-wii-func-art">${feat.svg}</div>
+        <div class="pm-wii-func-box${featAnimClass}" id="pm-wii-func-box">
+          <div class="pm-wii-func-art">${renderFeatureMedia(tool.id, activeModalFeatureIdx, feat, true)}</div>
           <div class="pm-wii-func-copy">
             <span class="pm-wii-func-kicker">Función ${activeModalFeatureIdx + 1} de ${sc.features.length}</span>
             <h4 class="pm-wii-func-name">${escapeHtml(feat.title)}</h4>
@@ -1037,7 +1072,9 @@
     if (enterBtn && isInternalAnchor) enterBtn.addEventListener('click', closeWiiModal);
     frame.querySelectorAll('.pm-wii-func-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeModalFeatureIdx = Number(btn.dataset.fidx) || 0;
+        const nextIdx = Number(btn.dataset.fidx) || 0;
+        lastModalFeatDir = nextIdx >= activeModalFeatureIdx ? 'next' : 'prev';
+        activeModalFeatureIdx = nextIdx;
         renderWiiModalContent();
       });
     });
@@ -1055,12 +1092,16 @@
 
   function openWiiModal(tool, featureIdx, cat, badgeText, dayNum) {
     const backdrop = ensureWiiModal();
+    if (modalCloseTimer) { clearTimeout(modalCloseTimer); modalCloseTimer = null; }
+    backdrop.classList.remove('is-closing');
     activeModalTool = Object.assign({}, tool, {
       _cat: cat,
       _badgeText: badgeText,
       _showcase: buildToolShowcase(tool, dayNum)
     });
     activeModalFeatureIdx = Math.max(0, Math.min(2, Number(featureIdx) || 0));
+    lastModalFeatDir = '';
+    preloadPreviewsFor([tool]);
     renderWiiModalContent();
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
@@ -1123,7 +1164,7 @@
         const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
         return `
           <div class="pm-wii-grid-card" data-gidx="${idx}" tabindex="0" role="button" aria-label="Ver funciones de ${escapeHtml(tool.title)}">
-            <div class="pm-wii-grid-art">${sc.features[0].svg}</div>
+            <div class="pm-wii-grid-art">${renderFeatureMedia(tool.id, 0, sc.features[0], idx < 3)}</div>
             <div class="pm-wii-grid-body">
               <div class="pm-wii-hero-badges">
                 <span class="pm-wii-pill-badge"><span class="pm-dd-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>${escapeHtml(cat.shortTitle || cat.title)}</span>
@@ -1155,6 +1196,10 @@
       const sc = buildToolShowcase(activeTool, dayNum);
       const stageTheme = currentWiiFilter === 'all' ? (activeTool.category || 'chasquilla') : currentWiiFilter;
       const isInternalAnchor = String(activeTool.url || '').includes('#blog');
+      const animClass = lastSlideDir === 'next' ? ' anim-next' : (lastSlideDir === 'prev' ? ' anim-prev' : (lastSlideDir === 'tab' ? ' anim-tab' : ''));
+
+      // Precarga silenciosa de las herramientas vecinas para transición instantánea sin parpadeo
+      preloadPreviewsFor([activeTool, prevTool, nextTool]);
 
       const dotsHtml = filtered.map((t, i) => `
         <button type="button" class="pm-wii-dot${i === currentWiiIndex ? ' is-active' : ''}" data-dot="${i}" aria-label="Ir a ${escapeHtml(t.title)}"></button>
@@ -1165,17 +1210,17 @@
           <span class="pm-ch-counter" id="pm-ch-counter">Herramienta ${currentWiiIndex + 1} de ${total} · ${escapeHtml(activeCat.shortTitle || activeCat.title)}</span>
           <span class="pm-wii-hint">Clic o mantén el mouse encima para ver funciones</span>
         </div>
-        <div class="pm-wii-stage" id="pm-wii-stage" data-theme="${escapeHtml(stageTheme)}" tabindex="0" aria-label="Visor de herramientas Pa´l Maestro">
+        <div class="pm-wii-stage${animClass}" id="pm-wii-stage" data-theme="${escapeHtml(stageTheme)}" tabindex="0" aria-label="Visor de herramientas Pa´l Maestro">
           <div class="pm-wii-stage-row">
             ${total > 1 ? `
               <button type="button" class="pm-wii-peek pm-wii-peek-left" id="pm-wii-peek-left" aria-label="Ver herramienta anterior: ${escapeHtml(prevTool.title)}">
-                <span class="pm-wii-peek-sub">Anterior</span>
+                <span class="pm-wii-peek-sub">← Anterior</span>
+                <span class="pm-wii-peek-art"><img src="${escapeHtml(getPreviewUrl(prevTool.id, 1))}" alt="${escapeHtml(prevTool.title)}" loading="lazy" /></span>
                 <span class="pm-wii-peek-title">${escapeHtml(prevTool.title)}</span>
-                <span class="pm-wii-peek-sub">←</span>
               </button>
             ` : ''}
 
-            <article class="pm-wii-hero-card is-entering" id="pm-wii-hero-card" tabindex="0" role="button" aria-label="Abrir vista ampliada de ${escapeHtml(activeTool.title)}">
+            <article class="pm-wii-hero-card${animClass}" id="pm-wii-hero-card" tabindex="0" role="button" aria-label="Abrir vista ampliada de ${escapeHtml(activeTool.title)}">
               <div class="pm-wii-hero-head">
                 <h3 class="pm-title-xl pm-wii-hero-title">${escapeHtml(activeTool.title)}</h3>
                 <div class="pm-wii-hero-badges">
@@ -1194,7 +1239,7 @@
               <div class="pm-wii-thumbs-3">
                 ${sc.features.map((f, fIdx) => `
                   <button type="button" class="pm-wii-thumb-card" data-thumb-idx="${fIdx}" aria-label="Ver función ${escapeHtml(f.short)} de ${escapeHtml(activeTool.title)}">
-                    <span class="pm-wii-thumb-art">${f.svg}</span>
+                    <span class="pm-wii-thumb-art">${renderFeatureMedia(activeTool.id, fIdx, f, true)}</span>
                     <span class="pm-wii-thumb-cap">
                       <span>${escapeHtml(f.short)}</span>
                       <span aria-hidden="true">+</span>
@@ -1214,9 +1259,9 @@
 
             ${total > 1 ? `
               <button type="button" class="pm-wii-peek pm-wii-peek-right" id="pm-wii-peek-right" aria-label="Ver herramienta siguiente: ${escapeHtml(nextTool.title)}">
-                <span class="pm-wii-peek-sub">Siguiente</span>
+                <span class="pm-wii-peek-sub">Siguiente →</span>
+                <span class="pm-wii-peek-art"><img src="${escapeHtml(getPreviewUrl(nextTool.id, 1))}" alt="${escapeHtml(nextTool.title)}" loading="lazy" /></span>
                 <span class="pm-wii-peek-title">${escapeHtml(nextTool.title)}</span>
-                <span class="pm-wii-peek-sub">→</span>
               </button>
             ` : ''}
 
@@ -1236,6 +1281,7 @@
     slot.querySelectorAll('.pm-wii-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextCat = btn.dataset.cat || 'all';
+        lastSlideDir = 'tab';
         renderTools(tools, categories, nextCat, true);
       });
     });
@@ -1244,6 +1290,7 @@
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         currentToolViewMode = currentToolViewMode === 'carousel' ? 'grid' : 'carousel';
+        lastSlideDir = 'tab';
         renderTools(tools, categories, currentWiiFilter, false);
       });
     }
@@ -1281,6 +1328,7 @@
 
     function stepSlide(delta) {
       cancelHoverArm();
+      lastSlideDir = delta >= 0 ? 'next' : 'prev';
       currentWiiIndex = (currentWiiIndex + delta + total) % total;
       renderTools(tools, categories, currentWiiFilter, false);
     }
@@ -1302,7 +1350,10 @@
     slot.querySelectorAll('.pm-wii-dot').forEach((dot) => {
       dot.addEventListener('click', () => {
         cancelHoverArm();
-        currentWiiIndex = Number(dot.dataset.dot) || 0;
+        const targetIdx = Number(dot.dataset.dot) || 0;
+        if (targetIdx === currentWiiIndex) return;
+        lastSlideDir = targetIdx > currentWiiIndex ? 'next' : 'prev';
+        currentWiiIndex = targetIdx;
         renderTools(tools, categories, currentWiiFilter, false);
       });
     });
@@ -1356,17 +1407,36 @@
         if (e.key === 'ArrowRight') { e.preventDefault(); stepSlide(1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
       });
-      // Swipe táctil izquierda / derecha en celular
+      // Swipe táctil interactivo en vivo (arrastra la tarjeta con el dedo y suelta con rebote)
       let touchStartX = 0;
       let touchStartY = 0;
+      let isHorizontalDrag = false;
       stage.addEventListener('touchstart', (e) => {
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        isHorizontalDrag = false;
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (!heroCard || total <= 1) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (!isHorizontalDrag && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          isHorizontalDrag = true;
+          heroCard.classList.add('is-dragging');
+        }
+        if (isHorizontalDrag) {
+          const damp = Math.max(-110, Math.min(110, dx * 0.48));
+          heroCard.style.transform = `translate3d(${damp}px, 0, 0) rotate(${(damp * 0.025).toFixed(2)}deg)`;
+        }
       }, { passive: true });
       stage.addEventListener('touchend', (e) => {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (heroCard) {
+          heroCard.classList.remove('is-dragging');
+          heroCard.style.transform = '';
+        }
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.15) {
           stepSlide(dx < 0 ? 1 : -1);
         }
       }, { passive: true });

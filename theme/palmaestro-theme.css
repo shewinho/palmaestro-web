@@ -1246,24 +1246,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 0 12px;
 }
 
-/* Tarjetas laterales asomándose (izquierda y derecha) */
+/* Tarjetas laterales asomándose (izquierda y derecha) con preview real */
 .pm-wii-peek {
   position: absolute;
   top: 18px;
   bottom: 18px;
-  width: 170px;
-  background: rgba(255, 255, 255, 0.92);
+  width: 176px;
+  background: rgba(255, 255, 255, 0.94);
   border: 2.5px solid var(--pm-ink);
   border-radius: 26px;
   box-shadow: 4px 4px 0 rgba(31, 37, 54, 0.65);
-  padding: 18px 14px;
+  padding: 14px 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 8px;
   cursor: pointer;
   overflow: hidden;
-  opacity: 0.78;
-  transition: transform 180ms var(--pm-ease), opacity 180ms var(--pm-ease);
+  opacity: 0.82;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, box-shadow 200ms ease;
   z-index: 2;
   color: var(--pm-ink);
   text-align: left;
@@ -1276,19 +1277,36 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   right: -102px;
 }
 .pm-wii-peek:hover {
-  opacity: 0.98;
+  opacity: 1;
+  box-shadow: 6px 6px 0 var(--pm-ink);
 }
-.pm-wii-peek-left:hover { transform: translateX(12px); }
-.pm-wii-peek-right:hover { transform: translateX(-12px); }
+.pm-wii-peek-left:hover { transform: translate3d(16px, 0, 0) scale(1.02); }
+.pm-wii-peek-right:hover { transform: translate3d(-16px, 0, 0) scale(1.02); }
+.pm-wii-peek-art {
+  width: 100%;
+  flex: 1;
+  min-height: 90px;
+  border-radius: 12px;
+  border: 2px solid var(--pm-ink);
+  overflow: hidden;
+  background: #FFF8EE;
+}
+.pm-wii-peek-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+}
 .pm-wii-peek-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--pm-ink);
 }
 .pm-wii-peek-sub {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--pm-muted);
 }
 
@@ -1296,7 +1314,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .pm-wii-hero-card {
   position: relative;
   z-index: 4;
-  width: min(710px, calc(100% - 110px));
+  width: min(720px, calc(100% - 110px));
   max-width: 100%;
   background: #FFFFFF;
   border: 2.5px solid var(--pm-ink);
@@ -1307,23 +1325,53 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform 180ms var(--pm-ease), box-shadow 180ms var(--pm-ease);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
+  will-change: transform, opacity;
 }
 .pm-wii-hero-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 8px 9px 0 var(--pm-ink);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 8px 10px 0 var(--pm-ink);
+}
+.pm-wii-hero-card.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
 }
 .pm-wii-hero-card:focus-visible {
   outline: 3px solid #1C2754;
   outline-offset: 3px;
 }
-.pm-wii-hero-card.is-entering {
-  animation: pmWiiCardIn 210ms var(--pm-ease);
+/* Animaciones direccionales suaves estilo Wii Coverflow */
+.pm-wii-hero-card.anim-next {
+  animation: pmWiiSlideNext 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes pmWiiCardIn {
-  from { opacity: 0.55; transform: scale(0.975); }
-  to { opacity: 1; transform: scale(1); }
+.pm-wii-hero-card.anim-prev {
+  animation: pmWiiSlidePrev 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-wii-hero-card.anim-tab {
+  animation: pmWiiTabPop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pmWiiSlideNext {
+  0%   { opacity: 0.28; transform: translate3d(54px, 0, 0) scale(0.945) rotate(1.1deg); }
+  100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+@keyframes pmWiiSlidePrev {
+  0%   { opacity: 0.28; transform: translate3d(-54px, 0, 0) scale(0.945) rotate(-1.1deg); }
+  100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+@keyframes pmWiiTabPop {
+  0%   { opacity: 0.25; transform: translate3d(0, 20px, 0) scale(0.955); }
+  100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+}
+.pm-wii-stage.anim-next .pm-wii-peek-right { animation: pmWiiPeekRight 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pm-wii-stage.anim-prev .pm-wii-peek-left  { animation: pmWiiPeekLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pmWiiPeekRight {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to   { opacity: 0.82; transform: translate3d(0, 0, 0); }
+}
+@keyframes pmWiiPeekLeft {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+  to   { opacity: 0.82; transform: translate3d(0, 0, 0); }
 }
 
 /* Barra sutil de progreso al mantener el mouse encima (PC) */
@@ -1333,7 +1381,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   bottom: 0;
   height: 4px;
   width: 0%;
-  background: #1C2754;
+  background: linear-gradient(90deg, #1C2754, #38BDF8);
   pointer-events: none;
   transition: none;
 }
@@ -1408,7 +1456,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin-top: 1px;
 }
 
-/* Fila de 3 mini-tarjetas visuales de funciones (Boceto 1) */
+/* Fila de 3 mini-tarjetas visuales con capturas reales + entrada escalonada (Boceto 1) */
 .pm-wii-thumbs-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1427,25 +1475,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   text-align: left;
   font-family: var(--pm-font);
   box-shadow: 2px 3px 0 var(--pm-ink);
-  transition: transform 140ms var(--pm-ease), box-shadow 140ms var(--pm-ease), border-color 140ms var(--pm-ease);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.pm-wii-hero-card.anim-next .pm-wii-thumb-card,
+.pm-wii-hero-card.anim-prev .pm-wii-thumb-card,
+.pm-wii-hero-card.anim-tab .pm-wii-thumb-card {
+  animation: pmWiiThumbCascade 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-wii-thumb-card:nth-child(1) { animation-delay: 45ms; }
+.pm-wii-thumb-card:nth-child(2) { animation-delay: 105ms; }
+.pm-wii-thumb-card:nth-child(3) { animation-delay: 165ms; }
+@keyframes pmWiiThumbCascade {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.95); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .pm-wii-thumb-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 4px 5px 0 var(--pm-ink);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 4px 6px 0 var(--pm-ink);
   border-color: #1C2754;
 }
 .pm-wii-thumb-art {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #1C2754;
+  aspect-ratio: 16 / 9;
+  background: #FFF8EE;
   border-bottom: 2px solid var(--pm-ink);
   overflow: hidden;
   display: block;
 }
+.pm-wii-thumb-art img,
 .pm-wii-thumb-art svg {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
   display: block;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pm-wii-thumb-card:hover .pm-wii-thumb-art img {
+  transform: scale(1.06);
 }
 .pm-wii-thumb-cap {
   padding: 7px 9px;
@@ -1485,10 +1553,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 900;
   text-decoration: none !important;
   box-shadow: 2px 2px 0 var(--pm-ink);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
 }
 .pm-wii-quick-open:hover {
   background: #FFE047;
-  transform: translateY(-1px);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 3px 4px 0 var(--pm-ink);
 }
 
 /* Botones flecha circulares celestes flotantes sobre los costados (Boceto 1) */
@@ -1510,16 +1580,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
   justify-content: center;
   box-shadow: 3px 3px 0 var(--pm-ink);
-  transition: transform 130ms var(--pm-ease), background-color 130ms var(--pm-ease);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
 }
 .pm-wii-arrow.prev { left: 16px; }
 .pm-wii-arrow.next { right: 16px; }
-.pm-wii-arrow:hover {
+.pm-wii-arrow.prev:hover {
   background: #FFD000;
-  transform: translateY(-50%) scale(1.06);
+  transform: translate3d(-2px, -50%, 0) scale(1.08);
+  box-shadow: 4px 4px 0 var(--pm-ink);
+}
+.pm-wii-arrow.next:hover {
+  background: #FFD000;
+  transform: translate3d(2px, -50%, 0) scale(1.08);
+  box-shadow: 4px 4px 0 var(--pm-ink);
 }
 .pm-wii-arrow:active {
-  transform: translateY(-50%) scale(0.96);
+  transform: translateY(-50%) scale(0.93);
 }
 
 /* Indicadores inferiores del carrusel */
@@ -1540,8 +1616,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: rgba(255, 255, 255, 0.85);
   padding: 0;
   cursor: pointer;
-  transition: width 160ms var(--pm-ease), background-color 160ms var(--pm-ease);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, transform 160ms ease;
 }
+.pm-wii-dot:hover { transform: scale(1.2); }
 .pm-wii-dot.is-active {
   width: 28px;
   background: #1C2754;
@@ -1553,6 +1630,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   width: 100%;
+  animation: pmWiiTabPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .pm-wii-grid-card {
   display: flex;
@@ -1564,19 +1642,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden;
   cursor: pointer;
   text-align: left;
-  transition: transform 150ms var(--pm-ease), box-shadow 150ms var(--pm-ease);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 .pm-wii-grid-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 6px 7px 0 var(--pm-ink);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 6px 8px 0 var(--pm-ink);
 }
 .pm-wii-grid-art {
   aspect-ratio: 16 / 9;
   border-bottom: 2px solid var(--pm-ink);
-  background: #1C2754;
+  background: #FFF8EE;
   overflow: hidden;
 }
-.pm-wii-grid-art svg { width: 100%; height: 100%; display: block; }
+.pm-wii-grid-art img,
+.pm-wii-grid-art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pm-wii-grid-card:hover .pm-wii-grid-art img { transform: scale(1.05); }
 .pm-wii-grid-body {
   padding: 12px 14px 14px;
   display: flex;
@@ -1604,7 +1691,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   inset: 0;
   z-index: 10040;
   background: rgba(20, 28, 52, 0.72);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(5px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1613,14 +1700,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .pm-wii-modal-backdrop.is-open {
   display: flex;
-  animation: pmModalFade 160ms var(--pm-ease);
+  animation: pmModalFade 200ms ease both;
+}
+.pm-wii-modal-backdrop.is-closing {
+  animation: pmModalFadeOut 170ms ease both;
 }
 @keyframes pmModalFade {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
+}
+@keyframes pmModalFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 .pm-wii-modal-frame {
-  width: min(640px, 100%);
+  width: min(680px, 100%);
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   background: #FFF8EE;
@@ -1631,14 +1725,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: pmModalPop 180ms var(--pm-ease);
+  animation: pmModalPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-wii-modal-backdrop.is-closing .pm-wii-modal-frame {
+  animation: pmModalPopOut 170ms ease both;
 }
 .pm-wii-modal-frame[data-theme="creadores"] { background: #FCE6E4; }
 .pm-wii-modal-frame[data-theme="datazos"] { background: #FFF5C8; }
 .pm-wii-modal-frame[data-theme="chasquilla"] { background: #D8F3FE; }
 @keyframes pmModalPop {
-  from { opacity: 0; transform: scale(0.94) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from { opacity: 0; transform: scale(0.9) translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes pmModalPopOut {
+  from { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: scale(0.94) translate3d(0, 10px, 0); }
 }
 
 /* Tarjeta superior blanca redondeada con título, lista + y botón gigante ENTRAR -> (Boceto 2) */
@@ -1671,10 +1772,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
   justify-content: center;
   box-shadow: 2px 2px 0 var(--pm-ink);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease;
 }
 .pm-wii-modal-close:hover {
   background: #C92325;
   color: #FFFFFF;
+  transform: rotate(90deg) scale(1.06);
 }
 .pm-wii-modal-title {
   margin: 0;
@@ -1700,12 +1803,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: 0.03em;
   text-decoration: none !important;
   box-shadow: 4px 4px 0 var(--pm-ink);
-  transition: transform 130ms var(--pm-ease), box-shadow 130ms var(--pm-ease), background-color 130ms var(--pm-ease);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 160ms ease;
+}
+.pm-wii-enter-btn .pm-wii-enter-arrow {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .pm-wii-enter-btn:hover {
   background: #FFE047;
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
   box-shadow: 6px 6px 0 var(--pm-ink);
+}
+.pm-wii-enter-btn:hover .pm-wii-enter-arrow {
+  transform: translateX(5px);
 }
 
 /* Carrusel inferior de funciones con barras laterales ◀ [funciones] ▶ (Boceto 2) */
@@ -1727,11 +1837,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
   justify-content: center;
   box-shadow: 3px 3px 0 var(--pm-ink);
-  transition: background-color 130ms var(--pm-ease), transform 130ms var(--pm-ease);
+  transition: background-color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
 }
 .pm-wii-func-nav:hover {
   background: #FFD000;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 var(--pm-ink);
+}
+.pm-wii-func-nav:active {
+  transform: scale(0.95);
 }
 .pm-wii-func-box {
   background: #FFFFFF;
@@ -1743,16 +1857,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-direction: column;
   min-width: 0;
 }
+.pm-wii-func-box.anim-feat-next {
+  animation: pmFeatNext 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-wii-func-box.anim-feat-prev {
+  animation: pmFeatPrev 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pmFeatNext {
+  from { opacity: 0.25; transform: translate3d(34px, 0, 0) scale(0.97); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pmFeatPrev {
+  from { opacity: 0.25; transform: translate3d(-34px, 0, 0) scale(0.97); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+}
 .pm-wii-func-art {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #1C2754;
+  background: #FFF8EE;
   border-bottom: 2.5px solid var(--pm-ink);
   overflow: hidden;
 }
+.pm-wii-func-art img,
 .pm-wii-func-art svg {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
   display: block;
 }
 .pm-wii-func-copy {
@@ -1788,9 +1919,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: center;
   gap: 8px;
   margin-top: 2px;
+  flex-wrap: wrap;
 }
 .pm-wii-func-pill {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 2px solid var(--pm-ink);
   background: #FFFFFF;
@@ -1799,10 +1931,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease;
 }
+.pm-wii-func-pill:hover { transform: translateY(-1px); }
 .pm-wii-func-pill.is-active {
   background: #1C2754;
   color: #FFD000;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-wii-hero-card,
+  .pm-wii-thumb-card,
+  .pm-wii-peek,
+  .pm-wii-modal-frame,
+  .pm-wii-func-box,
+  .pm-wii-grid {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1840,7 +1985,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .pm-wii-peek { width: 70px; top: 14px; bottom: 14px; border-radius: 18px; padding: 10px 6px; }
   .pm-wii-peek-left { left: -56px; }
   .pm-wii-peek-right { right: -56px; }
-  .pm-wii-peek-title, .pm-wii-peek-sub { display: none; }
+  .pm-wii-peek-title, .pm-wii-peek-sub, .pm-wii-peek-art { display: none; }
   .pm-wii-bullets { grid-template-columns: 1fr; gap: 6px; }
   .pm-wii-bullets li { font-size: 12.5px; }
   .pm-wii-thumbs-3 { gap: 7px; }
