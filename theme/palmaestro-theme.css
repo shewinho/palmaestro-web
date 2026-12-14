@@ -1098,37 +1098,108 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transform: none;
 }
 
-/* 11B. CARRUSEL DESLIZABLE ESTILO CANALES WII (TARJETAS CON PREVIEW + PALABRAS CLAVE) */
-.pm-channel-bar {
+/* 11B. MENÚ WII COVERFLOW + MODAL EXPANDIBLE DE FUNCIONES (BOCETOS 1 Y 2) */
+.pm-toolbox-card.pm-wii-mounted .pm-cat-tabs {
+  display: none !important;
+}
+.pm-wii-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+/* Barra cápsula superior con las 3 secciones de color (Rojo · Amarillo · Celeste) + Todas */
+.pm-wii-dock-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 14px;
 }
-.pm-channel-controls {
+.pm-wii-dock {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  padding: 6px;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--pm-ink);
+  max-width: 100%;
 }
-.pm-ch-nav-btn {
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--pm-ink);
-  border-radius: 10px;
-  background: #FFFDF8;
-  color: var(--pm-ink);
-  font-size: 18px;
+.pm-wii-tab {
+  font-family: var(--pm-font);
+  font-size: 13px;
   font-weight: 900;
+  padding: 8px 16px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 2px solid var(--pm-ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: 2px 2px 0 var(--pm-ink);
-  transition: transform 120ms var(--pm-ease), background-color 120ms var(--pm-ease);
+  gap: 7px;
+  transition: transform 130ms var(--pm-ease), box-shadow 130ms var(--pm-ease), opacity 130ms var(--pm-ease);
+  box-shadow: 0 0 0 transparent;
 }
-.pm-ch-nav-btn:hover { background: var(--pm-yellow); transform: translateY(-1px); }
+.pm-wii-tab[data-cat="all"] {
+  background: #FFF8EE;
+  color: var(--pm-ink);
+}
+.pm-wii-tab[data-cat="creadores"] {
+  background: #C92325;
+  color: #FFFFFF;
+}
+.pm-wii-tab[data-cat="datazos"] {
+  background: #FFD000;
+  color: var(--pm-ink);
+}
+.pm-wii-tab[data-cat="chasquilla"] {
+  background: #38BDF8;
+  color: var(--pm-ink);
+}
+.pm-wii-tab:not(.is-active) {
+  opacity: 0.72;
+}
+.pm-wii-tab:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.pm-wii-tab.is-active {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 2px 3px 0 var(--pm-ink);
+}
+.pm-wii-tab-count {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1.5px solid currentColor;
+}
+.pm-wii-tab[data-cat="all"] .pm-wii-tab-count,
+.pm-wii-tab[data-cat="datazos"] .pm-wii-tab-count,
+.pm-wii-tab[data-cat="chasquilla"] .pm-wii-tab-count {
+  background: rgba(255, 255, 255, 0.55);
+}
+.pm-wii-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-ch-counter {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pm-muted);
+}
 .pm-ch-view-btn {
   padding: 6px 12px;
   border: 2px solid var(--pm-ink);
@@ -1140,146 +1211,652 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 800;
   cursor: pointer;
   min-height: 36px;
+  box-shadow: 2px 2px 0 var(--pm-ink);
 }
 .pm-ch-view-btn:hover { background: #FFF3B0; }
-.pm-ch-counter {
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--pm-muted);
-}
-.pm-wii-deck {
-  display: flex;
+
+/* Escenario principal coloreado según sección (Boceto 1) */
+.pm-wii-stage {
+  position: relative;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 6px 4px 14px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--pm-ink) #FFF3B0;
+  overflow: hidden;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 22px;
+  padding: 24px 0 18px;
+  background: #BFEBF9;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  transition: background-color 220ms var(--pm-ease);
+  user-select: none;
+  touch-action: pan-y;
 }
-.pm-wii-deck::-webkit-scrollbar { height: 8px; }
-.pm-wii-deck::-webkit-scrollbar-track { background: #FFF3B0; border-radius: 99px; border: 1.5px solid var(--pm-ink); }
-.pm-wii-deck::-webkit-scrollbar-thumb { background: var(--pm-ink); border-radius: 99px; }
-.pm-wii-deck.is-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow-x: visible;
-  scroll-snap-type: none;
-  padding: 4px 0 8px;
+.pm-wii-stage[data-theme="creadores"] { background: #FADCD9; }
+.pm-wii-stage[data-theme="datazos"] { background: #FFF2B8; }
+.pm-wii-stage[data-theme="chasquilla"] { background: #BFEBF9; }
+.pm-wii-stage[data-theme="all"] { background: #E4F4FC; }
+
+.pm-wii-stage-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
 }
-.pm-wii-card {
-  flex: 0 0 328px;
-  scroll-snap-align: start;
+
+/* Tarjetas laterales asomándose (izquierda y derecha) */
+.pm-wii-peek {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 170px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 26px;
+  box-shadow: 4px 4px 0 rgba(31, 37, 54, 0.65);
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #FFFFFF;
-  color: var(--pm-ink) !important;
-  border: 2.5px solid var(--pm-ink);
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--pm-ink);
+  cursor: pointer;
   overflow: hidden;
-  text-decoration: none !important;
-  transition: transform 160ms var(--pm-ease), box-shadow 160ms var(--pm-ease), border-color 160ms var(--pm-ease);
+  opacity: 0.78;
+  transition: transform 180ms var(--pm-ease), opacity 180ms var(--pm-ease);
+  z-index: 2;
+  color: var(--pm-ink);
+  text-align: left;
+  font-family: var(--pm-font);
 }
-.pm-wii-deck.is-grid .pm-wii-card { flex: auto; min-width: 0; }
-.pm-wii-card:hover,
-.pm-wii-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 6px 8px 0 var(--pm-ink);
-  border-color: #1C2754;
+.pm-wii-peek-left {
+  left: -102px;
 }
-.pm-wii-screen {
+.pm-wii-peek-right {
+  right: -102px;
+}
+.pm-wii-peek:hover {
+  opacity: 0.98;
+}
+.pm-wii-peek-left:hover { transform: translateX(12px); }
+.pm-wii-peek-right:hover { transform: translateX(-12px); }
+.pm-wii-peek-title {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--pm-ink);
+}
+.pm-wii-peek-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pm-muted);
+}
+
+/* Tarjeta central protagonista (Boceto 1) */
+.pm-wii-hero-card {
   position: relative;
-  height: 148px;
-  background: #1C2754;
-  border-bottom: 2.5px solid var(--pm-ink);
+  z-index: 4;
+  width: min(710px, calc(100% - 110px));
+  max-width: 100%;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 30px;
+  box-shadow: 6px 6px 0 var(--pm-ink);
+  padding: 22px 26px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 180ms var(--pm-ease), box-shadow 180ms var(--pm-ease);
   overflow: hidden;
+}
+.pm-wii-hero-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 9px 0 var(--pm-ink);
+}
+.pm-wii-hero-card:focus-visible {
+  outline: 3px solid #1C2754;
+  outline-offset: 3px;
+}
+.pm-wii-hero-card.is-entering {
+  animation: pmWiiCardIn 210ms var(--pm-ease);
+}
+@keyframes pmWiiCardIn {
+  from { opacity: 0.55; transform: scale(0.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Barra sutil de progreso al mantener el mouse encima (PC) */
+.pm-wii-hover-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 0%;
+  background: #1C2754;
+  pointer-events: none;
+  transition: none;
+}
+.pm-wii-hero-card.is-hover-arming .pm-wii-hover-bar {
+  width: 100%;
+  transition: width 650ms linear;
+}
+
+.pm-wii-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pm-wii-hero-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.08;
+  color: var(--pm-ink);
+}
+.pm-wii-hero-badges {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
-.pm-wii-screen svg {
+.pm-wii-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--pm-ink);
+  font-size: 11px;
+  font-weight: 900;
+  background: #FFF8EE;
+  color: var(--pm-ink);
+}
+.pm-wii-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 16px;
+}
+.pm-wii-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.38;
+  font-weight: 700;
+  color: #1E293B;
+}
+.pm-wii-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--pm-ink);
+  background: #FFD000;
+  color: var(--pm-ink);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Fila de 3 mini-tarjetas visuales de funciones (Boceto 1) */
+.pm-wii-thumbs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 2px;
+}
+.pm-wii-thumb-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFDF8;
+  border: 2px solid var(--pm-ink);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--pm-font);
+  box-shadow: 2px 3px 0 var(--pm-ink);
+  transition: transform 140ms var(--pm-ease), box-shadow 140ms var(--pm-ease), border-color 140ms var(--pm-ease);
+}
+.pm-wii-thumb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 5px 0 var(--pm-ink);
+  border-color: #1C2754;
+}
+.pm-wii-thumb-art {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #1C2754;
+  border-bottom: 2px solid var(--pm-ink);
+  overflow: hidden;
+  display: block;
+}
+.pm-wii-thumb-art svg {
   width: 100%;
   height: 100%;
   display: block;
 }
-.pm-wii-cat-pill {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+.pm-wii-thumb-cap {
+  padding: 7px 9px;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--pm-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.pm-wii-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(31, 37, 54, 0.2);
+}
+.pm-wii-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pm-muted);
+}
+.pm-wii-quick-open {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1.5px solid var(--pm-ink);
-  background: #FFF8EE;
-  color: var(--pm-ink);
-  font-size: 11px;
-  font-weight: 800;
-}
-.pm-wii-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1.5px solid var(--pm-ink);
-  font-size: 11px;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--pm-ink);
+  background: #FFD000;
+  color: var(--pm-ink) !important;
+  font-size: 12.5px;
   font-weight: 900;
+  text-decoration: none !important;
+  box-shadow: 2px 2px 0 var(--pm-ink);
 }
-.pm-wii-body {
-  padding: 14px 16px 16px;
+.pm-wii-quick-open:hover {
+  background: #FFE047;
+  transform: translateY(-1px);
+}
+
+/* Botones flecha circulares celestes flotantes sobre los costados (Boceto 1) */
+.pm-wii-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid var(--pm-ink);
+  background: #9CE0FA;
+  color: var(--pm-ink);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--pm-ink);
+  transition: transform 130ms var(--pm-ease), background-color 130ms var(--pm-ease);
+}
+.pm-wii-arrow.prev { left: 16px; }
+.pm-wii-arrow.next { right: 16px; }
+.pm-wii-arrow:hover {
+  background: #FFD000;
+  transform: translateY(-50%) scale(1.06);
+}
+.pm-wii-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+/* Indicadores inferiores del carrusel */
+.pm-wii-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 0 12px;
+}
+.pm-wii-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--pm-ink);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0;
+  cursor: pointer;
+  transition: width 160ms var(--pm-ease), background-color 160ms var(--pm-ease);
+}
+.pm-wii-dot.is-active {
+  width: 28px;
+  background: #1C2754;
+}
+
+/* Vista alternativa en Grilla completa */
+.pm-wii-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.pm-wii-grid-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--pm-ink);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 150ms var(--pm-ease), box-shadow 150ms var(--pm-ease);
+}
+.pm-wii-grid-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 7px 0 var(--pm-ink);
+}
+.pm-wii-grid-art {
+  aspect-ratio: 16 / 9;
+  border-bottom: 2px solid var(--pm-ink);
+  background: #1C2754;
+  overflow: hidden;
+}
+.pm-wii-grid-art svg { width: 100%; height: 100%; display: block; }
+.pm-wii-grid-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   flex: 1;
 }
-.pm-wii-title {
+.pm-wii-grid-body h3 { margin: 0; font-size: 18px; line-height: 1.15; color: var(--pm-ink); }
+.pm-wii-grid-body p { margin: 0; font-size: 12.5px; line-height: 1.4; color: #334155; }
+.pm-wii-grid-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1C2754;
+}
+
+/* ==================== MODAL EXPANDIDO DE HERRAMIENTA + CARRUSEL DE FUNCIONES (BOCETO 2) ==================== */
+.pm-wii-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  background: rgba(20, 28, 52, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.pm-wii-modal-backdrop.is-open {
+  display: flex;
+  animation: pmModalFade 160ms var(--pm-ease);
+}
+@keyframes pmModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.pm-wii-modal-frame {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #FFF8EE;
+  border: 3px solid var(--pm-ink);
+  border-radius: 26px;
+  box-shadow: 10px 10px 0 var(--pm-ink);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: pmModalPop 180ms var(--pm-ease);
+}
+.pm-wii-modal-frame[data-theme="creadores"] { background: #FCE6E4; }
+.pm-wii-modal-frame[data-theme="datazos"] { background: #FFF5C8; }
+.pm-wii-modal-frame[data-theme="chasquilla"] { background: #D8F3FE; }
+@keyframes pmModalPop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Tarjeta superior blanca redondeada con título, lista + y botón gigante ENTRAR -> (Boceto 2) */
+.pm-wii-modal-top {
+  position: relative;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 24px;
+  padding: 20px 22px 18px;
+  box-shadow: 4px 4px 0 var(--pm-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pm-wii-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--pm-ink);
+  background: #FFF8EE;
+  color: var(--pm-ink);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 0 var(--pm-ink);
+}
+.pm-wii-modal-close:hover {
+  background: #C92325;
+  color: #FFFFFF;
+}
+.pm-wii-modal-title {
   margin: 0;
-  font-size: 19px;
-  line-height: 1.15;
+  padding-right: 44px;
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.08;
   color: var(--pm-ink);
 }
-.pm-wii-desc {
+.pm-wii-enter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 18px;
+  border: 2.5px solid var(--pm-ink);
+  background: #FFD000;
+  color: var(--pm-ink) !important;
+  font-family: var(--pm-font);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-decoration: none !important;
+  box-shadow: 4px 4px 0 var(--pm-ink);
+  transition: transform 130ms var(--pm-ease), box-shadow 130ms var(--pm-ease), background-color 130ms var(--pm-ease);
+}
+.pm-wii-enter-btn:hover {
+  background: #FFE047;
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 var(--pm-ink);
+}
+
+/* Carrusel inferior de funciones con barras laterales ◀ [funciones] ▶ (Boceto 2) */
+.pm-wii-func-carousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+  align-items: stretch;
+}
+.pm-wii-func-nav {
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--pm-ink);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--pm-ink);
+  transition: background-color 130ms var(--pm-ease), transform 130ms var(--pm-ease);
+}
+.pm-wii-func-nav:hover {
+  background: #FFD000;
+  transform: translateY(-1px);
+}
+.pm-wii-func-box {
+  background: #FFFFFF;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--pm-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pm-wii-func-art {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1C2754;
+  border-bottom: 2.5px solid var(--pm-ink);
+  overflow: hidden;
+}
+.pm-wii-func-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pm-wii-func-copy {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pm-wii-func-kicker {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  color: #1C2754;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pm-wii-func-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--pm-ink);
+  line-height: 1.2;
+}
+.pm-wii-func-desc {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
   color: #334155;
 }
-.pm-wii-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 2px;
-}
-.pm-wii-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: #1C2754;
-  background: #FFF8EE;
-  border: 1.5px solid rgba(31, 37, 54, 0.28);
-  border-radius: 6px;
-  padding: 2px 7px;
-}
-.pm-wii-cta {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1.5px dashed rgba(31, 37, 54, 0.2);
+.pm-wii-func-pills {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 12.5px;
-  font-weight: 900;
-  color: #1C2754;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
 }
-.pm-wii-card:hover .pm-wii-cta { color: #C92325; }
+.pm-wii-func-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--pm-ink);
+  background: #FFFFFF;
+  color: var(--pm-ink);
+  font-family: var(--pm-font);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pm-wii-func-pill.is-active {
+  background: #1C2754;
+  color: #FFD000;
+}
+
+@media (max-width: 900px) {
+  .pm-wii-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pm-wii-hero-card { width: calc(100% - 76px); padding: 18px 18px 16px; }
+  .pm-wii-peek { width: 120px; }
+  .pm-wii-peek-left { left: -94px; }
+  .pm-wii-peek-right { right: -94px; }
+  .pm-wii-arrow { width: 42px; height: 42px; font-size: 18px; }
+  .pm-wii-arrow.prev { left: 8px; }
+  .pm-wii-arrow.next { right: 8px; }
+}
+@media (max-width: 680px) {
+  .pm-toolbox-card { padding: 16px 14px; }
+  .pm-wii-dock {
+    width: 100%;
+    border-radius: 18px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pm-wii-tab {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .pm-wii-stage { padding: 16px 0 14px; border-radius: 18px; }
+  .pm-wii-stage-row { padding: 0 8px; }
+  .pm-wii-hero-card {
+    width: calc(100% - 44px);
+    border-radius: 22px;
+    padding: 16px 14px 14px;
+    gap: 11px;
+  }
+  .pm-wii-peek { width: 70px; top: 14px; bottom: 14px; border-radius: 18px; padding: 10px 6px; }
+  .pm-wii-peek-left { left: -56px; }
+  .pm-wii-peek-right { right: -56px; }
+  .pm-wii-peek-title, .pm-wii-peek-sub { display: none; }
+  .pm-wii-bullets { grid-template-columns: 1fr; gap: 6px; }
+  .pm-wii-bullets li { font-size: 12.5px; }
+  .pm-wii-thumbs-3 { gap: 7px; }
+  .pm-wii-thumb-cap { padding: 5px 6px; font-size: 10px; }
+  .pm-wii-arrow { width: 38px; height: 38px; font-size: 16px; }
+  .pm-wii-arrow.prev { left: 4px; }
+  .pm-wii-arrow.next { right: 4px; }
+  .pm-wii-grid { grid-template-columns: 1fr; }
+  .pm-wii-modal-frame { padding: 12px; border-radius: 20px; }
+  .pm-wii-modal-top { padding: 16px 14px; border-radius: 18px; }
+  .pm-wii-enter-btn { font-size: 17px; padding: 11px 14px; }
+  .pm-wii-func-carousel { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 6px; }
+  .pm-wii-func-nav { border-radius: 12px; font-size: 16px; }
+  .pm-wii-func-box { border-radius: 16px; }
+  .pm-wii-func-copy { padding: 10px 12px; }
+}
 
 /* 11C. FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (OCULTA COMMONNINJA EN INGLÉS) */
 .commonninja_component,

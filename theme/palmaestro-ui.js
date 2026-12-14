@@ -513,139 +513,882 @@
     });
   }
 
-  /* ==================== VISTAS PREVIAS ILUSTRADAS SVG (ESTILO CANALES WII · MESÓN DIGITAL) ==================== */
-  function getToolPreviewSvg(tool, dayNum) {
+  /* ==================== VISTAS VISUALES DE FUNCIONES (3 POR HERRAMIENTA · MESÓN DIGITAL) ==================== */
+  function buildToolShowcase(tool, dayNum) {
     const dStr = '#' + String(dayNum || 14).padStart(3, '0');
-    const P = {
-      cubicacion: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><path d="M0 36H320M0 74H320M0 112H320M64 0V148M128 0V148M192 0V148M256 0V148" stroke="#38BDF8" stroke-opacity="0.16"/><path d="M36 96L106 46L176 96" fill="none" stroke="#FFD000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="96" width="108" height="32" fill="rgba(255,248,238,0.12)" stroke="#FFF8EE" stroke-width="2"/><line x1="106" y1="46" x2="106" y2="96" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/><rect x="196" y="42" width="96" height="84" rx="8" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="244" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1C2754">SACO 25 kg</text><rect x="210" y="78" width="68" height="14" rx="4" fill="#FFD000"/><text x="244" y="89" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#1F2536">G20 · IDIEM</text><text x="244" y="112" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11" fill="#475569">7 MÓDULOS</text></svg>`,
-      tarifario: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="26" y="28" width="186" height="96" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="26" y="28" width="186" height="24" rx="8" fill="#1C2754"/><text x="38" y="44" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#FFD000">TARIFARIO CHILE 2027 · CLP/m²</text><text x="38" y="70" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Pintura int.</text><text x="198" y="70" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$6.000/m²</text><line x1="38" y1="78" x2="198" y2="78" stroke="#E2E8F0"/><text x="38" y="94" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Cerámica</text><text x="198" y="94" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$25.000/m²</text><line x1="38" y1="102" x2="198" y2="102" stroke="#E2E8F0"/><text x="38" y="116" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Metalcon</text><text x="198" y="116" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$14.500/m²</text><rect x="224" y="44" width="72" height="72" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="260" y="76" text-anchor="middle" font-family="monospace" font-weight="900" font-size="17" fill="#1F2536">.XLS</text><text x="260" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#1F2536">FÓRMULAS</text></svg>`,
-      dimensionador: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="28" y="28" width="264" height="96" rx="6" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="34" y="34" width="112" height="54" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="90" y="65" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">80×50 cm</text><rect x="150" y="34" width="84" height="54" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="192" y="65" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">60×50</text><rect x="34" y="92" width="200" height="26" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="134" y="109" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">140×25 cm · TAPACANTO L1</text><rect x="238" y="34" width="48" height="84" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4 3"/></svg>`,
-      excels: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#ECFDF3"/><rect x="36" y="26" width="248" height="98" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="36" y="26" width="248" height="26" rx="8" fill="#22C55E"/><text x="50" y="43" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">fx  =SUMA(D2:D18) · OBRA.XLSX</text><path d="M36 74H284M36 98H284M114 52V124M196 52V124" stroke="#CBD5E1" stroke-width="1.5"/><rect x="198" y="100" width="84" height="22" fill="#FFF3B0"/><text x="240" y="115" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">TOTAL OK</text></svg>`,
-      'meson-grafico': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="28" y="28" width="166" height="94" rx="6" fill="#E2E8F0" stroke="#1F2536" stroke-width="2.5"/><rect x="28" y="28" width="166" height="22" fill="#1C2754"/><text x="38" y="43" font-family="monospace" font-weight="800" font-size="10.5" fill="#FFFFFF">WIN95 · MESÓN.EXE</text><rect x="40" y="60" width="142" height="48" rx="4" fill="#FFFFFF" stroke="#1F2536" stroke-width="1.5"/><text x="111" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">PRENSA &amp; UI</text><circle cx="246" cy="76" r="38" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><text x="246" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">STICKER</text><text x="246" y="88" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#C92325">SIN FONDO</text></svg>`,
-      'pal-sub': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1F2536"/><rect x="118" y="16" width="84" height="118" rx="10" fill="#1C2754" stroke="#FFF8EE" stroke-width="2.5"/><rect x="128" y="86" width="64" height="18" rx="4" fill="#FFD000"/><text x="160" y="99" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#1F2536">SUBTÍTULO</text><rect x="26" y="46" width="76" height="26" rx="6" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="64" y="63" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">OVERLAY</text><rect x="218" y="46" width="76" height="26" rx="6" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="256" y="63" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">SRT / ASS</text><rect x="218" y="82" width="76" height="26" rx="6" fill="#FFF8EE" stroke="#1F2536" stroke-width="2"/><text x="256" y="99" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">MP4 1080p</text></svg>`,
-      'pal-cuadro': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#E0F7FF"/><rect x="44" y="20" width="96" height="112" rx="6" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><rect x="54" y="30" width="76" height="58" rx="4" fill="#1C2754"/><circle cx="92" cy="59" r="18" fill="#FFD000"/><rect x="54" y="96" width="52" height="8" rx="2" fill="#1F2536"/><rect x="54" y="110" width="38" height="6" rx="2" fill="#94A3B8"/><rect x="166" y="32" width="110" height="86" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="221" y="58" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#1C2754">300 DPI</text><text x="221" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#475569">A5 · A4 · A3 + QR</text><rect x="184" y="88" width="74" height="18" rx="5" fill="#FFD000"/><text x="221" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#1F2536">LISTO IMPRENTA</text></svg>`,
-      'ya-nomah': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="26" y="42" width="72" height="66" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="62" y="79" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#C92325">PDF</text><path d="M112 75H194M182 63L196 75L182 87" fill="none" stroke="#1C2754" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="210" y="28" width="84" height="28" rx="7" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="252" y="46" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">OCR / DOC</text><rect x="210" y="62" width="84" height="28" rx="7" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="252" y="80" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">PNG / WEBP</text><rect x="210" y="96" width="84" height="28" rx="7" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="252" y="114" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">MP3 / ZIP</text></svg>`,
-      descargador: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="34" y="34" width="252" height="32" rx="8" fill="#FFF8EE" stroke="#1F2536" stroke-width="2"/><text x="48" y="54" font-family="monospace" font-weight="700" font-size="11" fill="#475569">https://tiktok.com · youtube · ig...</text><rect x="34" y="78" width="118" height="38" rx="9" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="93" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">VIDEO MP4</text><rect x="168" y="78" width="118" height="38" rx="9" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="227" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">AUDIO MP3</text></svg>`,
-      'cachai-o-no': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><circle cx="94" cy="76" r="46" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><path d="M94 76L94 30A46 46 0 0 1 134 53Z" fill="#C92325"/><path d="M94 76L134 53A46 46 0 0 1 134 99Z" fill="#38BDF8"/><path d="M94 76L134 99A46 46 0 0 1 94 122Z" fill="#22C55E"/><circle cx="94" cy="76" r="11" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="158" y="34" width="134" height="82" rx="10" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="225" y="60" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#C92325">DÍA ${dStr} HOY</text><text x="225" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">¿CACHAI O NO?</text><text x="225" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#475569">120 preguntas Chile</text></svg>`,
-      'ferre-de-julio': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="28" y="28" width="264" height="94" rx="12" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><text x="48" y="58" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#FFD000">LA FERRE DE JULIO</text><text x="48" y="78" font-family="system-ui,sans-serif" font-weight="700" font-size="11.5" fill="#E0F7FF">Hallazgos de ferretería verificados</text><rect x="48" y="90" width="94" height="20" rx="5" fill="#22C55E"/><text x="95" y="104" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">BUSCAR PALABRA</text><rect x="152" y="90" width="116" height="20" rx="5" fill="#FFF8EE"/><text x="210" y="104" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">LINKS DIRECTOS</text></svg>`,
-      glosario: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#E0F7FF"/><rect x="28" y="24" width="124" height="100" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="40" y="48" font-family="monospace" font-weight="900" font-size="10" fill="#1C2754">NCh 146 · CHILE</text><text x="40" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">Volcanita ST/RH</text><text x="40" y="90" font-family="monospace" font-weight="800" font-size="10.5" fill="#166534">$6.700 – $7.300</text><rect x="40" y="100" width="96" height="14" rx="4" fill="#FFF3B0"/><rect x="166" y="24" width="126" height="100" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="178" y="48" font-family="monospace" font-weight="900" font-size="10" fill="#1C2754">NCh 204 · OBRA</text><text x="178" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">Metalcon 0,5/0,85</text><text x="178" y="90" font-family="monospace" font-weight="800" font-size="10.5" fill="#166534">24 FICHAS CHILE</text><rect x="178" y="100" width="96" height="14" rx="4" fill="#FFD000"/></svg>`,
-      'articulos-meson': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="44" y="22" width="232" height="104" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="60" y="38" width="96" height="16" rx="4" fill="#38BDF8"/><text x="108" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="9.5" fill="#1F2536">CUADERNO DE OBRA</text><rect x="60" y="64" width="196" height="10" rx="3" fill="#1F2536"/><rect x="60" y="82" width="164" height="8" rx="3" fill="#94A3B8"/><rect x="60" y="98" width="132" height="8" rx="3" fill="#CBD5E1"/></svg>`,
-      'app-movil': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="116" y="14" width="88" height="122" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><rect x="126" y="28" width="68" height="22" rx="5" fill="#FFD000"/><text x="160" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="9.5" fill="#1F2536">APP MAESTRO</text><rect x="126" y="56" width="31" height="26" rx="5" fill="#38BDF8"/><rect x="163" y="56" width="31" height="26" rx="5" fill="#22C55E"/><rect x="126" y="88" width="68" height="22" rx="5" fill="#1C2754"/><text x="160" y="102" text-anchor="middle" font-family="monospace" font-weight="900" font-size="9" fill="#FFD000">OFFLINE OK</text></svg>`
+    const S = {
+      'meson-grafico': {
+        bullets: [
+          'Láminas tipo prensa, recortes y fichas técnicas sin programas pesados',
+          'Ventanas retro Win95 / XP y cajas de texto editables en vivo',
+          'Stickers troquelados die-cut con borde blanco y sombra',
+          'Quita fondos PNG directo en tu navegador sin subir tus fotos'
+        ],
+        features: [
+          {
+            short: 'Ventanas & Prensa',
+            title: 'Láminas de prensa y ventanas retro',
+            desc: 'Combina titulares de diario, cajas estilo Win95/XP y trazos de cuaderno para portadas o Reels en segundos.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="20" y="20" width="188" height="132" rx="8" fill="#E2E8F0" stroke="#1F2536" stroke-width="2.5"/><rect x="20" y="20" width="188" height="24" rx="6" fill="#1C2754"/><text x="32" y="36" font-family="monospace" font-weight="900" font-size="11" fill="#FFD000">MESON_PRENSA.EXE</text><rect x="32" y="54" width="164" height="86" rx="4" fill="#FFFFFF" stroke="#1F2536" stroke-width="1.8"/><text x="114" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#1F2536">TITULAR PRENSA</text><rect x="46" y="102" width="136" height="8" rx="3" fill="#CBD5E1"/><rect x="46" y="116" width="102" height="8" rx="3" fill="#94A3B8"/><rect x="220" y="42" width="80" height="94" rx="10" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="260" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">RECORTES</text><text x="260" y="96" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#C92325">PNG 4K</text></svg>`
+          },
+          {
+            short: 'Stickers Die-Cut',
+            title: 'Stickers troquelados listos para redes',
+            desc: 'Agrega contorno blanco grueso, rotación tipo fanzine y sombra dura a cualquier texto o figura.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><g transform="rotate(-6 112 92)"><rect x="42" y="46" width="142" height="90" rx="20" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><rect x="52" y="56" width="122" height="70" rx="13" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="113" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#1F2536">STICKER</text><text x="113" y="108" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#C92325">BORDE BLANCO</text></g><circle cx="242" cy="92" r="44" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><circle cx="242" cy="92" r="35" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="242" y="90" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">DIE-CUT</text><text x="242" y="106" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#1F2536">TRANSPARENTE</text></svg>`
+          },
+          {
+            short: 'Quita Fondos',
+            title: 'Recorte sin fondo 100% local',
+            desc: 'Separa el sujeto del fondo directo en tu computador o celular y descarga en PNG transparente al instante.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E2E8F0"/><path d="M160 0V180M192 0V180M224 0V180M256 0V180M288 0V180M160 30H320M160 60H320M160 90H320M160 120H320M160 150H320" stroke="#CBD5E1" stroke-width="1.5"/><rect x="0" y="0" width="160" height="180" fill="#38BDF8"/><circle cx="160" cy="84" r="44" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><line x1="160" y1="16" x2="160" y2="164" stroke="#C92325" stroke-width="3" stroke-dasharray="6 4"/><rect x="22" y="138" width="112" height="24" rx="6" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="78" y="154" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">ORIGINAL</text><rect x="184" y="138" width="112" height="24" rx="6" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="240" y="154" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">SIN FONDO PNG</text></svg>`
+          }
+        ]
+      },
+      'pal-sub': {
+        bullets: [
+          'Subtítulos palabra por palabra pensados para Reels, Shorts y TikTok',
+          'Arrastra la altura de los subtítulos para no tapar botones ni texto',
+          'Exporta overlay transparente para CapCut, Premiere o DaVinci',
+          'Descarga en MP4 1080p, SRT o ASS sin marca de agua'
+        ],
+        features: [
+          {
+            short: 'Palabra a Palabra',
+            title: 'Resaltado sincronizado por palabra',
+            desc: 'Destaca cada palabra mientras hablas con tipografía clara, borde grueso y lectura rápida en pantalla vertical.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1F2536"/><rect x="108" y="14" width="104" height="152" rx="14" fill="#1C2754" stroke="#FFF8EE" stroke-width="2.5"/><rect x="118" y="102" width="84" height="24" rx="6" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="160" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">MAESTRO</text><text x="160" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#FFFFFF">DATO DEL DÍA</text><rect x="18" y="64" width="76" height="32" rx="8" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="56" y="84" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">9:16 REEL</text><rect x="226" y="64" width="76" height="32" rx="8" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="264" y="84" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">SIN MARCA</text></svg>`
+          },
+          {
+            short: 'Altura Libre',
+            title: 'Posición segura arrastrando',
+            desc: 'Mueve los subtítulos arriba, al centro o sobre la zona segura de Instagram y TikTok para que nunca los tape la interfaz.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="96" y="14" width="128" height="152" rx="14" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><rect x="108" y="28" width="104" height="92" rx="6" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/><rect x="114" y="62" width="92" height="24" rx="6" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="160" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">ARRASTRA AQUÍ</text><path d="M254 44V130M246 54L254 44L262 54M246 120L254 130L262 120" fill="none" stroke="#C92325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          },
+          {
+            short: 'Overlay & SRT',
+            title: 'Exportación para CapCut y Premiere',
+            desc: 'Baja el video con subtítulos quemados en MP4, el archivo de texto SRT/ASS o un overlay limpio para montar sobre tu edición.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="26" y="42" width="82" height="96" rx="12" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="67" y="86" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#1F2536">OVERLAY</text><text x="67" y="106" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#1F2536">CAPCUT</text><rect x="120" y="42" width="82" height="96" rx="12" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="161" y="86" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#1F2536">MP4 HD</text><text x="161" y="106" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#1F2536">1080p</text><rect x="214" y="42" width="82" height="96" rx="12" fill="#38BDF8" stroke="#1F2536" stroke-width="2.5"/><text x="255" y="86" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#1F2536">SRT/ASS</text><text x="255" y="106" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#1F2536">PREMIERE</text></svg>`
+          }
+        ]
+      },
+      'pal-cuadro': {
+        bullets: [
+          'Pósters en 300 DPI listos para imprimir en A5, A4 o A3',
+          'Modo Placa Reproductor de música con portada y barra de tiempo',
+          'Llaveros acrílicos doble cara con medidas exactas de corte',
+          'Código QR automático a Spotify, YouTube o ficha IMDb'
+        ],
+        features: [
+          {
+            short: 'Póster 300 DPI',
+            title: 'Cuadros de películas, discos y fotos',
+            desc: 'Arma láminas de cine, música o regalos personalizados con márgenes calibrados para imprenta en A5, A4 y A3.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="44" y="18" width="110" height="144" rx="8" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><rect x="56" y="30" width="86" height="82" rx="5" fill="#1C2754"/><circle cx="99" cy="71" r="24" fill="#FFD000"/><rect x="56" y="122" width="64" height="9" rx="3" fill="#1F2536"/><rect x="56" y="138" width="44" height="7" rx="3" fill="#94A3B8"/><rect x="176" y="38" width="108" height="104" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="230" y="72" text-anchor="middle" font-family="monospace" font-weight="900" font-size="18" fill="#1C2754">300 DPI</text><text x="230" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12" fill="#475569">A5 · A4 · A3</text><rect x="192" y="108" width="76" height="22" rx="6" fill="#FFD000"/><text x="230" y="123" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#1F2536">IMPRENTA OK</text></svg>`
+          },
+          {
+            short: 'Placa Música',
+            title: 'Placa estilo reproductor con QR',
+            desc: 'Personaliza título, artista, foto y código escaneable de Spotify o YouTube para regalar o enmarcar.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="86" y="16" width="148" height="148" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><rect x="102" y="28" width="116" height="68" rx="8" fill="#C92325" stroke="#1F2536" stroke-width="2"/><circle cx="160" cy="62" r="20" fill="#FFD000"/><line x1="104" y1="112" x2="216" y2="112" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/><line x1="104" y1="112" x2="164" y2="112" stroke="#1F2536" stroke-width="4" stroke-linecap="round"/><circle cx="164" cy="112" r="5" fill="#1F2536"/><circle cx="160" cy="138" r="14" fill="#1F2536"/><polygon points="156,131 168,138 156,145" fill="#FFD000"/></svg>`
+          },
+          {
+            short: 'Llaveros + QR',
+            title: 'Llaveros doble cara listos para cortar',
+            desc: 'Genera frente y reverso en tamaño exacto con código QR nítido listo para imprimir y armar llaveros.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="52" y="42" width="90" height="114" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><circle cx="97" cy="26" r="12" fill="none" stroke="#1F2536" stroke-width="3"/><rect x="64" y="56" width="66" height="64" rx="6" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="97" y="142" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">FRENTE</text><rect x="178" y="42" width="90" height="114" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><circle cx="223" cy="26" r="12" fill="none" stroke="#1F2536" stroke-width="3"/><rect x="194" y="58" width="58" height="58" rx="4" fill="#1F2536"/><rect x="202" y="66" width="16" height="16" fill="#FFFFFF"/><rect x="228" y="66" width="16" height="16" fill="#FFFFFF"/><rect x="202" y="92" width="16" height="16" fill="#FFFFFF"/><text x="223" y="142" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">REVERSO QR</text></svg>`
+          }
+        ]
+      },
+      'ya-nomah': {
+        bullets: [
+          'Convierte imágenes (JPG, PNG, WEBP, SVG) y documentos al instante',
+          'Taller PDF: une, divide, comprime y extrae texto OCR de escaneos',
+          'Procesa audio, video y carpetas ZIP directo en tu equipo',
+          '100% privado sin subir tus archivos a servidores externos'
+        ],
+        features: [
+          {
+            short: 'Taller PDF + OCR',
+            title: 'Une, comprime y saca texto de PDFs',
+            desc: 'Ordena páginas, baja el peso de presupuestos escaneados y convierte fotos de documentos a texto editable.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="28" y="34" width="84" height="112" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="70" y="96" text-anchor="middle" font-family="monospace" font-weight="900" font-size="20" fill="#C92325">PDF</text><path d="M126 90H186M174 78L188 90L174 102" fill="none" stroke="#1C2754" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="34" width="90" height="112" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="247" y="84" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#1F2536">OCR TXT</text><text x="247" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#1F2536">SIN NUBE</text></svg>`
+          },
+          {
+            short: 'Fotos & WEBP',
+            title: 'Conversor masivo de imágenes',
+            desc: 'Transforma decenas de fotos entre JPG, PNG, WEBP y PDF sin perder nitidez ni límites diarios.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="28" y="36" width="114" height="108" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><polygon points="44,126 78,80 104,110 120,94 130,126" fill="#38BDF8"/><circle cx="110" cy="64" r="12" fill="#FFD000"/><rect x="174" y="36" width="118" height="30" rx="8" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="233" y="56" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">PNG · WEBP</text><rect x="174" y="76" width="118" height="30" rx="8" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="233" y="96" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">JPG LIVIANO</text><rect x="174" y="116" width="118" height="30" rx="8" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="233" y="136" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">LOTE ZIP</text></svg>`
+          },
+          {
+            short: 'Audio & ZIP',
+            title: 'Conversor local de audio, video y ZIP',
+            desc: 'Extrae audio MP3/WAV, empaca carpetas en ZIP y trabaja sin depender de internet ni registros.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="28" y="40" width="264" height="100" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="46" y="72" width="14" height="36" rx="4" fill="#C92325"/><rect x="68" y="56" width="14" height="68" rx="4" fill="#FFD000"/><rect x="90" y="64" width="14" height="52" rx="4" fill="#38BDF8"/><rect x="112" y="76" width="14" height="28" rx="4" fill="#22C55E"/><text x="210" y="84" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="#1C2754">MP3 · WAV · ZIP</text><text x="210" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11.5" fill="#475569">PROCESO LOCAL</text></svg>`
+          }
+        ]
+      },
+      descargador: {
+        bullets: [
+          'Compatible con YouTube, TikTok, Instagram Reels y X/Twitter',
+          'Elige calidad de video MP4 o solo audio limpio en MP3 / WAV',
+          'Sin ventanas emergentes, publicidad invasiva ni botones falsos',
+          'Ideal para guardar tutoriales de obra y referencias técnicas'
+        ],
+        features: [
+          {
+            short: 'Pega y Elige',
+            title: 'Un solo campo para todas las redes',
+            desc: 'Pega el enlace de YouTube, TikTok, Instagram o X y analiza al instante todas las resoluciones disponibles.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="28" y="34" width="264" height="40" rx="10" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="44" y="59" font-family="monospace" font-weight="800" font-size="12" fill="#475569">https://tiktok.com · youtube · ig</text><rect x="28" y="92" width="124" height="48" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="90" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">VIDEO MP4</text><rect x="168" y="92" width="124" height="48" rx="10" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="230" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">AUDIO MP3</text></svg>`
+          },
+          {
+            short: 'Video HD / Audio',
+            title: 'Calidad verificada sin marcas de agua',
+            desc: 'Descarga en 1080p, 720p o extrae solo el sonido para usarlo en tus propios videos o escucharlo sin señal.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="34" y="28" width="252" height="124" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="52" y="46" width="216" height="28" rx="7" fill="#E0F7FF" stroke="#1F2536" stroke-width="2"/><text x="66" y="65" font-family="monospace" font-weight="900" font-size="12" fill="#1C2754">1080p FULL HD · MP4</text><rect x="52" y="84" width="216" height="28" rx="7" fill="#FFF3B0" stroke="#1F2536" stroke-width="2"/><text x="66" y="103" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">AUDIO PURO · MP3 / WAV</text><text x="160" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#166534">DESCARGA DIRECTA</text></svg>`
+          },
+          {
+            short: 'Cero Popups',
+            title: 'Motor limpio sin publicidad engañosa',
+            desc: 'Sin pestañas de spam ni redirecciones raras: pegas el link, escoges el formato y bajas directo a tu dispositivo.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#ECFDF3"/><circle cx="160" cy="84" r="52" fill="#22C55E" stroke="#1F2536" stroke-width="3"/><path d="M136 84L154 102L186 66" fill="none" stroke="#1F2536" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="76" y="144" width="168" height="24" rx="8" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="160" y="160" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">0 POPUPS · 0 ANUNCIOS</text></svg>`
+          }
+        ]
+      },
+      cubicacion: {
+        bullets: [
+          '7 módulos en uno: Pintura, Cerámicos, Hormigón, Enfierradura, Metalcon, Techos y Conversor',
+          'Dosificación chilena real IDIEM en sacos de cemento de 25 kg',
+          'Planos SVG en vivo para estribos, tabiques y pendientes de techo',
+          'Agrega porcentaje de merma y exporta lista de compra lista para ferretería'
+        ],
+        features: [
+          {
+            short: 'Hormigón 25 kg',
+            title: 'Dosificación IDIEM en sacos de 25 kg',
+            desc: 'Calcula cemento, ripio, arena y litros de agua exactos para radieres, cimientos y sobrecimientos en grados G15 a G30.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="34" y="34" width="110" height="114" rx="10" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="89" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#1C2754">CEMENTO</text><rect x="52" y="84" width="74" height="24" rx="5" fill="#FFD000"/><text x="89" y="100" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#1F2536">25 KG</text><text x="89" y="130" text-anchor="middle" font-family="monospace" font-weight="800" font-size="10.5" fill="#475569">G20 · IDIEM</text><rect x="164" y="34" width="122" height="114" rx="10" fill="#E0F7FF" stroke="#1F2536" stroke-width="2.5"/><text x="225" y="64" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">ARENA + RIPIO</text><text x="225" y="92" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#166534">m³ EXACTOS</text><text x="225" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#1C2754">CARRETILLAS</text></svg>`
+          },
+          {
+            short: 'Techos & Zinc',
+            title: 'Cubiertas Zinc 5V, Acanalado y Teja',
+            desc: 'Calcula planchas reales según pendiente, traslape lateral y longitudinal, OSB, fieltro y corte en SVG.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><path d="M0 45H320M0 90H320M0 135H320M80 0V180M160 0V180M240 0V180" stroke="#38BDF8" stroke-opacity="0.18"/><path d="M40 118L160 44L280 118" fill="none" stroke="#FFD000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="118" width="188" height="36" fill="rgba(255,248,238,0.12)" stroke="#FFF8EE" stroke-width="2"/><line x1="160" y1="44" x2="160" y2="118" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="108" y="126" width="104" height="20" rx="5" fill="#FFD000"/><text x="160" y="140" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">ZINC 5V · OSB</text></svg>`
+          },
+          {
+            short: 'Pintura y Metalcon',
+            title: 'Pintura, Cerámicos y Tabiques Metalcon',
+            desc: 'Saca litros de pintura por manos, cajas de cerámica + adhesivo Bekron y perfiles montantes/canales a 40 o 60 cm.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="26" y="28" width="126" height="124" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><path d="M26 70H152M26 112H152M68 28V152M110 28V152" stroke="#38BDF8" stroke-width="2"/><rect x="44" y="76" width="90" height="26" rx="6" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="89" y="93" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">CERÁMICOS</text><rect x="168" y="28" width="126" height="124" rx="10" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><path d="M188 46V134M216 46V134M244 46V134M272 46V134" stroke="#38BDF8" stroke-width="5"/><line x1="180" y1="46" x2="280" y2="46" stroke="#FFD000" stroke-width="5"/><line x1="180" y1="134" x2="280" y2="134" stroke="#FFD000" stroke-width="5"/><text x="231" y="96" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#FFFFFF">METALCON 40cm</text></svg>`
+          }
+        ]
+      },
+      tarifario: {
+        bullets: [
+          '22 partidas reales de construcción en Chile actualizadas 2026–2027',
+          'Compara Mano de Obra vs Todo Costo por m² o unidad',
+          'Ajuste por zona geográfica (Norte, Centro, Sur/Extremo), terminación e IVA',
+          'Armador de presupuesto en vivo + 2 Excel .xls gratis con fórmulas'
+        ],
+        features: [
+          {
+            short: '22 Partidas CLP',
+            title: 'Valores reales por m² en Chile',
+            desc: 'Pintura, cerámica, radier, Metalcon, techumbre, electricidad y gasfitería con rangos de mercado chileno.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="24" y="22" width="272" height="136" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="24" y="22" width="272" height="30" rx="10" fill="#1C2754"/><text x="40" y="42" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#FFD000">TARIFARIO CHILE 2027 · CLP/m²</text><text x="40" y="76" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#1F2536">Pintura interior</text><text x="278" y="76" text-anchor="end" font-family="monospace" font-weight="900" font-size="13" fill="#166534">$6.000/m²</text><line x1="38" y1="88" x2="280" y2="88" stroke="#E2E8F0"/><text x="40" y="108" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#1F2536">Cerámica piso</text><text x="278" y="108" text-anchor="end" font-family="monospace" font-weight="900" font-size="13" fill="#166534">$25.000/m²</text><line x1="38" y1="120" x2="280" y2="120" stroke="#E2E8F0"/><text x="40" y="140" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#1F2536">Tabique Metalcon</text><text x="278" y="140" text-anchor="end" font-family="monospace" font-weight="900" font-size="13" fill="#166534">$14.500/m²</text></svg>`
+          },
+          {
+            short: 'Presupuesto Vivo',
+            title: 'Arma tu cotización y manda por WhatsApp',
+            desc: 'Suma partidas con un clic, ajusta m², cambia entre boleta o IVA 19% y copia el desglose limpio para tu cliente.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="34" y="24" width="252" height="132" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="52" y="54" font-family="monospace" font-weight="900" font-size="12" fill="#475569">ZONA SUR +12% · TERMINACIÓN MEDIA</text><rect x="50" y="68" width="220" height="40" rx="8" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="160" y="94" text-anchor="middle" font-family="monospace" font-weight="900" font-size="18" fill="#1F2536">TOTAL $1.480.000</text><rect x="50" y="118" width="220" height="24" rx="6" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="160" y="134" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">COPIAR PARA WHATSAPP</text></svg>`
+          },
+          {
+            short: '2 Excels .xls',
+            title: 'Planillas descargables con fórmulas listas',
+            desc: 'Baja el Tarifario completo o tu presupuesto armado en archivo Excel real con fórmulas =SUMA y cálculo de IVA.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#ECFDF3"/><rect x="44" y="28" width="102" height="124" rx="12" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="95" y="88" text-anchor="middle" font-family="monospace" font-weight="900" font-size="22" fill="#1F2536">.XLS</text><text x="95" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">TARIFARIO</text><rect x="174" y="28" width="102" height="124" rx="12" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="225" y="88" text-anchor="middle" font-family="monospace" font-weight="900" font-size="22" fill="#1F2536">.XLS</text><text x="225" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">COTIZACIÓN</text></svg>`
+          }
+        ]
+      },
+      dimensionador: {
+        bullets: [
+          'Formatos reales de barraca chilena: Melamina 183×250 y Terciado/OSB 122×244',
+          'Planos 2D en SVG por cada plancha con medidas y orientación de veta',
+          'Calcula porcentaje de aprovechamiento y merma real con sierra (kerf)',
+          'Suma metros exactos de tapacanto en los 4 cantos (L1, L2, A1, A2)'
+        ],
+        features: [
+          {
+            short: 'Planos 2D SVG',
+            title: 'Despiece visual antes de ir a la barraca',
+            desc: 'Acomoda automáticamente cada pieza en el tablero para gastar las menos planchas posibles y llevar el plano impreso.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="24" y="24" width="272" height="132" rx="8" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="32" y="32" width="116" height="68" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="90" y="70" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">80×50 cm</text><rect x="154" y="32" width="84" height="68" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="196" y="70" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">60×50</text><rect x="32" y="106" width="206" height="42" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="135" y="131" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">140×25 cm · PIEZA 3</text><rect x="244" y="32" width="44" height="116" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4 3"/></svg>`
+          },
+          {
+            short: 'Tapacanto 4 Lados',
+            title: 'Cálculo exacto de metros de tapacanto',
+            desc: 'Marca qué bordes llevan tapacanto (L1, L2, A1, A2) en cada pieza y obtén el metraje total listo para pedir.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="64" y="38" width="192" height="96" rx="6" fill="#E0F7FF" stroke="#1F2536" stroke-width="2.5"/><line x1="64" y1="38" x2="256" y2="38" stroke="#C92325" stroke-width="7"/><line x1="64" y1="38" x2="64" y2="134" stroke="#C92325" stroke-width="7"/><text x="160" y="28" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#C92325">L1 · CON TAPACANTO</text><text x="160" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#1C2754">PUERTA 70×40</text><rect x="86" y="144" width="148" height="24" rx="6" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="160" y="160" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">TOTAL: 18,4 METROS</text></svg>`
+          },
+          {
+            short: 'Merma & Veta',
+            title: 'Control de sierra y dirección de veta',
+            desc: 'Respeta el sentido de la veta en melaminas madera, descuenta el espesor de disco (kerf) y revisa la merma real.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="30" y="30" width="260" height="120" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="50" y="64" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1C2754">APROVECHAMIENTO REAL</text><rect x="50" y="80" width="220" height="26" rx="8" fill="#E2E8F0" stroke="#1F2536" stroke-width="2"/><rect x="50" y="80" width="188" height="26" rx="8" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="144" y="98" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">86% ÚTIL</text><text x="160" y="132" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11.5" fill="#475569">MELAMINA 183×250 · KERF 4mm</text></svg>`
+          }
+        ]
+      },
+      excels: {
+        bullets: [
+          'Planillas de cubicación, costos y control de obra probadas en terreno',
+          'Compatibles con Microsoft Excel, LibreOffice y Google Sheets',
+          'Fórmulas abiertas y editables para adaptarlas a tu propia pega',
+          'Descarga gratuita directa sin suscripciones'
+        ],
+        features: [
+          {
+            short: 'Fórmulas Listas',
+            title: 'Hojas automatizadas de cubicación',
+            desc: 'Ingresa tus medidas y deja que las fórmulas calculen totales, mermas y subtotales sin errores manuales.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#ECFDF3"/><rect x="28" y="24" width="264" height="132" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="28" y="24" width="264" height="30" rx="10" fill="#22C55E"/><text x="44" y="44" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">fx  =SUMA(D2:D24) · OBRA.XLSX</text><path d="M28 84H292M28 118H292M112 54V156M200 54V156" stroke="#CBD5E1" stroke-width="1.5"/><rect x="202" y="120" width="88" height="34" fill="#FFF3B0"/><text x="246" y="142" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">TOTAL OK</text></svg>`
+          },
+          {
+            short: 'Control Obra',
+            title: 'Seguimiento de avances y materiales',
+            desc: 'Ordena compras de ferretería, pagos por estado de avance y gastos diarios en una sola planilla clara.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="36" y="28" width="248" height="124" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="54" y="58" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1C2754">AVANCE DE PARTIDAS</text><rect x="54" y="72" width="180" height="16" rx="5" fill="#22C55E"/><rect x="54" y="98" width="132" height="16" rx="5" fill="#38BDF8"/><rect x="54" y="124" width="90" height="16" rx="5" fill="#FFD000"/></svg>`
+          },
+          {
+            short: 'Sheets & Excel',
+            title: 'Abre en celular, PC o Google Sheets',
+            desc: 'Archivos livianos que puedes llevar en Google Drive para revisar precios y cubicaciones desde la misma obra.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="40" y="42" width="108" height="96" rx="12" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="94" y="90" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#1F2536">EXCEL</text><text x="94" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#1F2536">.XLSX / .XLS</text><rect x="172" y="42" width="108" height="96" rx="12" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="226" y="90" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="#1C2754">SHEETS</text><text x="226" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#475569">CELULAR OK</text></svg>`
+          }
+        ]
+      },
+      'cachai-o-no': {
+        bullets: [
+          'Pregunta nueva todos los días sincronizada con la serie de Reels',
+          'Ruleta interactiva con 6 categorías y 120 preguntas reales de Chile',
+          'Explicación técnica inmediata con norma NCh / OGUC en simple',
+          'Sube de rango maestro y comparte tu puntaje con colegas'
+        ],
+        features: [
+          {
+            short: 'Pregunta Diaria',
+            title: `Desafío diario ${dStr} en portada`,
+            desc: 'Responde la pregunta del día, aprende la norma real detrás y compara si acertaste a la primera.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="34" y="24" width="252" height="132" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="52" y="40" width="108" height="22" rx="6" fill="#C92325"/><text x="106" y="55" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#FFFFFF">DÍA ${dStr} HOY</text><text x="52" y="88" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#1F2536">¿CACHAI O NO?</text><rect x="52" y="106" width="66" height="30" rx="7" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="85" y="126" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">A</text><rect x="128" y="106" width="66" height="30" rx="7" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="161" y="126" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">B OK</text><rect x="204" y="106" width="66" height="30" rx="7" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="237" y="126" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">C</text></svg>`
+          },
+          {
+            short: 'Ruleta 6 Áreas',
+            title: 'Ruleta con 120 preguntas de obra real',
+            desc: 'Gira entre Normativa, Estructura, Terminaciones, Ferretería, Instalaciones y Mitos de la obra chilena.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF2B8"/><circle cx="160" cy="92" r="62" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><path d="M160 92L160 30A62 62 0 0 1 214 61Z" fill="#C92325"/><path d="M160 92L214 61A62 62 0 0 1 214 123Z" fill="#38BDF8"/><path d="M160 92L214 123A62 62 0 0 1 160 154Z" fill="#22C55E"/><path d="M160 92L160 154A62 62 0 0 1 106 123Z" fill="#1C2754"/><circle cx="160" cy="92" r="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><polygon points="160,14 150,32 170,32" fill="#1F2536"/></svg>`
+          },
+          {
+            short: 'Rango Maestro',
+            title: 'Explicación NCh y tarjeta compartible',
+            desc: 'Cada respuesta explica el porqué en chileno claro y te entrega un rango para compartir con tus colegas.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="44" y="28" width="232" height="124" rx="14" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><text x="160" y="64" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#C92325">RANGO DESBLOQUEADO</text><text x="160" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" fill="#1F2536">MAESTRO SECO</text><rect x="86" y="114" width="148" height="24" rx="8" fill="#1C2754"/><text x="160" y="130" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#FFF8EE">120 PREGUNTAS</text></svg>`
+          }
+        ]
+      },
+      'ferre-de-julio': {
+        bullets: [
+          'Catálogo curado con herramientas y accesorios probados por Julio',
+          'Búsqueda instantánea por palabra clave o número de video',
+          'Enlaces directos sin perder tiempo buscando el modelo correcto',
+          'Actualizado semana a semana con nuevos hallazgos de ferretería'
+        ],
+        features: [
+          {
+            short: 'Buscar Palabra',
+            title: 'Encuentra el producto del video al tiro',
+            desc: 'Escribe la palabra clave que viste en Instagram o TikTok y salta directo al enlace verificado.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="26" y="34" width="268" height="112" rx="14" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><text x="48" y="66" font-family="system-ui,sans-serif" font-weight="900" font-size="18" fill="#FFD000">LA FERRE DE JULIO</text><rect x="48" y="82" width="224" height="36" rx="9" fill="#FFFFFF" stroke="#1F2536" stroke-width="2"/><text x="64" y="105" font-family="monospace" font-weight="800" font-size="12" fill="#475569">Buscar: nivel láser, broca...</text></svg>`
+          },
+          {
+            short: 'Hallazgos Julio',
+            title: 'Fijaciones y gadgets útiles de verdad',
+            desc: 'Selección honesta de accesorios que sí ahorran tiempo en taller, armado de muebles y obra.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF2B8"/><rect x="26" y="32" width="126" height="116" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="40" y="46" width="98" height="48" rx="8" fill="#38BDF8"/><text x="89" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">MEDICIÓN</text><text x="89" y="132" text-anchor="middle" font-family="monospace" font-weight="800" font-size="10" fill="#166534">VERIFICADO</text><rect x="168" y="32" width="126" height="116" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="182" y="46" width="98" height="48" rx="8" fill="#FFD000"/><text x="231" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">FIJACIONES</text><text x="231" y="132" text-anchor="middle" font-family="monospace" font-weight="800" font-size="10" fill="#166534">LINK DIRECTO</text></svg>`
+          },
+          {
+            short: 'Links Directos',
+            title: 'Catálogo ordenado por categoría',
+            desc: 'Filtra entre medición, corte, fijaciones y taller para guardar tus próximos encargos.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="44" y="38" width="232" height="104" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="64" y="58" width="88" height="26" rx="7" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="108" y="75" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">TALLER</text><rect x="166" y="58" width="90" height="26" rx="7" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="211" y="75" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">OBRA</text><rect x="64" y="96" width="192" height="28" rx="8" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="160" y="115" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">IR AL CATÁLOGO →</text></svg>`
+          }
+        ]
+      },
+      glosario: {
+        bullets: [
+          '24 fichas técnicas con materiales reales del mercado chileno',
+          'Cómo pedir cada producto en mesón de ferretería sin enredos',
+          'Normas NCh de referencia y precios orientativos 2026–2027',
+          'Errores típicos de obra explicados para ahorrarte plata'
+        ],
+        features: [
+          {
+            short: '24 Fichas NCh',
+            title: 'Materiales explicados en chileno claro',
+            desc: 'Volcanita ST/RH/RF, Metalcon 0,5 vs 0,85, OSB, terciado estructural, cemento 25 kg y tuberías PPR/PVC.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="24" y="24" width="128" height="132" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="38" y="50" font-family="monospace" font-weight="900" font-size="10.5" fill="#1C2754">NCh 146</text><text x="38" y="78" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">Volcanita</text><text x="38" y="102" font-family="monospace" font-weight="900" font-size="11.5" fill="#166534">$6.700–$7.300</text><rect x="38" y="118" width="96" height="20" rx="5" fill="#FFF3B0"/><rect x="168" y="24" width="128" height="132" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="182" y="50" font-family="monospace" font-weight="900" font-size="10.5" fill="#1C2754">NCh 204</text><text x="182" y="78" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">Metalcon</text><text x="182" y="102" font-family="monospace" font-weight="900" font-size="11.5" fill="#166534">0,5 / 0,85 mm</text><rect x="182" y="118" width="96" height="20" rx="5" fill="#FFD000"/></svg>`
+          },
+          {
+            short: 'Cómo Pedirlo',
+            title: 'Frase exacta para el mesón ferretero',
+            desc: 'Cada ficha trae el formato comercial (espesor, largo, rendimiento) y cómo pedirlo para que no te vendan otra cosa.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="32" y="28" width="256" height="124" rx="14" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><text x="52" y="58" font-family="monospace" font-weight="900" font-size="11" fill="#FFD000">CÓMO PEDIR EN FERRETERÍA</text><rect x="50" y="72" width="220" height="62" rx="8" fill="#FFF8EE"/><text x="64" y="98" font-family="system-ui,sans-serif" font-weight="900" font-size="12.5" fill="#1F2536">"Plancha OSB 11,1 mm</text><text x="64" y="118" font-family="system-ui,sans-serif" font-weight="900" font-size="12.5" fill="#1F2536">estructural 1,22×2,44 m"</text></svg>`
+          },
+          {
+            short: 'Ojo en Obra',
+            title: 'Alertas y errores típicos que cuestan caro',
+            desc: 'Evita usar Volcanita blanca en baños, mezclar perfiles sin tornillo punta broca o comprar espesores insuficientes.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FADCD9"/><rect x="38" y="30" width="244" height="120" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="56" y="48" width="112" height="24" rx="6" fill="#C92325"/><text x="112" y="64" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#FFFFFF">OJO EN OBRA</text><text x="56" y="98" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1F2536">Evita fallas de compra</text><text x="56" y="122" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="#475569">Buscador + filtro por rubro</text></svg>`
+          }
+        ]
+      },
+      'articulos-meson': {
+        bullets: [
+          'Guías prácticas de construcción, normativa y mantención de casa',
+          'Explicaciones paso a paso sin tecnicismos innecesarios',
+          'Conectadas directo a las calculadoras del mesón',
+          'Lectura rápida pensada para consultar desde el celular'
+        ],
+        features: [
+          {
+            short: 'Guías de Obra',
+            title: 'Artículos claros para resolver dudas',
+            desc: 'Lee consejos sobre aislación, techos, revestimientos y presupuestos antes de empezar tu proyecto.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="42" y="22" width="236" height="136" rx="12" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="60" y="40" width="124" height="22" rx="6" fill="#38BDF8"/><text x="122" y="55" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">CUADERNO DE OBRA</text><rect x="60" y="76" width="200" height="12" rx="4" fill="#1F2536"/><rect x="60" y="100" width="168" height="10" rx="4" fill="#94A3B8"/><rect x="60" y="120" width="140" height="10" rx="4" fill="#CBD5E1"/></svg>`
+          },
+          {
+            short: 'Norma Simple',
+            title: 'OGUC y NCh bajadas a tierra',
+            desc: 'Entiende medidas mínimas, pendientes y buenas prácticas constructivas con ejemplos cotidianos de Chile.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="44" y="34" width="232" height="112" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="76" text-anchor="middle" font-family="monospace" font-weight="900" font-size="18" fill="#1C2754">OGUC · NCh</text><text x="160" y="104" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#475569">EXPLICADAS EN SIMPLE</text></svg>`
+          },
+          {
+            short: 'Tips de Taller',
+            title: 'Lecturas conectadas a tus herramientas',
+            desc: 'Cada nota te lleva directo a la calculadora o planilla exacta para aplicar el dato de inmediato.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="44" y="34" width="232" height="112" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="64" y="54" width="192" height="32" rx="8" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="160" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">LEER Y CALCULAR</text><text x="160" y="118" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11.5" fill="#1C2754">PA´L MAESTRO BLOG</text></svg>`
+          }
+        ]
+      },
+      'app-movil': {
+        bullets: [
+          'Instala gratis como app en Android, iPhone y PC sin tienda',
+          'Incluye Cubicación 7-en-1, Dimensionador 2D, Tarifario y Glosario',
+          'Funciona en modo sin señal (offline) dentro de obras y subterráneos',
+          'Liviana, sin cuentas obligatorias y siempre actualizada'
+        ],
+        features: [
+          {
+            short: 'Modo Sin Señal',
+            title: 'Calcula en terreno aunque no haya internet',
+            desc: 'Guarda las calculadoras de obra en caché local para cubicar hormigón, techos o tabiques sin señal móvil.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="108" y="14" width="104" height="152" rx="18" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><rect x="120" y="32" width="80" height="24" rx="6" fill="#FFD000"/><text x="160" y="48" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#1F2536">APP MAESTRO</text><rect x="120" y="64" width="37" height="32" rx="6" fill="#38BDF8"/><rect x="163" y="64" width="37" height="32" rx="6" fill="#22C55E"/><rect x="120" y="106" width="80" height="26" rx="6" fill="#1C2754"/><text x="160" y="123" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#FFD000">OFFLINE OK</text></svg>`
+          },
+          {
+            short: '4 Apps en 1',
+            title: 'Tus herramientas de obra en el bolsillo',
+            desc: 'Cambia entre Cubicación, Dimensionador, Tarifario 2027 y Glosario con un toque desde la barra inferior.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="34" y="30" width="120" height="54" rx="10" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="94" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">CUBICACIÓN</text><rect x="166" y="30" width="120" height="54" rx="10" fill="#38BDF8" stroke="#1F2536" stroke-width="2.5"/><text x="226" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">PLANOS 2D</text><rect x="34" y="96" width="120" height="54" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="94" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">TARIFARIO</text><rect x="166" y="96" width="120" height="54" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="226" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">GLOSARIO</text></svg>`
+          },
+          {
+            short: 'Instalar Gratis',
+            title: 'Acceso directo en pantalla de inicio',
+            desc: 'Sin llenar la memoria del teléfono: toca "Instalar app" y queda igual que una aplicación nativa.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="46" y="34" width="228" height="112" rx="16" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#1C2754">ANDROID · IPHONE · PC</text><rect x="82" y="92" width="156" height="34" rx="10" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">INSTALAR PWA</text></svg>`
+          }
+        ]
+      }
     };
-    return P[tool.id] || P.cubicacion;
+    const found = S[tool.id];
+    if (found) return found;
+    const fallbackTags = String(tool.tech || '').split('·').map((x) => x.trim()).filter(Boolean);
+    return {
+      bullets: [
+        tool.description || 'Herramienta gratuita del mesón digital Pa´l Maestro',
+        fallbackTags[0] || 'Gratis y directa en tu navegador',
+        fallbackTags[1] || 'Pensada para Chile y uso en obra o taller',
+        fallbackTags[2] || 'Sin registros obligatorios'
+      ],
+      features: [
+        { short: 'Vista 1', title: tool.title, desc: tool.description || '', svg: S.cubicacion.features[0].svg },
+        { short: 'Vista 2', title: 'Uso rápido', desc: tool.tech || '', svg: S.cubicacion.features[1].svg },
+        { short: 'Vista 3', title: 'Gratis en Chile', desc: 'Abre directo desde PC o celular.', svg: S.cubicacion.features[2].svg }
+      ]
+    };
   }
 
   let currentToolViewMode = 'carousel';
+  let currentWiiFilter = 'all';
+  let currentWiiIndex = 0;
+  let hoverLockUntilLeave = false;
+  let activeModalTool = null;
+  let activeModalFeatureIdx = 0;
 
-  /* ==================== MENÚ DE HERRAMIENTAS ESTILO CANALES WII (DESLIZABLE + GRILLA) ==================== */
-  function renderTools(tools, categories, activeFilter) {
-    const slot = document.getElementById('pm-tools-slot');
-    if (!slot || !Array.isArray(tools)) return;
-    const cats = (Array.isArray(categories) && categories.length) ? categories : DEFAULT_CATEGORIES;
-    const catMap = {};
-    cats.forEach((c) => { catMap[c.id] = c; });
-    const filter = activeFilter || 'all';
+  /* ==================== MODAL EXPANDIDO DE HERRAMIENTA (BOCETO 2) ==================== */
+  function ensureWiiModal() {
+    let backdrop = document.getElementById('pm-wii-modal-backdrop');
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.id = 'pm-wii-modal-backdrop';
+    backdrop.className = 'pm-wii-modal-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.innerHTML = `<div class="pm-wii-modal-frame" id="pm-wii-modal-frame"></div>`;
+    document.body.appendChild(backdrop);
 
-    const dayNum = calcDailyDayNumber('2026-12-01', 120);
-    const dayTag = `Día #${String(dayNum).padStart(3, '0')} Hoy`;
-    const filtered = tools.filter((t) => filter === 'all' || (t.category || 'creadores') === filter);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeWiiModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!backdrop.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeWiiModal();
+      if (e.key === 'ArrowRight') stepWiiModalFeature(1);
+      if (e.key === 'ArrowLeft') stepWiiModalFeature(-1);
+    });
+    return backdrop;
+  }
 
-    const cardsHtml = filtered.map((tool) => {
-      const cat = catMap[tool.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
-      const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
-      const isInternalAnchor = String(tool.url || '').includes('#blog');
-      const rawTags = Array.isArray(tool.tags) && tool.tags.length
-        ? tool.tags
-        : String(tool.tech || '').split('·').map((s) => s.trim()).filter(Boolean).slice(0, 3);
-      const tagsHtml = rawTags.map((tg) => `<span class="pm-wii-tag">${escapeHtml(tg)}</span>`).join('');
-      return `
-        <a href="${escapeHtml(tool.url)}" class="pm-wii-card ${isInternalAnchor ? '' : 'pm-tool-link'}" data-cat-anchor="${escapeHtml(tool.category || '')}">
-          <div class="pm-wii-screen">
-            ${getToolPreviewSvg(tool, dayNum)}
-            <span class="pm-wii-cat-pill">
-              <span class="pm-dd-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>
-              ${escapeHtml(cat.shortTitle || cat.title)}
-            </span>
-            ${badgeText ? `<span class="pm-wii-badge" style="background:${escapeHtml(tool.badgeColor || '#FFF8EE')}; color:${escapeHtml(tool.badgeText || '#1F2536')};">${escapeHtml(badgeText)}</span>` : ''}
-          </div>
-          <div class="pm-wii-body">
-            <h3 class="pm-title-xl pm-wii-title">${escapeHtml(tool.title)}</h3>
-            <p class="pm-wii-desc">${escapeHtml(tool.description || '')}</p>
-            <div class="pm-wii-tags">${tagsHtml}</div>
-            <div class="pm-wii-cta">
-              <span>Abrir herramienta</span>
-              <span>→</span>
-            </div>
-          </div>
-        </a>
-      `;
-    }).join('');
+  function closeWiiModal() {
+    const backdrop = document.getElementById('pm-wii-modal-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    activeModalTool = null;
+    hoverLockUntilLeave = true;
+  }
 
-    const isGrid = currentToolViewMode === 'grid';
-    slot.innerHTML = `
-      <div class="pm-channel-bar">
-        <span class="pm-ch-counter" id="pm-ch-counter">${filtered.length} canales listos · desliza o usa las flechas</span>
-        <div class="pm-channel-controls">
-          ${!isGrid ? '<button type="button" class="pm-ch-nav-btn" id="pm-ch-prev" aria-label="Canal anterior">‹</button><button type="button" class="pm-ch-nav-btn" id="pm-ch-next" aria-label="Canal siguiente">›</button>' : ''}
-          <button type="button" class="pm-ch-view-btn" id="pm-ch-toggle-view">${isGrid ? 'Modo Carrusel Wii' : 'Ver todas en grilla'}</button>
+  function stepWiiModalFeature(delta) {
+    if (!activeModalTool) return;
+    const total = activeModalTool._showcase.features.length;
+    activeModalFeatureIdx = (activeModalFeatureIdx + delta + total) % total;
+    renderWiiModalContent();
+  }
+
+  function renderWiiModalContent() {
+    const frame = document.getElementById('pm-wii-modal-frame');
+    if (!frame || !activeModalTool) return;
+    const tool = activeModalTool;
+    const sc = tool._showcase;
+    const feat = sc.features[activeModalFeatureIdx] || sc.features[0];
+    const cat = tool._cat || { shortTitle: 'Herramienta', accent: '#FFD000' };
+    const isInternalAnchor = String(tool.url || '').includes('#blog');
+
+    frame.setAttribute('data-theme', tool.category || 'chasquilla');
+    frame.innerHTML = `
+      <div class="pm-wii-modal-top">
+        <button type="button" class="pm-wii-modal-close" id="pm-wii-modal-close" aria-label="Cerrar vista">&times;</button>
+        <div class="pm-wii-hero-badges">
+          <span class="pm-wii-pill-badge">
+            <span class="pm-dd-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>
+            ${escapeHtml(cat.shortTitle || cat.title)}
+          </span>
+          ${tool._badgeText ? `<span class="pm-wii-pill-badge" style="background:${escapeHtml(tool.badgeColor || '#FFF8EE')};color:${escapeHtml(tool.badgeText || '#1F2536')};">${escapeHtml(tool._badgeText)}</span>` : ''}
         </div>
+        <h3 class="pm-title-xl pm-wii-modal-title">${escapeHtml(tool.title)}</h3>
+        <ul class="pm-wii-bullets">
+          ${sc.bullets.map((b) => `<li><span class="pm-wii-plus">+</span><span>${escapeHtml(b)}</span></li>`).join('')}
+        </ul>
+        <a href="${escapeHtml(tool.url)}" class="pm-wii-enter-btn ${isInternalAnchor ? '' : 'pm-tool-link'}" id="pm-wii-enter-btn">
+          <span>ENTRAR</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <div class="pm-wii-deck${isGrid ? ' is-grid' : ''}" id="pm-wii-deck" tabindex="0" aria-label="Carrusel de herramientas Pa´l Maestro">
-        ${cardsHtml}
+
+      <div class="pm-wii-func-carousel" id="pm-wii-func-carousel">
+        <button type="button" class="pm-wii-func-nav prev" id="pm-wii-func-prev" aria-label="Función anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 4L6 12l10 8z"/></svg></button>
+        <div class="pm-wii-func-box" id="pm-wii-func-box">
+          <div class="pm-wii-func-art">${feat.svg}</div>
+          <div class="pm-wii-func-copy">
+            <span class="pm-wii-func-kicker">Función ${activeModalFeatureIdx + 1} de ${sc.features.length}</span>
+            <h4 class="pm-wii-func-name">${escapeHtml(feat.title)}</h4>
+            <p class="pm-wii-func-desc">${escapeHtml(feat.desc)}</p>
+          </div>
+        </div>
+        <button type="button" class="pm-wii-func-nav next" id="pm-wii-func-next" aria-label="Función siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l10 8-10 8z"/></svg></button>
+      </div>
+
+      <div class="pm-wii-func-pills">
+        ${sc.features.map((f, idx) => `<button type="button" class="pm-wii-func-pill${idx === activeModalFeatureIdx ? ' is-active' : ''}" data-fidx="${idx}">${idx + 1}. ${escapeHtml(f.short)}</button>`).join('')}
       </div>
     `;
 
-    const deck = document.getElementById('pm-wii-deck');
-    const prevBtn = document.getElementById('pm-ch-prev');
-    const nextBtn = document.getElementById('pm-ch-next');
-    const toggleBtn = document.getElementById('pm-ch-toggle-view');
+    const closeBtn = document.getElementById('pm-wii-modal-close');
+    const prevBtn = document.getElementById('pm-wii-func-prev');
+    const nextBtn = document.getElementById('pm-wii-func-next');
+    const enterBtn = document.getElementById('pm-wii-enter-btn');
+    const funcBox = document.getElementById('pm-wii-func-box');
 
-    if (prevBtn && deck) {
-      prevBtn.addEventListener('click', () => deck.scrollBy({ left: -344, behavior: 'smooth' }));
-    }
-    if (nextBtn && deck) {
-      nextBtn.addEventListener('click', () => deck.scrollBy({ left: 344, behavior: 'smooth' }));
-    }
-    if (deck && !isGrid) {
-      deck.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') deck.scrollBy({ left: 344, behavior: 'smooth' });
-        if (e.key === 'ArrowLeft') deck.scrollBy({ left: -344, behavior: 'smooth' });
+    if (closeBtn) closeBtn.addEventListener('click', closeWiiModal);
+    if (prevBtn) prevBtn.addEventListener('click', () => stepWiiModalFeature(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepWiiModalFeature(1));
+    if (enterBtn && isInternalAnchor) enterBtn.addEventListener('click', closeWiiModal);
+    frame.querySelectorAll('.pm-wii-func-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeModalFeatureIdx = Number(btn.dataset.fidx) || 0;
+        renderWiiModalContent();
       });
+    });
+
+    // Swipe táctil dentro del carrusel de funciones del modal
+    if (funcBox) {
+      let sx = 0;
+      funcBox.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      funcBox.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 42) stepWiiModalFeature(dx < 0 ? 1 : -1);
+      }, { passive: true });
     }
+  }
+
+  function openWiiModal(tool, featureIdx, cat, badgeText, dayNum) {
+    const backdrop = ensureWiiModal();
+    activeModalTool = Object.assign({}, tool, {
+      _cat: cat,
+      _badgeText: badgeText,
+      _showcase: buildToolShowcase(tool, dayNum)
+    });
+    activeModalFeatureIdx = Math.max(0, Math.min(2, Number(featureIdx) || 0));
+    renderWiiModalContent();
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* ==================== MENÚ WII COVERFLOW + DOCK DE SECCIONES (BOCETO 1) ==================== */
+  function renderTools(tools, categories, activeFilter, resetIndex) {
+    const slot = document.getElementById('pm-tools-slot');
+    if (!slot || !Array.isArray(tools)) return;
+    const toolboxCard = slot.closest('.pm-toolbox-card');
+    if (toolboxCard) toolboxCard.classList.add('pm-wii-mounted');
+
+    const cats = (Array.isArray(categories) && categories.length) ? categories : DEFAULT_CATEGORIES;
+    const catMap = {};
+    cats.forEach((c) => { catMap[c.id] = c; });
+    currentWiiFilter = activeFilter || 'all';
+
+    const dayNum = calcDailyDayNumber('2026-12-01', 120);
+    const dayTag = `Día #${String(dayNum).padStart(3, '0')} Hoy`;
+    const filtered = tools.filter((t) => currentWiiFilter === 'all' || (t.category || 'creadores') === currentWiiFilter);
+    if (!filtered.length) return;
+
+    if (resetIndex || currentWiiIndex >= filtered.length || currentWiiIndex < 0) {
+      currentWiiIndex = 0;
+    }
+
+    const counts = {
+      all: tools.length,
+      creadores: tools.filter((t) => (t.category || 'creadores') === 'creadores').length,
+      datazos: tools.filter((t) => t.category === 'datazos').length,
+      chasquilla: tools.filter((t) => t.category === 'chasquilla').length
+    };
+
+    const dockHtml = `
+      <div class="pm-wii-dock-row">
+        <div class="pm-wii-dock" role="tablist" aria-label="Secciones de herramientas">
+          <button type="button" class="pm-wii-tab${currentWiiFilter === 'creadores' ? ' is-active' : ''}" data-cat="creadores" role="tab" aria-selected="${currentWiiFilter === 'creadores'}">
+            <span>Creadores</span><span class="pm-wii-tab-count">${counts.creadores}</span>
+          </button>
+          <button type="button" class="pm-wii-tab${currentWiiFilter === 'datazos' ? ' is-active' : ''}" data-cat="datazos" role="tab" aria-selected="${currentWiiFilter === 'datazos'}">
+            <span>Datazos</span><span class="pm-wii-tab-count">${counts.datazos}</span>
+          </button>
+          <button type="button" class="pm-wii-tab${currentWiiFilter === 'chasquilla' ? ' is-active' : ''}" data-cat="chasquilla" role="tab" aria-selected="${currentWiiFilter === 'chasquilla'}">
+            <span>Chasquilla</span><span class="pm-wii-tab-count">${counts.chasquilla}</span>
+          </button>
+          <button type="button" class="pm-wii-tab${currentWiiFilter === 'all' ? ' is-active' : ''}" data-cat="all" role="tab" aria-selected="${currentWiiFilter === 'all'}">
+            <span>Todas</span><span class="pm-wii-tab-count">${counts.all}</span>
+          </button>
+        </div>
+        <button type="button" class="pm-ch-view-btn" id="pm-ch-toggle-view">${currentToolViewMode === 'grid' ? 'Modo Visor Wii' : 'Ver todas en grilla'}</button>
+      </div>
+    `;
+
+    let bodyHtml = '';
+    if (currentToolViewMode === 'grid') {
+      const gridCards = filtered.map((tool, idx) => {
+        const cat = catMap[tool.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
+        const sc = buildToolShowcase(tool, dayNum);
+        const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
+        return `
+          <div class="pm-wii-grid-card" data-gidx="${idx}" tabindex="0" role="button" aria-label="Ver funciones de ${escapeHtml(tool.title)}">
+            <div class="pm-wii-grid-art">${sc.features[0].svg}</div>
+            <div class="pm-wii-grid-body">
+              <div class="pm-wii-hero-badges">
+                <span class="pm-wii-pill-badge"><span class="pm-dd-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>${escapeHtml(cat.shortTitle || cat.title)}</span>
+                ${badgeText ? `<span class="pm-wii-pill-badge" style="background:${escapeHtml(tool.badgeColor || '#FFF8EE')};color:${escapeHtml(tool.badgeText || '#1F2536')};">${escapeHtml(badgeText)}</span>` : ''}
+              </div>
+              <h3 class="pm-title-xl">${escapeHtml(tool.title)}</h3>
+              <p>${escapeHtml(tool.description || '')}</p>
+              <div class="pm-wii-grid-actions">
+                <span>Ver 3 funciones</span>
+                <a href="${escapeHtml(tool.url)}" class="pm-wii-quick-open" onclick="event.stopPropagation()">Entrar →</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      bodyHtml = `
+        <div class="pm-wii-meta-bar">
+          <span class="pm-ch-counter">${filtered.length} herramientas · toca cualquiera para ver sus 3 funciones o entra directo</span>
+        </div>
+        <div class="pm-wii-grid">${gridCards}</div>
+      `;
+    } else {
+      const total = filtered.length;
+      const activeTool = filtered[currentWiiIndex];
+      const prevTool = filtered[(currentWiiIndex - 1 + total) % total];
+      const nextTool = filtered[(currentWiiIndex + 1) % total];
+      const activeCat = catMap[activeTool.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
+      const badgeText = activeTool.id === 'cachai-o-no' ? dayTag : (activeTool.badge || '');
+      const sc = buildToolShowcase(activeTool, dayNum);
+      const stageTheme = currentWiiFilter === 'all' ? (activeTool.category || 'chasquilla') : currentWiiFilter;
+      const isInternalAnchor = String(activeTool.url || '').includes('#blog');
+
+      const dotsHtml = filtered.map((t, i) => `
+        <button type="button" class="pm-wii-dot${i === currentWiiIndex ? ' is-active' : ''}" data-dot="${i}" aria-label="Ir a ${escapeHtml(t.title)}"></button>
+      `).join('');
+
+      bodyHtml = `
+        <div class="pm-wii-meta-bar">
+          <span class="pm-ch-counter" id="pm-ch-counter">Herramienta ${currentWiiIndex + 1} de ${total} · ${escapeHtml(activeCat.shortTitle || activeCat.title)}</span>
+          <span class="pm-wii-hint">Clic o mantén el mouse encima para ver funciones</span>
+        </div>
+        <div class="pm-wii-stage" id="pm-wii-stage" data-theme="${escapeHtml(stageTheme)}" tabindex="0" aria-label="Visor de herramientas Pa´l Maestro">
+          <div class="pm-wii-stage-row">
+            ${total > 1 ? `
+              <button type="button" class="pm-wii-peek pm-wii-peek-left" id="pm-wii-peek-left" aria-label="Ver herramienta anterior: ${escapeHtml(prevTool.title)}">
+                <span class="pm-wii-peek-sub">Anterior</span>
+                <span class="pm-wii-peek-title">${escapeHtml(prevTool.title)}</span>
+                <span class="pm-wii-peek-sub">←</span>
+              </button>
+            ` : ''}
+
+            <article class="pm-wii-hero-card is-entering" id="pm-wii-hero-card" tabindex="0" role="button" aria-label="Abrir vista ampliada de ${escapeHtml(activeTool.title)}">
+              <div class="pm-wii-hero-head">
+                <h3 class="pm-title-xl pm-wii-hero-title">${escapeHtml(activeTool.title)}</h3>
+                <div class="pm-wii-hero-badges">
+                  <span class="pm-wii-pill-badge">
+                    <span class="pm-dd-dot" style="background:${escapeHtml(activeCat.accent || '#FFD000')};"></span>
+                    ${escapeHtml(activeCat.shortTitle || activeCat.title)}
+                  </span>
+                  ${badgeText ? `<span class="pm-wii-pill-badge" style="background:${escapeHtml(activeTool.badgeColor || '#FFF8EE')};color:${escapeHtml(activeTool.badgeText || '#1F2536')};">${escapeHtml(badgeText)}</span>` : ''}
+                </div>
+              </div>
+
+              <ul class="pm-wii-bullets">
+                ${sc.bullets.map((b) => `<li><span class="pm-wii-plus">+</span><span>${escapeHtml(b)}</span></li>`).join('')}
+              </ul>
+
+              <div class="pm-wii-thumbs-3">
+                ${sc.features.map((f, fIdx) => `
+                  <button type="button" class="pm-wii-thumb-card" data-thumb-idx="${fIdx}" aria-label="Ver función ${escapeHtml(f.short)} de ${escapeHtml(activeTool.title)}">
+                    <span class="pm-wii-thumb-art">${f.svg}</span>
+                    <span class="pm-wii-thumb-cap">
+                      <span>${escapeHtml(f.short)}</span>
+                      <span aria-hidden="true">+</span>
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="pm-wii-hero-foot">
+                <span class="pm-wii-hint">Toca una vista o amplía la tarjeta</span>
+                <a href="${escapeHtml(activeTool.url)}" class="pm-wii-quick-open ${isInternalAnchor ? '' : 'pm-tool-link'}" id="pm-wii-direct-link">
+                  Entrar directo →
+                </a>
+              </div>
+              <div class="pm-wii-hover-bar" aria-hidden="true"></div>
+            </article>
+
+            ${total > 1 ? `
+              <button type="button" class="pm-wii-peek pm-wii-peek-right" id="pm-wii-peek-right" aria-label="Ver herramienta siguiente: ${escapeHtml(nextTool.title)}">
+                <span class="pm-wii-peek-sub">Siguiente</span>
+                <span class="pm-wii-peek-title">${escapeHtml(nextTool.title)}</span>
+                <span class="pm-wii-peek-sub">→</span>
+              </button>
+            ` : ''}
+
+            ${total > 1 ? `
+              <button type="button" class="pm-wii-arrow prev" id="pm-ch-prev" aria-label="Herramienta anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 4L6 12l10 8z"/></svg></button>
+              <button type="button" class="pm-wii-arrow next" id="pm-ch-next" aria-label="Herramienta siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l10 8-10 8z"/></svg></button>
+            ` : ''}
+          </div>
+          <div class="pm-wii-dots">${dotsHtml}</div>
+        </div>
+      `;
+    }
+
+    slot.innerHTML = `<div class="pm-wii-shell">${dockHtml}${bodyHtml}</div>`;
+
+    // Wire Dock de 3 colores + Todas
+    slot.querySelectorAll('.pm-wii-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextCat = btn.dataset.cat || 'all';
+        renderTools(tools, categories, nextCat, true);
+      });
+    });
+
+    const toggleBtn = document.getElementById('pm-ch-toggle-view');
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         currentToolViewMode = currentToolViewMode === 'carousel' ? 'grid' : 'carousel';
-        renderTools(tools, categories, filter);
+        renderTools(tools, categories, currentWiiFilter, false);
       });
+    }
+
+    if (currentToolViewMode === 'grid') {
+      slot.querySelectorAll('.pm-wii-grid-card').forEach((card) => {
+        const openIt = () => {
+          const idx = Number(card.dataset.gidx) || 0;
+          const t = filtered[idx];
+          if (!t) return;
+          const cat = catMap[t.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
+          const bTxt = t.id === 'cachai-o-no' ? dayTag : (t.badge || '');
+          openWiiModal(t, 0, cat, bTxt, dayNum);
+        };
+        card.addEventListener('click', openIt);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); }
+        });
+      });
+      return;
+    }
+
+    // Wire Carrusel Coverflow
+    const total = filtered.length;
+    const activeTool = filtered[currentWiiIndex];
+    const activeCat = catMap[activeTool.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
+    const badgeText = activeTool.id === 'cachai-o-no' ? dayTag : (activeTool.badge || '');
+    let hoverTimer = null;
+
+    function cancelHoverArm() {
+      if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
+      const hc = document.getElementById('pm-wii-hero-card');
+      if (hc) hc.classList.remove('is-hover-arming');
+    }
+
+    function stepSlide(delta) {
+      cancelHoverArm();
+      currentWiiIndex = (currentWiiIndex + delta + total) % total;
+      renderTools(tools, categories, currentWiiFilter, false);
+    }
+
+    const prevBtn = document.getElementById('pm-ch-prev');
+    const nextBtn = document.getElementById('pm-ch-next');
+    const peekLeft = document.getElementById('pm-wii-peek-left');
+    const peekRight = document.getElementById('pm-wii-peek-right');
+    const heroCard = document.getElementById('pm-wii-hero-card');
+    const directLink = document.getElementById('pm-wii-direct-link');
+    const stage = document.getElementById('pm-wii-stage');
+
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(1); });
+    if (peekLeft) peekLeft.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(-1); });
+    if (peekRight) peekRight.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(1); });
+    if (directLink) directLink.addEventListener('click', (e) => { e.stopPropagation(); cancelHoverArm(); });
+
+    slot.querySelectorAll('.pm-wii-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        cancelHoverArm();
+        currentWiiIndex = Number(dot.dataset.dot) || 0;
+        renderTools(tools, categories, currentWiiFilter, false);
+      });
+    });
+
+    if (heroCard) {
+      // Clic en la tarjeta central -> abre Boceto 2 en función 1
+      heroCard.addEventListener('click', () => {
+        cancelHoverArm();
+        openWiiModal(activeTool, 0, activeCat, badgeText, dayNum);
+      });
+      heroCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          cancelHoverArm();
+          openWiiModal(activeTool, 0, activeCat, badgeText, dayNum);
+        }
+      });
+
+      // Clic en cada una de las 3 mini-vistas -> abre Boceto 2 directo en esa función
+      heroCard.querySelectorAll('.pm-wii-thumb-card').forEach((thumb) => {
+        thumb.addEventListener('click', (e) => {
+          e.stopPropagation();
+          cancelHoverArm();
+          const fIdx = Number(thumb.dataset.thumbIdx) || 0;
+          openWiiModal(activeTool, fIdx, activeCat, badgeText, dayNum);
+        });
+      });
+
+      // Mantener el mouse encima en PC (~650 ms) agranda y abre Boceto 2 sin atrapar al usuario al cerrar
+      const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (supportsHover) {
+        heroCard.addEventListener('mouseenter', () => {
+          if (hoverLockUntilLeave || activeModalTool) return;
+          cancelHoverArm();
+          heroCard.classList.add('is-hover-arming');
+          hoverTimer = setTimeout(() => {
+            hoverTimer = null;
+            heroCard.classList.remove('is-hover-arming');
+            openWiiModal(activeTool, 0, activeCat, badgeText, dayNum);
+          }, 650);
+        });
+        heroCard.addEventListener('mouseleave', () => {
+          cancelHoverArm();
+          hoverLockUntilLeave = false;
+        });
+      }
+    }
+
+    if (stage) {
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepSlide(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
+      });
+      // Swipe táctil izquierda / derecha en celular
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepSlide(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
   }
 
   function wireCategoryTabs(tools, categories) {
-    const bar = document.getElementById('pm-cat-tabs');
-    if (!bar) return;
-    const tabs = Array.from(bar.querySelectorAll('.pm-cat-tab'));
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter || 'all';
-        tabs.forEach((t) => {
-          const active = t === btn;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        renderTools(tools, categories, filter);
-      });
-    });
-
-    // Si llega con hash #creadores / #chasquilla / #datazos, filtra directo el carrusel y baja a Herramientas
-    const hash = (window.location.hash || '').replace('#', '');
-    if (['creadores', 'chasquilla', 'datazos'].includes(hash)) {
-      const targetTab = tabs.find((t) => t.dataset.filter === hash);
-      if (targetTab) targetTab.click();
-      setTimeout(() => {
-        const target = document.getElementById('herramientas');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+    // Escucha cambios de hash (#creadores, #chasquilla, #datazos) desde el menú superior y la barra inferior móvil
+    function applyHashFilter(shouldScroll) {
+      const hash = (window.location.hash || '').replace('#', '');
+      if (['creadores', 'chasquilla', 'datazos'].includes(hash)) {
+        renderTools(tools, categories, hash, true);
+        if (shouldScroll) {
+          setTimeout(() => {
+            const target = document.getElementById('herramientas');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
+      }
     }
+    applyHashFilter(true);
+    window.addEventListener('hashchange', () => applyHashFilter(true));
   }
 
   /* ==================== FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (REEMPLAZA COMMONNINJA) ==================== */
