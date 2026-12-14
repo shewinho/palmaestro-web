@@ -675,11 +675,10 @@
         </b:section>
       </section>
 
-      <!-- Tu feed de Instagram de CommonNinja preservado -->
+      <!-- Feed propio de Instagram @pal_maestro (reemplaza CommonNinja, 100% español y Mesón Digital) -->
       <section class='pm-card pm-widget-box' style='margin-top:22px;'>
         <h2 class='pm-title-xl' style='font-size:22px; margin:0 0 12px;'>Lo último en @pal_maestro</h2>
-        <script defer='defer' src='https://cdn.commoninja.com/sdk/latest/commonninja.js'/>
-        <div class='commonninja_component pid-4dfbf880-b8d1-423e-bd3b-7993d2021188'/>
+        <div id='pm-ig-feed-native'/>
       </section>
     </b:if>
 
@@ -715,5 +714,6 @@
   <!-- Scripts compartidos desde tu repositorio GitHub -->
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js'/>
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js'/>
 </body>
 </html>

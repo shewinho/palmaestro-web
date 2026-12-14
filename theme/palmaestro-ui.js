@@ -513,60 +513,111 @@
     });
   }
 
-  /* ==================== CAJA DE HERRAMIENTAS SEPARADA EN 3 CATEGORÍAS ==================== */
+  /* ==================== VISTAS PREVIAS ILUSTRADAS SVG (ESTILO CANALES WII · MESÓN DIGITAL) ==================== */
+  function getToolPreviewSvg(tool, dayNum) {
+    const dStr = '#' + String(dayNum || 14).padStart(3, '0');
+    const P = {
+      cubicacion: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><path d="M0 36H320M0 74H320M0 112H320M64 0V148M128 0V148M192 0V148M256 0V148" stroke="#38BDF8" stroke-opacity="0.16"/><path d="M36 96L106 46L176 96" fill="none" stroke="#FFD000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="96" width="108" height="32" fill="rgba(255,248,238,0.12)" stroke="#FFF8EE" stroke-width="2"/><line x1="106" y1="46" x2="106" y2="96" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/><rect x="196" y="42" width="96" height="84" rx="8" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="244" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1C2754">SACO 25 kg</text><rect x="210" y="78" width="68" height="14" rx="4" fill="#FFD000"/><text x="244" y="89" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#1F2536">G20 · IDIEM</text><text x="244" y="112" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11" fill="#475569">7 MÓDULOS</text></svg>`,
+      tarifario: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="26" y="28" width="186" height="96" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="26" y="28" width="186" height="24" rx="8" fill="#1C2754"/><text x="38" y="44" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#FFD000">TARIFARIO CHILE 2027 · CLP/m²</text><text x="38" y="70" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Pintura int.</text><text x="198" y="70" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$6.000/m²</text><line x1="38" y1="78" x2="198" y2="78" stroke="#E2E8F0"/><text x="38" y="94" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Cerámica</text><text x="198" y="94" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$25.000/m²</text><line x1="38" y1="102" x2="198" y2="102" stroke="#E2E8F0"/><text x="38" y="116" font-family="system-ui,sans-serif" font-weight="700" font-size="11" fill="#1F2536">Metalcon</text><text x="198" y="116" text-anchor="end" font-family="monospace" font-weight="900" font-size="11" fill="#166534">$14.500/m²</text><rect x="224" y="44" width="72" height="72" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="260" y="76" text-anchor="middle" font-family="monospace" font-weight="900" font-size="17" fill="#1F2536">.XLS</text><text x="260" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10" fill="#1F2536">FÓRMULAS</text></svg>`,
+      dimensionador: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="28" y="28" width="264" height="96" rx="6" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="34" y="34" width="112" height="54" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="90" y="65" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">80×50 cm</text><rect x="150" y="34" width="84" height="54" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="192" y="65" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">60×50</text><rect x="34" y="92" width="200" height="26" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="134" y="109" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">140×25 cm · TAPACANTO L1</text><rect x="238" y="34" width="48" height="84" fill="#E2E8F0" stroke="#94A3B8" stroke-dasharray="4 3"/></svg>`,
+      excels: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#ECFDF3"/><rect x="36" y="26" width="248" height="98" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="36" y="26" width="248" height="26" rx="8" fill="#22C55E"/><text x="50" y="43" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">fx  =SUMA(D2:D18) · OBRA.XLSX</text><path d="M36 74H284M36 98H284M114 52V124M196 52V124" stroke="#CBD5E1" stroke-width="1.5"/><rect x="198" y="100" width="84" height="22" fill="#FFF3B0"/><text x="240" y="115" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">TOTAL OK</text></svg>`,
+      'meson-grafico': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="28" y="28" width="166" height="94" rx="6" fill="#E2E8F0" stroke="#1F2536" stroke-width="2.5"/><rect x="28" y="28" width="166" height="22" fill="#1C2754"/><text x="38" y="43" font-family="monospace" font-weight="800" font-size="10.5" fill="#FFFFFF">WIN95 · MESÓN.EXE</text><rect x="40" y="60" width="142" height="48" rx="4" fill="#FFFFFF" stroke="#1F2536" stroke-width="1.5"/><text x="111" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">PRENSA &amp; UI</text><circle cx="246" cy="76" r="38" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><text x="246" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#1F2536">STICKER</text><text x="246" y="88" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10" fill="#C92325">SIN FONDO</text></svg>`,
+      'pal-sub': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1F2536"/><rect x="118" y="16" width="84" height="118" rx="10" fill="#1C2754" stroke="#FFF8EE" stroke-width="2.5"/><rect x="128" y="86" width="64" height="18" rx="4" fill="#FFD000"/><text x="160" y="99" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#1F2536">SUBTÍTULO</text><rect x="26" y="46" width="76" height="26" rx="6" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="64" y="63" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">OVERLAY</text><rect x="218" y="46" width="76" height="26" rx="6" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="256" y="63" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">SRT / ASS</text><rect x="218" y="82" width="76" height="26" rx="6" fill="#FFF8EE" stroke="#1F2536" stroke-width="2"/><text x="256" y="99" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">MP4 1080p</text></svg>`,
+      'pal-cuadro': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#E0F7FF"/><rect x="44" y="20" width="96" height="112" rx="6" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><rect x="54" y="30" width="76" height="58" rx="4" fill="#1C2754"/><circle cx="92" cy="59" r="18" fill="#FFD000"/><rect x="54" y="96" width="52" height="8" rx="2" fill="#1F2536"/><rect x="54" y="110" width="38" height="6" rx="2" fill="#94A3B8"/><rect x="166" y="32" width="110" height="86" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="221" y="58" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#1C2754">300 DPI</text><text x="221" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#475569">A5 · A4 · A3 + QR</text><rect x="184" y="88" width="74" height="18" rx="5" fill="#FFD000"/><text x="221" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#1F2536">LISTO IMPRENTA</text></svg>`,
+      'ya-nomah': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="26" y="42" width="72" height="66" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="62" y="79" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" fill="#C92325">PDF</text><path d="M112 75H194M182 63L196 75L182 87" fill="none" stroke="#1C2754" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="210" y="28" width="84" height="28" rx="7" fill="#22C55E" stroke="#1F2536" stroke-width="2"/><text x="252" y="46" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">OCR / DOC</text><rect x="210" y="62" width="84" height="28" rx="7" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><text x="252" y="80" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">PNG / WEBP</text><rect x="210" y="96" width="84" height="28" rx="7" fill="#FFD000" stroke="#1F2536" stroke-width="2"/><text x="252" y="114" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1F2536">MP3 / ZIP</text></svg>`,
+      descargador: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="34" y="34" width="252" height="32" rx="8" fill="#FFF8EE" stroke="#1F2536" stroke-width="2"/><text x="48" y="54" font-family="monospace" font-weight="700" font-size="11" fill="#475569">https://tiktok.com · youtube · ig...</text><rect x="34" y="78" width="118" height="38" rx="9" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="93" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">VIDEO MP4</text><rect x="168" y="78" width="118" height="38" rx="9" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="227" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#1F2536">AUDIO MP3</text></svg>`,
+      'cachai-o-no': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><circle cx="94" cy="76" r="46" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><path d="M94 76L94 30A46 46 0 0 1 134 53Z" fill="#C92325"/><path d="M94 76L134 53A46 46 0 0 1 134 99Z" fill="#38BDF8"/><path d="M94 76L134 99A46 46 0 0 1 94 122Z" fill="#22C55E"/><circle cx="94" cy="76" r="11" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><rect x="158" y="34" width="134" height="82" rx="10" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="225" y="60" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#C92325">DÍA ${dStr} HOY</text><text x="225" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#1F2536">¿CACHAI O NO?</text><text x="225" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#475569">120 preguntas Chile</text></svg>`,
+      'ferre-de-julio': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="28" y="28" width="264" height="94" rx="12" fill="#1C2754" stroke="#1F2536" stroke-width="2.5"/><text x="48" y="58" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#FFD000">LA FERRE DE JULIO</text><text x="48" y="78" font-family="system-ui,sans-serif" font-weight="700" font-size="11.5" fill="#E0F7FF">Hallazgos de ferretería verificados</text><rect x="48" y="90" width="94" height="20" rx="5" fill="#22C55E"/><text x="95" y="104" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">BUSCAR PALABRA</text><rect x="152" y="90" width="116" height="20" rx="5" fill="#FFF8EE"/><text x="210" y="104" text-anchor="middle" font-family="monospace" font-weight="900" font-size="10.5" fill="#1F2536">LINKS DIRECTOS</text></svg>`,
+      glosario: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#E0F7FF"/><rect x="28" y="24" width="124" height="100" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="40" y="48" font-family="monospace" font-weight="900" font-size="10" fill="#1C2754">NCh 146 · CHILE</text><text x="40" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">Volcanita ST/RH</text><text x="40" y="90" font-family="monospace" font-weight="800" font-size="10.5" fill="#166534">$6.700 – $7.300</text><rect x="40" y="100" width="96" height="14" rx="4" fill="#FFF3B0"/><rect x="166" y="24" width="126" height="100" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="178" y="48" font-family="monospace" font-weight="900" font-size="10" fill="#1C2754">NCh 204 · OBRA</text><text x="178" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">Metalcon 0,5/0,85</text><text x="178" y="90" font-family="monospace" font-weight="800" font-size="10.5" fill="#166534">24 FICHAS CHILE</text><rect x="178" y="100" width="96" height="14" rx="4" fill="#FFD000"/></svg>`,
+      'articulos-meson': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#FFF8EE"/><rect x="44" y="22" width="232" height="104" rx="10" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><rect x="60" y="38" width="96" height="16" rx="4" fill="#38BDF8"/><text x="108" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="9.5" fill="#1F2536">CUADERNO DE OBRA</text><rect x="60" y="64" width="196" height="10" rx="3" fill="#1F2536"/><rect x="60" y="82" width="164" height="8" rx="3" fill="#94A3B8"/><rect x="60" y="98" width="132" height="8" rx="3" fill="#CBD5E1"/></svg>`,
+      'app-movil': `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="148" fill="#1C2754"/><rect x="116" y="14" width="88" height="122" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><rect x="126" y="28" width="68" height="22" rx="5" fill="#FFD000"/><text x="160" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="9.5" fill="#1F2536">APP MAESTRO</text><rect x="126" y="56" width="31" height="26" rx="5" fill="#38BDF8"/><rect x="163" y="56" width="31" height="26" rx="5" fill="#22C55E"/><rect x="126" y="88" width="68" height="22" rx="5" fill="#1C2754"/><text x="160" y="102" text-anchor="middle" font-family="monospace" font-weight="900" font-size="9" fill="#FFD000">OFFLINE OK</text></svg>`
+    };
+    return P[tool.id] || P.cubicacion;
+  }
+
+  let currentToolViewMode = 'carousel';
+
+  /* ==================== MENÚ DE HERRAMIENTAS ESTILO CANALES WII (DESLIZABLE + GRILLA) ==================== */
   function renderTools(tools, categories, activeFilter) {
     const slot = document.getElementById('pm-tools-slot');
     if (!slot || !Array.isArray(tools)) return;
     const cats = (Array.isArray(categories) && categories.length) ? categories : DEFAULT_CATEGORIES;
+    const catMap = {};
+    cats.forEach((c) => { catMap[c.id] = c; });
     const filter = activeFilter || 'all';
 
     const dayNum = calcDailyDayNumber('2026-12-01', 120);
     const dayTag = `Día #${String(dayNum).padStart(3, '0')} Hoy`;
+    const filtered = tools.filter((t) => filter === 'all' || (t.category || 'creadores') === filter);
 
-    const groupsHtml = cats
-      .filter((c) => filter === 'all' || c.id === filter)
-      .map((cat) => {
-        const items = tools.filter((t) => (t.category || 'creadores') === cat.id);
-        if (!items.length) return '';
-        const tilesHtml = items.map((tool) => {
-          const st = THEME_STYLES[tool.theme] || THEME_STYLES.blue;
-          const boxClass = tool.dashed ? 'pm-coupon' : 'pm-btn';
-          const iconSvg = ICONS[tool.icon] || ICONS.wrench;
-          const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
-          const isInternalAnchor = String(tool.url || '').includes('#blog');
-          return `
-            <a href="${escapeHtml(tool.url)}" class="pat-trigger ${st.pat} ${boxClass} pm-tool-tile ${isInternalAnchor ? '' : 'pm-tool-link'}">
-              <div class="pm-tool-top">
-                <div class="pm-tool-ico" style="background:${st.icoBg}; color:${st.icoColor};">${iconSvg}</div>
-                <span class="pm-badge" style="background:${tool.badgeColor || '#FFF'}; color:${tool.badgeText || '#1F2536'};">${escapeHtml(badgeText)}</span>
-              </div>
-              <div>
-                <h4 class="pm-title-xl pm-tool-name">${escapeHtml(tool.title)}</h4>
-                <div class="pm-tech-italic" style="margin-top:4px;">${escapeHtml(tool.tech || '')}</div>
-              </div>
-              <p class="pm-tool-desc">${escapeHtml(tool.description || '')}</p>
-            </a>
-          `;
-        }).join('');
-
-        return `
-          <section class="pm-tool-group" id="${escapeHtml(cat.anchor || cat.id)}" aria-label="${escapeHtml(cat.title)}">
-            <div class="pm-group-head">
-              <div>
-                <div class="pm-group-title-wrap">
-                  <span class="pm-group-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>
-                  <h3 class="pm-title-xl pm-group-title">${escapeHtml(cat.title)}</h3>
-                </div>
-                <div class="pm-tech-italic" style="margin-top:3px;">${escapeHtml(cat.subtitle || '')}</div>
-              </div>
-              <span class="pm-group-count">${items.length} ${items.length === 1 ? 'recurso' : 'recursos'}</span>
+    const cardsHtml = filtered.map((tool) => {
+      const cat = catMap[tool.category] || { shortTitle: 'Herramienta', accent: '#FFD000' };
+      const badgeText = tool.id === 'cachai-o-no' ? dayTag : (tool.badge || '');
+      const isInternalAnchor = String(tool.url || '').includes('#blog');
+      const rawTags = Array.isArray(tool.tags) && tool.tags.length
+        ? tool.tags
+        : String(tool.tech || '').split('·').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+      const tagsHtml = rawTags.map((tg) => `<span class="pm-wii-tag">${escapeHtml(tg)}</span>`).join('');
+      return `
+        <a href="${escapeHtml(tool.url)}" class="pm-wii-card ${isInternalAnchor ? '' : 'pm-tool-link'}" data-cat-anchor="${escapeHtml(tool.category || '')}">
+          <div class="pm-wii-screen">
+            ${getToolPreviewSvg(tool, dayNum)}
+            <span class="pm-wii-cat-pill">
+              <span class="pm-dd-dot" style="background:${escapeHtml(cat.accent || '#FFD000')};"></span>
+              ${escapeHtml(cat.shortTitle || cat.title)}
+            </span>
+            ${badgeText ? `<span class="pm-wii-badge" style="background:${escapeHtml(tool.badgeColor || '#FFF8EE')}; color:${escapeHtml(tool.badgeText || '#1F2536')};">${escapeHtml(badgeText)}</span>` : ''}
+          </div>
+          <div class="pm-wii-body">
+            <h3 class="pm-title-xl pm-wii-title">${escapeHtml(tool.title)}</h3>
+            <p class="pm-wii-desc">${escapeHtml(tool.description || '')}</p>
+            <div class="pm-wii-tags">${tagsHtml}</div>
+            <div class="pm-wii-cta">
+              <span>Abrir herramienta</span>
+              <span>→</span>
             </div>
-            <div class="pm-tools-grid">${tilesHtml}</div>
-          </section>
-        `;
-      }).join('');
+          </div>
+        </a>
+      `;
+    }).join('');
 
-    slot.innerHTML = groupsHtml;
+    const isGrid = currentToolViewMode === 'grid';
+    slot.innerHTML = `
+      <div class="pm-channel-bar">
+        <span class="pm-ch-counter" id="pm-ch-counter">${filtered.length} canales listos · desliza o usa las flechas</span>
+        <div class="pm-channel-controls">
+          ${!isGrid ? '<button type="button" class="pm-ch-nav-btn" id="pm-ch-prev" aria-label="Canal anterior">‹</button><button type="button" class="pm-ch-nav-btn" id="pm-ch-next" aria-label="Canal siguiente">›</button>' : ''}
+          <button type="button" class="pm-ch-view-btn" id="pm-ch-toggle-view">${isGrid ? 'Modo Carrusel Wii' : 'Ver todas en grilla'}</button>
+        </div>
+      </div>
+      <div class="pm-wii-deck${isGrid ? ' is-grid' : ''}" id="pm-wii-deck" tabindex="0" aria-label="Carrusel de herramientas Pa´l Maestro">
+        ${cardsHtml}
+      </div>
+    `;
+
+    const deck = document.getElementById('pm-wii-deck');
+    const prevBtn = document.getElementById('pm-ch-prev');
+    const nextBtn = document.getElementById('pm-ch-next');
+    const toggleBtn = document.getElementById('pm-ch-toggle-view');
+
+    if (prevBtn && deck) {
+      prevBtn.addEventListener('click', () => deck.scrollBy({ left: -344, behavior: 'smooth' }));
+    }
+    if (nextBtn && deck) {
+      nextBtn.addEventListener('click', () => deck.scrollBy({ left: 344, behavior: 'smooth' }));
+    }
+    if (deck && !isGrid) {
+      deck.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') deck.scrollBy({ left: 344, behavior: 'smooth' });
+        if (e.key === 'ArrowLeft') deck.scrollBy({ left: -344, behavior: 'smooth' });
+      });
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        currentToolViewMode = currentToolViewMode === 'carousel' ? 'grid' : 'carousel';
+        renderTools(tools, categories, filter);
+      });
+    }
   }
 
   function wireCategoryTabs(tools, categories) {
@@ -585,14 +636,122 @@
       });
     });
 
-    // Si llega con hash #creadores / #chasquilla / #datazos, aseguramos vista completa y scroll suave
+    // Si llega con hash #creadores / #chasquilla / #datazos, filtra directo el carrusel y baja a Herramientas
     const hash = (window.location.hash || '').replace('#', '');
     if (['creadores', 'chasquilla', 'datazos'].includes(hash)) {
+      const targetTab = tabs.find((t) => t.dataset.filter === hash);
+      if (targetTab) targetTab.click();
       setTimeout(() => {
-        const target = document.getElementById(hash);
+        const target = document.getElementById('herramientas');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
     }
+  }
+
+  /* ==================== FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (REEMPLAZA COMMONNINJA) ==================== */
+  async function initNativeIgFeed(cfg) {
+    const legacy = document.querySelector('.commonninja_component');
+    let host = document.getElementById('pm-ig-feed-native');
+    if (!host && legacy) {
+      host = document.createElement('div');
+      host.id = 'pm-ig-feed-native';
+      legacy.parentNode.insertBefore(host, legacy);
+      legacy.style.display = 'none';
+      legacy.setAttribute('aria-hidden', 'true');
+    }
+    if (!host) return;
+
+    const igUrl = (cfg && cfg.instagramUrl) || 'https://www.instagram.com/pal_maestro/';
+    const ttUrl = (cfg && cfg.tiktokUrl) || 'https://www.tiktok.com/@pal_maestro';
+    const apiUrl = (cfg && cfg.publicApiUrl) || '';
+
+    function renderFeed(profile, items, isFallback) {
+      const statsText = profile && profile.followers
+        ? `${profile.followers} seguidores · ${profile.posts || items.length} publicaciones`
+        : 'Videos diarios de obra, ferretería y normativa chilena';
+      const cards = items.map((it) => {
+        const typeLabel = it.type === 'VIDEO' || it.type === 'REELS' ? 'Reel' : (it.type === 'CAROUSEL_ALBUM' ? 'Carrusel' : 'Post');
+        const imgHtml = it.image
+          ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml((it.caption || '@pal_maestro').slice(0, 80))}" loading="lazy" />`
+          : `<div style="padding:18px;text-align:center;color:#FFD000;font-weight:900;font-size:15px;line-height:1.25;">${escapeHtml(it.badge || '@pal_maestro')}<div style="margin-top:8px;color:#FFF8EE;font-size:12px;font-weight:700;">${escapeHtml((it.caption || '').slice(0, 72))}</div></div>`;
+        return `
+          <a class="pm-ig-post" href="${escapeHtml(it.permalink || igUrl)}" target="_blank" rel="noopener">
+            <div class="pm-ig-thumb">
+              ${imgHtml}
+              <span class="pm-ig-type-pill">${escapeHtml(it.badge || typeLabel)}</span>
+            </div>
+            <div class="pm-ig-cap">
+              <p>${escapeHtml(it.caption || 'Ver publicación en @pal_maestro')}</p>
+              <div class="pm-ig-cap-foot">
+                <span>${it.likes ? `${it.likes} me gusta` : (it.date || '@pal_maestro')}</span>
+                <span>Ver →</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      host.innerHTML = `
+        <div class="pm-ig-native-head">
+          <div class="pm-ig-native-meta">
+            <span class="pm-badge" style="background:#1C2754;color:#FFD000;">@pal_maestro</span>
+            <span class="pm-ig-native-stats">${escapeHtml(statsText)}${isFallback ? ' · Serie ¿Cachai o no?' : ' · En vivo desde Instagram'}</span>
+          </div>
+          <div class="pm-ig-native-actions">
+            <a class="pm-btn" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener" style="background:#FFD000;padding:7px 12px;font-size:12px;">Seguir en Instagram</a>
+            <a class="pm-btn" href="${escapeHtml(ttUrl)}" target="_blank" rel="noopener" style="background:#FFFDF8;padding:7px 12px;font-size:12px;">TikTok</a>
+          </div>
+        </div>
+        <div class="pm-ig-deck">${cards}</div>
+      `;
+    }
+
+    // 1. Intenta cargar feed oficial en vivo desde Apps Script (?public=igfeed, caché 30 min)
+    if (apiUrl) {
+      try {
+        const res = await fetch(`${apiUrl}?public=igfeed`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+            renderFeed(data.profile, data.items, false);
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // 2. Fallback elegante en español: últimos 6 episodios diarios de ¿Cachai o no? (nunca queda vacío ni en inglés)
+    try {
+      const qRes = await fetch(`${BASE_URL}/apps/cachai-o-no-data/preguntas.json?v=${Math.floor(Date.now() / 60000)}`);
+      const banco = qRes.ok ? await qRes.json() : FALLBACK_DAY1;
+      const startISO = banco.fecha_inicio || '2026-12-01';
+      const pregs = Array.isArray(banco.preguntas) ? banco.preguntas : [];
+      const curDay = calcDailyDayNumber(startISO, pregs.length || 120);
+      const recent = [];
+      for (let d = curDay; d >= Math.max(1, curDay - 5); d--) {
+        const found = pregs.find((p) => p.dia === d);
+        if (found) {
+          recent.push({
+            badge: `Día #${String(d).padStart(3, '0')}`,
+            caption: found.pregunta,
+            date: formatDayDate(startISO, d),
+            permalink: igUrl,
+            image: ''
+          });
+        }
+      }
+      renderFeed(null, recent, true);
+    } catch (_) {
+      renderFeed(null, [{ badge: 'Reel diario', caption: 'Mira los últimos videos de ¿Cachai o no? y La Ferre de Julio en @pal_maestro.', permalink: igUrl, image: '' }], true);
+    }
+  }
+
+  function loadAssistantScript() {
+    if (window.__PM_ASSISTANT_LOADED__ || document.querySelector('script[src*="palmaestro-assistant.js"]')) return;
+    const sc = document.createElement('script');
+    sc.src = `${BASE_URL}/theme/palmaestro-assistant.js?v=${Math.floor(Date.now() / 300000)}`;
+    sc.defer = true;
+    document.body.appendChild(sc);
   }
 
   /* ==================== SPOTLIGHT PORTADA: ¿CACHAI O NO? PREGUNTA DEL DÍA ==================== */
@@ -1058,6 +1217,8 @@
     initMateCounter(cfg.matesBaseCount);
     renderQuickNote(cfg.quickNote);
     initDailyCachaiWidget(cfg);
+    initNativeIgFeed(cfg);
+    loadAssistantScript();
     if (cfg.recommendedUrl) {
       document.querySelectorAll('a[href*="compras-recomendadas.html"]').forEach((a) => {
         a.setAttribute('href', cfg.recommendedUrl);

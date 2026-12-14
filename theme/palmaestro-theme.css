@@ -1091,6 +1091,296 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transform: none;
 }
 
+/* 11B. CARRUSEL DESLIZABLE ESTILO CANALES WII (TARJETAS CON PREVIEW + PALABRAS CLAVE) */
+.pm-channel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pm-channel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pm-ch-nav-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--pm-ink);
+  border-radius: 10px;
+  background: #FFFDF8;
+  color: var(--pm-ink);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 0 var(--pm-ink);
+  transition: transform 120ms var(--pm-ease), background-color 120ms var(--pm-ease);
+}
+.pm-ch-nav-btn:hover { background: var(--pm-yellow); transform: translateY(-1px); }
+.pm-ch-view-btn {
+  padding: 6px 12px;
+  border: 2px solid var(--pm-ink);
+  border-radius: 10px;
+  background: #FFFDF8;
+  color: var(--pm-ink);
+  font-family: var(--pm-font);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+}
+.pm-ch-view-btn:hover { background: #FFF3B0; }
+.pm-ch-counter {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pm-muted);
+}
+.pm-wii-deck {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 4px 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pm-ink) #FFF3B0;
+}
+.pm-wii-deck::-webkit-scrollbar { height: 8px; }
+.pm-wii-deck::-webkit-scrollbar-track { background: #FFF3B0; border-radius: 99px; border: 1.5px solid var(--pm-ink); }
+.pm-wii-deck::-webkit-scrollbar-thumb { background: var(--pm-ink); border-radius: 99px; }
+.pm-wii-deck.is-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow-x: visible;
+  scroll-snap-type: none;
+  padding: 4px 0 8px;
+}
+.pm-wii-card {
+  flex: 0 0 328px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+  color: var(--pm-ink) !important;
+  border: 2.5px solid var(--pm-ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--pm-ink);
+  overflow: hidden;
+  text-decoration: none !important;
+  transition: transform 160ms var(--pm-ease), box-shadow 160ms var(--pm-ease), border-color 160ms var(--pm-ease);
+}
+.pm-wii-deck.is-grid .pm-wii-card { flex: auto; min-width: 0; }
+.pm-wii-card:hover,
+.pm-wii-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 6px 8px 0 var(--pm-ink);
+  border-color: #1C2754;
+}
+.pm-wii-screen {
+  position: relative;
+  height: 148px;
+  background: #1C2754;
+  border-bottom: 2.5px solid var(--pm-ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-wii-screen svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pm-wii-cat-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--pm-ink);
+  background: #FFF8EE;
+  color: var(--pm-ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.pm-wii-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--pm-ink);
+  font-size: 11px;
+  font-weight: 900;
+}
+.pm-wii-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.pm-wii-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--pm-ink);
+}
+.pm-wii-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+}
+.pm-wii-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.pm-wii-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1C2754;
+  background: #FFF8EE;
+  border: 1.5px solid rgba(31, 37, 54, 0.28);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.pm-wii-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(31, 37, 54, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #1C2754;
+}
+.pm-wii-card:hover .pm-wii-cta { color: #C92325; }
+
+/* 11C. FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (REEMPLAZA COMMONNINJA) */
+.pm-ig-native-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pm-ig-native-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pm-ig-native-stats {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pm-muted);
+}
+.pm-ig-native-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pm-ig-deck {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.pm-ig-post {
+  flex: 0 0 228px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  color: var(--pm-ink) !important;
+  border: 2px solid var(--pm-ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--pm-ink);
+  overflow: hidden;
+  text-decoration: none !important;
+  transition: transform 140ms var(--pm-ease), box-shadow 140ms var(--pm-ease);
+}
+.pm-ig-post:hover { transform: translateY(-3px); box-shadow: 5px 6px 0 var(--pm-ink); }
+.pm-ig-thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #1C2754;
+  border-bottom: 2px solid var(--pm-ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-ig-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pm-ig-type-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1.5px solid var(--pm-ink);
+  background: #FFD000;
+  color: var(--pm-ink);
+  font-size: 10.5px;
+  font-weight: 900;
+}
+.pm-ig-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.pm-ig-cap p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #334155;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pm-ig-cap-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1C2754;
+}
+@media (max-width: 960px) {
+  .pm-wii-deck.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .pm-wii-card { flex: 0 0 84%; }
+  .pm-wii-deck.is-grid { grid-template-columns: 1fr; }
+  .pm-ig-post { flex: 0 0 74%; }
+}
+
 /* 12. FEED DE ARTÍCULOS DE BLOGGER ("PA´ LEER E INDAGAR") */
 .pm-section-head {
   display: flex;
