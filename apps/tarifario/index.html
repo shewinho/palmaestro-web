@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tarifario Maestro 2027 Chile de Pa´l Maestro: precios reales de referencia por m² de mano de obra y todo costo (pintura, cerámica, porcelanato, tabiquería Metalcon, radier, techumbre) con filtros por zona, armador de presupuesto y Excels interactivos con fórmulas gratis." />
+  <link rel="canonical" href="https://www.palmaestro.xyz/p/tarifario.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Tarifario Maestro 2027 Chile · ¿Cuánto cobrar por m²? · Pa´l Maestro" />
+  <meta property="og:description" content="Consulta valores reales por m² en Chile (Mano de Obra y Todo Costo), ajusta por zona y descarga gratis planillas Excel con fórmulas." />
+  <meta property="og:url" content="https://www.palmaestro.xyz/p/tarifario.html" />
+  <title>Tarifario Maestro 2027 Chile · ¿Cuánto cobrar por m²? · Pa´l Maestro</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tarifario Maestro 2027 · Pa´l Maestro Chile",
+    "url": "https://www.palmaestro.xyz/p/tarifario.html",
+    "description": "Tarifario referencial de construcción en Chile por m² y unidad, con filtros por zona y terminación, armador de presupuestos y planillas Excel descargables con fórmulas.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-CL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" },
+    "publisher": { "@type": "Organization", "name": "Pa´l Maestro", "url": "https://www.palmaestro.xyz/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuánto se cobra por m² de pintura interior en Chile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En Chile, la pintura interior (sellado + 2 manos) promedia entre $4.000 y $8.000 CLP/m² solo mano de obra, y entre $10.000 y $13.500 CLP/m² a todo costo con pintura estándar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta instalar cerámica o porcelanato por m² en Chile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Solo mano de obra, instalar cerámica estándar fluctúa entre $18.000 y $32.000 CLP/m², mientras que porcelanato rectificado o gran formato se cobra entre $26.000 y $45.000 CLP/m² por mayor exigencia de corte y doble encolado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto gana un maestro o ayudante por día en Chile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Como referencia de trato diario en obra, un maestro especialista (ceramista, carpintero metálico, techador) cobra entre $45.000 y $75.000 CLP diarios, y un ayudante entre $22.000 y $32.000 CLP diarios."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="../../theme/palmaestro-tour.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="tm-app" id="tmApp">
+    <header class="tm-header">
+      <div class="tm-brand">
+        <div class="tm-brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M12 8v8"/>
+            <path d="M9.5 10.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1 1.5-2.5 1.8-2.5.7-2.5 1.8 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="tm-brand-row">
+            <h1 class="pm-title-xl tm-title">Tarifario <span class="pm-zine-accent">Maestro 2027</span></h1>
+            <span class="pm-badge" style="background:#FFD000;color:#1F2536;">Chile · CLP Real</span>
+          </div>
+          <p class="pm-tech-italic tm-sub">¿Cuánto cobrar por m²? Valores de mercado explicados + Armador de presupuesto + Excels con fórmulas gratis</p>
+        </div>
+      </div>
+      <div class="tm-header-actions">
+        <button type="button" class="tm-chip-btn" id="btnStartTour" data-tour-trigger="tarifario">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Guía rápida
+        </button>
+      </div>
+    </header>
+
+    <!-- Filtros + Controles de Mercado -->
+    <section class="tm-card" data-tour="tm-filters">
+      <div class="tm-card-head">
+        <h2>1. Ajusta a tu obra y zona de Chile</h2>
+        <div class="tm-dl-group" data-tour="tm-excel">
+          <button type="button" class="tm-btn-excel" id="btnDownloadCatalogXls">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            Excel Tarifario Completo (.xls)
+          </button>
+        </div>
+      </div>
+
+      <div class="tm-controls">
+        <label class="tm-field">
+          <span>Modalidad de cobro</span>
+          <select id="tmMode">
+            <option value="mo" selected>Solo Mano de Obra (cliente compra materiales)</option>
+            <option value="tc">Todo Costo (mano de obra + material estándar)</option>
+          </select>
+        </label>
+        <label class="tm-field">
+          <span>Zona de Chile</span>
+          <select id="tmZone">
+            <option value="centro" selected>RM y Zona Central (base ×1,00)</option>
+            <option value="norte">Norte Grande / Zona Minera (×1,18)</option>
+            <option value="sur">Sur y Zona Austral (×1,12)</option>
+            <option value="regiones">Ciudades Intermedias Centro-Sur (×0,95)</option>
+          </select>
+        </label>
+        <label class="tm-field">
+          <span>Nivel de terminación / complejidad</span>
+          <select id="tmTier">
+            <option value="basica">Obra limpia / sencilla (×0,92)</option>
+            <option value="estandar" selected>Estándar Chile (×1,00)</option>
+            <option value="pro">Alta exigencia / recorte fino (×1,22)</option>
+          </select>
+        </label>
+        <label class="tm-field">
+          <span>Tributación / formalidad</span>
+          <select id="tmTax">
+            <option value="trato" selected>Trato neto maestro (×1,00)</option>
+            <option value="boleta">Con retención Boleta Honorarios (+15,25%)</option>
+            <option value="empresa">Empresa / cuadrilla con leyes sociales (+30%)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tm-search-row">
+        <input type="search" id="tmSearch" placeholder="Buscar partida (ej: cerámica, porcelanato, metalcon, radier, zinc, pintura...)" aria-label="Buscar partida en el tarifario" />
+        <div class="tm-cats" id="tmCats" role="tablist" aria-label="Categorías de partidas"></div>
+      </div>
+
+      <div class="tm-note-bar" id="tmFactorNote"></div>
+    </section>
+
+    <div class="tm-layout">
+      <!-- Lista de partidas -->
+      <section class="tm-list-wrap" data-tour="tm-list">
+        <div class="tm-list-head">
+          <h2 id="tmCountTitle">Partidas de referencia</h2>
+          <span class="tm-hint">Toca <strong>+ Cotizar</strong> para sumar metros a tu presupuesto</span>
+        </div>
+        <div id="tmCards" class="tm-cards"></div>
+      </section>
+
+      <!-- Armador de Presupuesto + Jornales -->
+      <aside class="tm-sidebar" data-tour="tm-quote">
+        <div class="tm-blueprint">
+          <div class="tm-bp-head">
+            <span class="pm-badge" style="background:#FFD000;color:#1F2536;">Tu Presupuesto en Vivo</span>
+            <button type="button" class="tm-btn-clear" id="btnClearQuote">Limpiar</button>
+          </div>
+          <label class="tm-bp-input">
+            <span>Nombre de la obra / cliente (opcional)</span>
+            <input type="text" id="tmClient" placeholder="Ej: Remodelación baño Sra. Carmen" />
+          </label>
+          <div id="tmQuoteItems" class="tm-quote-items"></div>
+
+          <label class="tm-check-row">
+            <input type="checkbox" id="tmAddContingency" checked />
+            <span>Sumar 10% de imprevistos y traslado</span>
+          </label>
+
+          <div class="tm-totals" id="tmTotals"></div>
+
+          <div class="tm-bp-actions">
+            <button type="button" class="tm-btn-wa" id="btnCopyQuoteWa">Copiar presupuesto WhatsApp</button>
+            <button type="button" class="tm-btn-xls-light" id="btnDownloadQuoteXls">Descargar Mi Presupuesto Excel (.xls)</button>
+          </div>
+        </div>
+
+        <div class="tm-card tm-jornal-card">
+          <div class="tm-card-head">
+            <h2>Jornales diarios de referencia (Chile)</h2>
+          </div>
+          <div class="tm-jornal-list" id="tmJornales"></div>
+          <p class="tm-disclaimer">
+            <strong>Transparencia Pa´l Maestro:</strong> Valores referenciales recopilados del mercado chileno (RM y regiones, actualización 2026–2027). Antes de cerrar trato, visita siempre la obra para revisar desplomes, retiro de escombros, accesos, altura y factibilidad eléctrica/agua.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="tm-toast" id="tmToast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

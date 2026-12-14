@@ -1,0 +1,29 @@
+<!-- Pegar en Blogger → Páginas → /p/glosario.html (Vista HTML) -->
+<style>
+  .pm-iframe-glosario {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid #1F2536;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFF8EE;
+    box-shadow: 6px 6px 0 #1F2536;
+  }
+  .pm-iframe-glosario iframe {
+    width: 100%;
+    min-height: 920px;
+    border: 0;
+    display: block;
+  }
+</style>
+<div class="pm-iframe-glosario">
+  <iframe id="pmGlosarioFrame" src="https://shewinho.github.io/palmaestro-web/apps/glosario/" title="Glosario Técnico y Fichas de Materiales Chile · Pa´l Maestro" loading="lazy"></iframe>
+</div>
+<script>
+  window.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.type !== 'pm-glosario-height') return;
+    var f = document.getElementById('pmGlosarioFrame');
+    if (f && ev.data.height) f.style.height = Math.max(700, Math.ceil(ev.data.height)) + 'px';
+  });
+</script>

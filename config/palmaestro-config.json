@@ -127,11 +127,24 @@
       "id": "cubicacion",
       "category": "chasquilla",
       "title": "Cubicación Maestra",
-      "tech": "Pintura · Cerámicos · Hormigón IDIEM 25 kg · Enfierradura · Metalcon · Conversor",
-      "description": "6 calculadoras chilenas de obra: pintura, cerámicos/porcelanato, hormigón IDIEM, enfierradura + alambre, tabiquería Metalcon y conversor.",
+      "tech": "Pintura · Cerámicos · Hormigón IDIEM · Enfierradura · Metalcon · Techos · Conversor",
+      "description": "7 calculadoras chilenas de obra: pintura, cerámicos/porcelanato, hormigón IDIEM 25 kg, enfierradura SVG, Metalcon, techos y conversor.",
       "url": "https://www.palmaestro.xyz/p/cubicacion.html",
-      "badge": "6 en 1",
+      "badge": "7 en 1",
       "badgeColor": "#38BDF8",
+      "badgeText": "#1F2536",
+      "theme": "yellow",
+      "icon": "chart"
+    },
+    {
+      "id": "tarifario",
+      "category": "chasquilla",
+      "title": "Tarifario Maestro 2027",
+      "tech": "Precios m² Chile · Mano de Obra y Todo Costo · Excels con fórmulas gratis",
+      "description": "Consulta valores reales de construcción en Chile por zona y terminación, arma presupuestos y descarga planillas Excel interactivas.",
+      "url": "https://www.palmaestro.xyz/p/tarifario.html",
+      "badge": "Excel Gratis",
+      "badgeColor": "#FFD000",
       "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "chart"
@@ -187,6 +200,19 @@
       "badgeText": "#FFFFFF",
       "theme": "orange",
       "icon": "tag"
+    },
+    {
+      "id": "glosario",
+      "category": "datazos",
+      "title": "Glosario y Fichas Chile",
+      "tech": "24 fichas técnicas · Normas NCh · Formatos ferretería · Precios ref. 2026–2027",
+      "description": "Cómo pedir cada material en Chile, medidas comerciales, normas vigentes y errores típicos que te ahorran plata en obra.",
+      "url": "https://www.palmaestro.xyz/p/glosario.html",
+      "badge": "Nuevo",
+      "badgeColor": "#22C55E",
+      "badgeText": "#1F2536",
+      "theme": "blue",
+      "icon": "book"
     },
     {
       "id": "articulos-meson",

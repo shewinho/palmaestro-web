@@ -11,13 +11,22 @@
 
   const TOURS = {
     cubicacion: [
-      { sel: '[data-tour="tabs"]', title: 'Elige tu módulo de cubicación', body: 'Cambia entre Pintura por m², Cerámicos y Porcelanatos, y Hormigón / Mortero IDIEM (25 kg) en un clic.' },
+      { sel: '[data-tour="tabs"]', title: '7 módulos de cubicación en Chile', body: 'Cambia entre Pintura, Cerámicos, Hormigón IDIEM 25 kg, Enfierradura SVG, Metalcon, Techos/Cubiertas y Conversor en un clic.' },
       { sel: '[data-tour="paint-surfaces"]', title: 'Carga tus muros y descuenta vanos', body: 'Agrega todos los muros o cielos que necesites y descuenta puertas y ventanas automáticamente.' },
       { sel: '[data-tour="paint-result"]', title: 'Compra óptima en Chile y WhatsApp', body: 'Te calcula litros exactos, combinación de tinetas/galones y un botón para mandar el resumen a obra.' },
       { sel: '#tabBtnCeramicos', title: 'Pasa a Cerámicos y Porcelanato', body: 'Trae tus mismos muros desde Pintura y calcula cajas, adhesivo de 25 kg, llana dentada y fragüe.', click: true },
       { sel: '[data-tour="tile-result"]', title: 'Cajas, adhesivo y fragüe exactos', body: 'Te indica si necesitas adhesivo flexible C2, doble encolado y separadores según el formato elegido.' },
       { sel: '#tabBtnHormigon', title: 'Pasa a Hormigón IDIEM (NCh 170)', body: 'Haz clic en Hormigón para dosificar G15–G30 o morteros con sacos de 25 kg.', click: true },
       { sel: '[data-tour="concrete-mode"]', title: 'Modo Obra o Modo Técnico IDIEM', body: 'Alterna entre carretillas/baldes/receta por 1 saco (terreno) y tabla técnica kg/m³ con razón a/c.', click: false }
+    ],
+    tarifario: [
+      { sel: '[data-tour="tm-filters"]', title: 'Ajusta zona, modalidad y boleta', body: 'Elige Solo Mano de Obra o Todo Costo, tu zona de Chile, nivel de terminación y si cotizas trato neto, boleta o empresa.' },
+      { sel: '[data-tour="tm-list"]', title: 'Suma partidas a tu presupuesto', body: 'Revisa qué incluye cada partida y toca "+ Cotizar" para llevar los metros a tu presupuesto en vivo.' },
+      { sel: '[data-tour="tm-quote"]', title: 'Copia a WhatsApp o baja tu Excel', body: 'Edita cantidades y precios unitarios a tu pinta y descarga tu presupuesto o el Tarifario Completo en Excel (.xls) con fórmulas.' }
+    ],
+    glosario: [
+      { sel: '[data-tour="gl-search"]', title: 'Busca cómo se pide en ferretería', body: 'Filtra por categoría o escribe cualquier material (Volcanita, Metalcon, Zinc 5V, Tarugo, Adhesivo C2) para ver su ficha.' },
+      { sel: '[data-tour="gl-cards"]', title: 'Norma NCh, precio y error a evitar', body: 'Cada ficha incluye formato chileno, rango CLP, consejo para no botar plata en obra y botón directo a la calculadora.' }
     ],
     dimensionador: [
       { sel: '[data-tour="board-cfg"]', title: 'Elige tu plancha y sierra', body: 'Selecciona Melamina 183×250, Terciado/OSB 122×244 o Yeso-Cartón 120×240, grosor de sierra y si quieres respetar veta.' },

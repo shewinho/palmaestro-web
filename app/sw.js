@@ -1,4 +1,4 @@
-const CACHE_NAME = 'palmaestro-pwa-v2';
+const CACHE_NAME = 'palmaestro-pwa-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -16,6 +16,12 @@ const PRECACHE_URLS = [
   '../apps/dimensionador/index.html',
   '../apps/dimensionador/styles.css',
   '../apps/dimensionador/app.js',
+  '../apps/tarifario/index.html',
+  '../apps/tarifario/styles.css',
+  '../apps/tarifario/app.js',
+  '../apps/glosario/index.html',
+  '../apps/glosario/styles.css',
+  '../apps/glosario/app.js',
   '../apps/cachai-o-no.html',
   '../apps/cachai-o-no-data/preguntas.json'
 ];
@@ -43,8 +49,14 @@ self.addEventListener('fetch', (event) => {
   // No cachear llamadas de API externas (Render descargador, Meta, etc.)
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para HTML y JSON (datos frescos siempre, fallback offline en obra)
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json')) {
+  // Network-first para HTML, JSON, JS y CSS (siempre muestra novedades al instante y cae a caché si no hay señal)
+  if (
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css')
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {

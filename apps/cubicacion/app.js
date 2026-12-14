@@ -851,7 +851,223 @@
   $('uFrom').addEventListener('change', calcUnits);
   $('uVal').addEventListener('input', calcUnits);
 
-  // Inicialización + lectura opcional de ?tab=ceramicos|hormigon|fierro|metalcon|unidades
+  // ==========================================================
+  // MÓDULO 7: TECHOS Y CUBIERTAS (ZINC 5V, ACANALADO, TEJA, POLICARBONATO)
+  // ==========================================================
+  const ROOF_SPECS = {
+    zinc5v: {
+      name: 'Zinc-Alum 5V (0,35 mm)',
+      usefulW: 0.80,
+      grossW: 0.895,
+      minSlope: 15,
+      latLapLabel: '1 onda (9,5 cm)',
+      fixPerM2: 6,
+      fixName: 'Tornillos techo cabeza hex. + golilla neopreno (2")',
+      usesSheets: true
+    },
+    zincOnd: {
+      name: 'Zinc-Alum Acanalado (0,35 mm)',
+      usefulW: 0.76,
+      grossW: 0.851,
+      minSlope: 18,
+      latLapLabel: '1,5 ondas (9,1 cm)',
+      fixPerM2: 6,
+      fixName: 'Tornillos techo cabeza hex. + golilla neopreno (2")',
+      usesSheets: true
+    },
+    teja: {
+      name: 'Teja Asfáltica (paquete 3,0 m²)',
+      usefulW: 1.0,
+      grossW: 1.0,
+      minSlope: 25,
+      latLapLabel: 'traslape propio de lengüeta',
+      fixPerM2: 40,
+      fixName: 'Clavos techeros galvanizados 1 1/4" (o 4 por teja)',
+      usesSheets: false
+    },
+    policarb: {
+      name: 'Policarbonato Alveolar 6–8 mm (2,10 × 2,90 m)',
+      usefulW: 2.10,
+      grossW: 2.10,
+      minSlope: 10,
+      latLapLabel: 'unión con perfil conector H',
+      fixPerM2: 5,
+      fixName: 'Tornillos autoperforantes con golilla EPDM',
+      usesSheets: false
+    }
+  };
+
+  let lastRoofText = '';
+
+  function renderRoofSvg(layout, spanTotal, halfRun, eave, slopePct, rafterLen, ridgeH) {
+    const svg = $('rRoofSvg');
+    if (!svg) return;
+    const baseY = 122;
+    const maxW = 240;
+    const maxH = 74;
+    const drawSpan = Math.max(spanTotal + (layout === '2aguas' ? eave * 2 : eave), 1);
+    const visualH = Math.max(22, Math.min(maxH, (ridgeH / drawSpan) * maxW * 1.35));
+    let html = '';
+    if (layout === '2aguas') {
+      const cx = 180;
+      const lx = 60;
+      const rx = 300;
+      const wallL = lx + 20;
+      const wallR = rx - 20;
+      const topY = baseY - visualH;
+      html +=
+        '<rect x="' + wallL + '" y="' + baseY + '" width="' + (wallR - wallL) + '" height="22" fill="rgba(255,255,255,0.08)" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<line x1="' + lx + '" y1="' + baseY + '" x2="' + cx + '" y2="' + topY + '" stroke="#FFD000" stroke-width="5" stroke-linecap="round"/>' +
+        '<line x1="' + cx + '" y1="' + topY + '" x2="' + rx + '" y2="' + baseY + '" stroke="#FFD000" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="' + cx + '" cy="' + topY + '" r="4.5" fill="#C92325" stroke="#FFF8EE" stroke-width="2"/>' +
+        '<line x1="' + cx + '" y1="' + topY + '" x2="' + cx + '" y2="' + baseY + '" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<text x="' + (cx + 6) + '" y="' + (topY + visualH * 0.55) + '" fill="#38BDF8" font-size="11" font-weight="800">H=' + fmt(ridgeH, 2) + ' m</text>' +
+        '<text x="' + (lx + 30) + '" y="' + (topY + visualH * 0.42 - 6) + '" fill="#FFD000" font-size="11" font-weight="900">Faldón ' + fmt(rafterLen, 2) + ' m</text>' +
+        '<text x="' + cx + '" y="138" text-anchor="middle" fill="#FFF8EE" font-size="11" font-weight="700">Planta ' + fmt(spanTotal, 2) + ' m + 2 aleros de ' + fmt(eave, 2) + ' m (' + fmt(slopePct, 0) + '%)</text>';
+    } else {
+      const lx = 64;
+      const rx = 296;
+      const topY = baseY - visualH;
+      html +=
+        '<rect x="' + (lx + 10) + '" y="' + baseY + '" width="' + (rx - lx - 34) + '" height="22" fill="rgba(255,255,255,0.08)" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<line x1="' + lx + '" y1="' + topY + '" x2="' + rx + '" y2="' + baseY + '" stroke="#FFD000" stroke-width="5" stroke-linecap="round"/>' +
+        '<line x1="' + lx + '" y1="' + topY + '" x2="' + lx + '" y2="' + baseY + '" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<text x="' + (lx + 6) + '" y="' + (topY + visualH * 0.55) + '" fill="#38BDF8" font-size="11" font-weight="800">ΔH=' + fmt(ridgeH, 2) + ' m</text>' +
+        '<text x="186" y="' + (topY + visualH * 0.38 - 6) + '" fill="#FFD000" font-size="11" font-weight="900">Faldón real ' + fmt(rafterLen, 2) + ' m</text>' +
+        '<text x="180" y="138" text-anchor="middle" fill="#FFF8EE" font-size="11" font-weight="700">Planta ' + fmt(spanTotal, 2) + ' m + alero ' + fmt(eave, 2) + ' m (' + fmt(slopePct, 0) + '%)</text>';
+    }
+    svg.innerHTML = html;
+  }
+
+  function calcTechos() {
+    const typeKey = $('rType').value;
+    const spec = ROOF_SPECS[typeKey] || ROOF_SPECS.zinc5v;
+    const layout = $('rLayout').value;
+    const front = Math.max(0.5, Number($('rFront').value) || 6.0);
+    const span = Math.max(0.5, Number($('rSpan').value) || 4.0);
+    const eave = Math.max(0, Number($('rEave').value) || 0);
+    const slopePct = Math.max(5, Math.min(100, Number($('rSlope').value) || 25));
+    const sheetLen = Number($('rSheetLen').value) || 3.0;
+    const lapM = Math.max(0.10, (Number($('rLapCm').value) || 15) / 100);
+    const wastePct = (Number($('rWaste').value) || 8) / 100;
+    const membrane = $('rMembrane').value;
+
+    $('rSheetLenBox').hidden = !spec.usesSheets;
+
+    const faces = layout === '2aguas' ? 2 : 1;
+    const horizRunPerFace = (layout === '2aguas' ? span / 2 : span) + eave;
+    const slopeFactor = Math.sqrt(1 + Math.pow(slopePct / 100, 2));
+    const angleDeg = Math.atan(slopePct / 100) * (180 / Math.PI);
+    const rafterLen = horizRunPerFace * slopeFactor;
+    const ridgeH = (layout === '2aguas' ? span / 2 : span) * (slopePct / 100);
+    const realArea = front * rafterLen * faces;
+    const areaWithWaste = realArea * (1 + wastePct);
+
+    renderRoofSvg(layout, span, horizRunPerFace, eave, slopePct, rafterLen, ridgeH);
+
+    const lowSlope = slopePct < spec.minSlope;
+    $('rConfigSummary').innerHTML =
+      '<strong>Geometría real calculada:</strong> Pendiente <strong>' + fmt(slopePct, 0) + '%</strong> (' + fmt(angleDeg, 1) + '° · factor inclinación ×' + fmt(slopeFactor, 3) + '). Cada faldón mide <strong>' + fmt(rafterLen, 2) + ' m</strong> inclinados con altura de cumbrera/desnivel de <strong>' + fmt(ridgeH, 2) + ' m</strong>.' +
+      (lowSlope ? ' <strong style="color:#C92325;">OJO:</strong> para ' + spec.name + ' se recomienda mínimo <strong>' + spec.minSlope + '%</strong> de pendiente; con menor inclinación sube el traslape a 20–25 cm y aplica sellante en cada unión.' : ' Cumple la pendiente mínima recomendada (' + spec.minSlope + '%).');
+
+    const lines = [];
+    let mainUnits = 0;
+    let mainLabel = 'Planchas totales';
+    let fixCount = Math.ceil(realArea * spec.fixPerM2 * 1.1);
+    let fixLabel = 'Tornillos techo';
+    let tipHtml = '';
+
+    if (spec.usesSheets) {
+      const colsPerFace = Math.ceil(front / spec.usefulW);
+      let rowsPerFace = 1;
+      if (rafterLen > sheetLen) {
+        rowsPerFace = 1 + Math.ceil((rafterLen - sheetLen) / Math.max(0.5, sheetLen - lapM));
+      }
+      const sheetsNet = colsPerFace * rowsPerFace * faces;
+      mainUnits = Math.ceil(sheetsNet * (1 + wastePct));
+      mainLabel = 'Planchas ' + fmt(sheetLen, 2) + ' m';
+      const ridgePieces = layout === '2aguas' ? Math.ceil((front * 1.08) / 2.0) : Math.ceil((front * 1.08) / 2.0);
+      const ridgeName = layout === '2aguas' ? 'Caballetes / cumbreras de 2 m' : 'Hojalatería remate contra muro (tiras 2 m)';
+      const sealTubes = Math.max(1, Math.ceil((front * faces) / 8));
+
+      lines.push(['Cubierta ' + spec.name, mainUnits + ' planchas de ' + fmt(sheetLen, 2) + ' m']);
+      lines.push(['Distribución por faldón', colsPerFace + ' col. × ' + rowsPerFace + ' hilada(s) × ' + faces + ' agua(s)']);
+      lines.push(['Traslapes aplicados', 'Lateral ' + spec.latLapLabel + ' · Longitudinal ' + Math.round(lapM * 100) + ' cm']);
+      lines.push([ridgeName, ridgePieces + ' tiras (2,0 m c/u)']);
+      lines.push([spec.fixName, fixCount + ' unidades (~' + Math.ceil(fixCount / 100) + ' caja(s) de 100)']);
+      lines.push(['Sellante poliuretano / silicona neutra', sealTubes + ' cartucho(s)']);
+      tipHtml = '<strong>Tip de techador:</strong> En Zinc-Alum atornilla siempre sobre la <strong>cresta (onda alta)</strong> sin aplastar la golilla de neopreno. Instala desde abajo hacia la cumbrera y en contra del viento predominante para evitar filtraciones.';
+    } else if (typeKey === 'teja') {
+      const mainPacks = Math.ceil(areaWithWaste / 3.0);
+      const starterPacks = Math.max(1, Math.ceil((front * faces + (layout === '2aguas' ? front : 0)) / 9.0));
+      mainUnits = mainPacks + starterPacks;
+      mainLabel = 'Paquetes teja';
+      fixLabel = 'Clavos techeros';
+      const osbSheets = Math.ceil((realArea * 1.08) / (1.22 * 2.44));
+      const nailKg = Math.max(1, Math.ceil(realArea / 10));
+      const asphaltGlue = Math.max(1, Math.ceil(realArea / 25));
+
+      lines.push(['Teja Asfáltica (cuerpo + arranque/cumbrera)', mainUnits + ' paquetes (' + mainPacks + ' cuerpo + ' + starterPacks + ' inicio/cumbrera)']);
+      lines.push(['Base estructural OSB 11,1 mm (1,22×2,44 m)', osbSheets + ' planchas']);
+      lines.push([spec.fixName, fixCount + ' clavos (~' + nailKg + ' kg)']);
+      lines.push(['Pegamento asfáltico para remates/viento', asphaltGlue + ' tarro(s)']);
+      tipHtml = '<strong>Tip de techador:</strong> La teja asfáltica <strong>exige base continua de OSB 11,1 mm</strong> (dejando 3 mm de dilatación entre planchas) y fieltro asfáltico #15 traslapado 10 cm. Nunca la instales directo sobre costaneras.';
+    } else {
+      const sheetLenPoly = rafterLen <= 2.9 ? 2.9 : 5.8;
+      const cols = Math.ceil(front / spec.usefulW);
+      const rows = Math.ceil(rafterLen / sheetLenPoly);
+      mainUnits = Math.ceil(cols * rows * faces * (1 + wastePct));
+      mainLabel = 'Planchas ' + fmt(sheetLenPoly, 1) + ' m';
+      const hProfiles = Math.max(0, (cols - 1) * faces * Math.ceil(rafterLen / 5.8));
+      const uProfiles = Math.ceil((front * 2 * faces) / 2.1);
+      const tapeMeters = Math.ceil(front * 2 * faces);
+
+      lines.push(['Policarbonato Alveolar 6–8 mm (2,10 × ' + fmt(sheetLenPoly, 1) + ' m)', mainUnits + ' planchas']);
+      lines.push(['Perfil conector H (unión entre planchas)', hProfiles + ' tira(s) de 5,8 m']);
+      lines.push(['Perfil cierre U (borde superior e inferior)', uProfiles + ' tira(s) de 2,1 m']);
+      lines.push(['Cinta aluminio (arriba) + cinta respirable (abajo)', tapeMeters + ' m lineales totales']);
+      lines.push([spec.fixName, fixCount + ' unidades']);
+      tipHtml = '<strong>Tip de techador:</strong> Instala siempre los <strong>alvéolos en sentido de la caída del agua</strong> y la cara con protección UV hacia el sol. Sella arriba con cinta aluminio ciega y abajo con cinta microperforada + perfil U para que no junte hongos adentro.';
+    }
+
+    if (membrane !== 'no') {
+      const rollUseful = membrane === 'tyvek' ? 68 : 36;
+      const rolls = Math.ceil(realArea / rollUseful);
+      const memLabel = membrane === 'tyvek' ? 'Membrana hidrófuga respirable (rollo 75 m²)' : 'Fieltro asfáltico #15 (rollo 40 m²)';
+      lines.push([memLabel, rolls + ' rollo(s) (incluye 10% traslape)']);
+    }
+
+    $('rOutArea').textContent = fmt(realArea, 1) + ' m²';
+    $('rOutUnits').textContent = mainUnits + ' u.';
+    $('rOutUnitsLbl').textContent = mainLabel;
+    $('rOutFix').textContent = fixCount + ' u.';
+    $('rOutFixLbl').textContent = fixLabel;
+    $('rOutBreakdown').innerHTML = lines.map(function (l) {
+      return '<div class="cm-detail-row"><span>' + l[0] + '</span><strong>' + l[1] + '</strong></div>';
+    }).join('');
+    $('rOutTip').innerHTML = tipHtml;
+
+    lastRoofText =
+      'CUBICACIÓN TECHOS Y CUBIERTAS · Pa´l Maestro\n' +
+      'Cubierta: ' + spec.name + ' (' + (layout === '2aguas' ? '2 aguas' : '1 agua') + ')\n' +
+      'Planta: ' + fmt(front, 2) + ' × ' + fmt(span, 2) + ' m · Alero: ' + fmt(eave, 2) + ' m · Pendiente: ' + fmt(slopePct, 0) + '% (' + fmt(angleDeg, 1) + '°)\n' +
+      'Faldón real: ' + fmt(rafterLen, 2) + ' m · Área real: ' + fmt(realArea, 1) + ' m²\n' +
+      lines.map(function (l) { return '- ' + l[0] + ': ' + l[1]; }).join('\n') +
+      '\nCalculado en https://www.palmaestro.xyz/p/cubicacion.html';
+    postHeight();
+  }
+
+  ['rType', 'rLayout', 'rFront', 'rSpan', 'rEave', 'rSlope', 'rSheetLen', 'rLapCm', 'rWaste', 'rMembrane'].forEach(function (id) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calcTechos);
+    el.addEventListener('change', calcTechos);
+  });
+  $('btnCopyTechos').addEventListener('click', function () {
+    copyText(lastRoofText, 'Lista de techumbre copiada para WhatsApp');
+  });
+
+  // Inicialización + lectura opcional de ?tab=ceramicos|hormigon|fierro|metalcon|techos|unidades
   renderWalls();
   calcPaint();
   renderTileSurfaces();
@@ -859,9 +1075,10 @@
   syncGeomBoxes();
   calcFierro();
   calcMetalcon();
+  calcTechos();
   populateUnitSelect();
   const params = new URLSearchParams(window.location.search);
-  const tabMap = { ceramicos: 'tabBtnCeramicos', hormigon: 'tabBtnHormigon', fierro: 'tabBtnFierro', metalcon: 'tabBtnMetalcon', unidades: 'tabBtnUnidades' };
+  const tabMap = { ceramicos: 'tabBtnCeramicos', hormigon: 'tabBtnHormigon', fierro: 'tabBtnFierro', metalcon: 'tabBtnMetalcon', techos: 'tabBtnTechos', unidades: 'tabBtnUnidades' };
   if (tabMap[params.get('tab')]) $(tabMap[params.get('tab')]).click();
   postHeight();
   setTimeout(postHeight, 300);

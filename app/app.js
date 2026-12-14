@@ -7,13 +7,13 @@
       id: 'cubicacion',
       cat: 'chasquilla',
       name: 'Cubicación Maestra',
-      desc: '6 módulos de obra: Pintura, Cerámicos/Porcelanato, Hormigón IDIEM 25 kg, Enfierradura + Alambre N°18, Metalcon y Conversor.',
-      badge: 'Offline OK',
+      desc: '7 módulos de obra: Pintura, Cerámicos, Hormigón IDIEM 25 kg, Enfierradura SVG, Metalcon, Techos/Cubiertas y Conversor.',
+      badge: '7 en 1 · Offline',
       accent: '#38BDF8',
       src: '../apps/cubicacion/index.html',
       external: 'https://www.palmaestro.xyz/p/cubicacion.html',
       featured: true,
-      keywords: 'pintura litros galones tinetas ceramica porcelanato cajas adhesivo fragüe hormigon mortero cemento 25 kg idiem nch 170 radier fierro enfierradura estribos alambre metalcon tabique conversor pulgadas'
+      keywords: 'pintura litros galones tinetas ceramica porcelanato cajas adhesivo fragüe hormigon mortero cemento 25 kg idiem nch 170 radier fierro enfierradura estribos alambre metalcon tabique techo zinc 5v teja asfaltica policarbonato conversor pulgadas'
     },
     {
       id: 'descargador',
@@ -88,6 +88,30 @@
       keywords: 'madera melamina terciado osb yeso carton internit plancha cortes dimensionador barraca tapacanto muebletron'
     },
     {
+      id: 'tarifario',
+      cat: 'chasquilla',
+      name: 'Tarifario Maestro 2027',
+      desc: 'Precios reales por m² en Chile (Mano de Obra y Todo Costo), armador de presupuesto y planillas Excel con fórmulas gratis.',
+      badge: 'Excel Gratis',
+      accent: '#FFD000',
+      src: '../apps/tarifario/index.html',
+      external: 'https://www.palmaestro.xyz/p/tarifario.html',
+      featured: true,
+      keywords: 'tarifario precios cuanto cobrar m2 mano de obra presupuesto excel chile pintura ceramica tabique radier techumbre'
+    },
+    {
+      id: 'glosario',
+      cat: 'chasquilla',
+      name: 'Glosario y Fichas Chile',
+      desc: '24 fichas técnicas de materiales en Chile: cómo pedirlos en ferretería, formatos, normas NCh, precios ref. y tips de obra.',
+      badge: 'Offline OK',
+      accent: '#38BDF8',
+      src: '../apps/glosario/index.html',
+      external: 'https://www.palmaestro.xyz/p/glosario.html',
+      featured: false,
+      keywords: 'glosario fichas tecnicas materiales chile volcanita metalcon zinc cemento 25kg osb terciado tarugo adhesivo nch'
+    },
+    {
       id: 'excels',
       cat: 'chasquilla',
       name: 'Excels Útiles de Obra',
@@ -109,6 +133,8 @@
     'pal-cuadro': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="7" y="7" width="10" height="7" rx="1"/></svg>',
     'ya-nomah': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/></svg>',
     dimensionador: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21.3 8.7L8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/></svg>',
+    tarifario: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8"/><path d="M9.5 10.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1 1.5-2.5 1.8-2.5.7-2.5 1.8 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/></svg>',
+    glosario: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     excels: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>'
   };
 
