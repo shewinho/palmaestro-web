@@ -5,9 +5,22 @@
   <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <b:include data='blog' name='all-head-content'/>
-  <title><data:view.title.escaped/></title>
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      Pa´l Maestro Chile · Calculadoras de Construcción, Dimensionador, Tarifario 2027 y Herramientas Gratis
+    <b:else/>
+      <data:view.title.escaped/> · Pa´l Maestro Chile
+    </b:if>
+  </title>
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
   <b:if cond='data:view.isHomepage'>
-    <meta content='Herramientas gratuitas hechas en Chile para maestros creadores y maestros chasquilla: El Mesón Gráfico, Pa´l Sub, Pa´l Cuadro, Ya Nomáh, Dimensionador de Tablas, Excels de obra, ¿Cachai o no? y La Ferre de Julio.' name='description'/>
+    <meta content='Herramientas gratuitas hechas en Chile: Cubicación Maestra 7-en-1 (pintura, cerámicos, hormigón IDIEM 25 kg, fierro, Metalcon, techos), Dimensionador 2D, Tarifario 2027 con Excels, Glosario Chile, Pa´l Sub, El Mesón Gráfico y ¿Cachai o no?.' name='description'/>
+    <meta content='Pa´l Maestro Chile · Calculadoras de Obra y Herramientas Gratis' property='og:title'/>
+    <meta content='Calculadoras de obra chilenas (pintura, hormigón IDIEM 25 kg, Metalcon, techos, melamina 2D), Tarifario 2027 con Excels y herramientas gratis para creadores.' property='og:description'/>
+    <meta content='https://www.palmaestro.xyz/' property='og:url'/>
+  <b:else/>
+    <meta expr:content='data:view.title.escaped + &quot; · Pa´l Maestro Chile&quot;' property='og:title'/>
+    <meta expr:content='data:view.url.canonical' property='og:url'/>
   </b:if>
   <meta content='es_CL' property='og:locale'/>
   <meta content='Pa´l Maestro' property='og:site_name'/>
@@ -177,6 +190,29 @@
           {
             "@type": "ListItem",
             "position": 11,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Tarifario Maestro 2027 Chile",
+              "url": "https://www.palmaestro.xyz/p/tarifario.html",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "DefinedTermSet",
+              "name": "Glosario Técnico y Fichas de Materiales Chile",
+              "url": "https://www.palmaestro.xyz/p/glosario.html",
+              "inLanguage": "es-CL"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
             "item": {
               "@type": "WebApplication",
               "name": "App Pa´l Maestro (Celular)",
@@ -404,8 +440,9 @@
               <section class='pm-tool-group' id='chasquilla'>
                 <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Chasquilla</h3>
                 <ul class='pm-seo-fallback'>
-                  <li><a href='https://www.palmaestro.xyz/p/cubicacion.html'>Cubicación Maestra — Pintura, cerámicos/porcelanato y hormigón IDIEM (sacos 25 kg)</a></li>
-                  <li><a href='https://www.palmaestro.xyz/p/dimensionador.html'>Dimensionador de Tablas — Optimización de cortes en planchas 1,22×2,44 m</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/cubicacion.html'>Cubicación Maestra 7-en-1 — Pintura, cerámicos, hormigón IDIEM 25 kg, enfierradura SVG, Metalcon, techos y conversor</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/tarifario.html'>Tarifario Maestro 2027 — Precios m² en Chile (Mano de Obra y Todo Costo) con Excels descargables gratis</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/dimensionador.html'>Dimensionador Maestro 2D — Optimización de cortes en melamina 183×250 y terciado/OSB 122×244 con planos SVG</a></li>
                   <li><a href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html'>Excels Útiles — Planillas de cubicaciones, presupuestos y avances</a></li>
                 </ul>
               </section>
@@ -414,6 +451,7 @@
                 <ul class='pm-seo-fallback'>
                   <li><a href='https://www.palmaestro.xyz/p/cachaiono.html'>¿Cachai o no? — Juego diario de normativa chilena, ferretería y obra</a></li>
                   <li><a href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html'>La Ferre de Julio — Recomendaciones de herramientas y ferretería</a></li>
+                  <li><a href='https://www.palmaestro.xyz/p/glosario.html'>Glosario y Fichas Chile — 24 fichas técnicas de materiales, normas NCh y precios referenciales</a></li>
                   <li><a href='/#blog'>Artículos y Guías — Lecturas técnicas de construcción y taller</a></li>
                   <li><a href='https://shewinho.github.io/palmaestro-web/app/'>App Pa´l Maestro (Celular) — Instala gratis con modo sin señal en obra</a></li>
                 </ul>
