@@ -234,7 +234,7 @@
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9992214889101486'/>
 
   <!-- Estética compartida desde tu repositorio GitHub (shewinho/palmaestro-web) -->
-  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css' rel='stylesheet'/>
+  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261214' rel='stylesheet'/>
 
   <!-- Skin mínimo requerido por Blogger -->
   <b:skin><![CDATA[
@@ -712,8 +712,8 @@
   </nav>
 
   <!-- Scripts compartidos desde tu repositorio GitHub -->
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js?v=20261214'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261214'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js?v=20261214'/>
 </body>
 </html>

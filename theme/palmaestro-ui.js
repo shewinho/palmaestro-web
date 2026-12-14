@@ -652,18 +652,19 @@
   async function initNativeIgFeed(cfg) {
     let host = document.getElementById('pm-ig-feed-native');
     if (!host) {
-      const legacy = document.querySelector('.commonninja_component, [class*="commonninja"]');
-      let sec = legacy ? legacy.closest('section') : null;
-      if (!sec) {
-        const heads = Array.from(document.querySelectorAll('section h2'));
+      const legacyAll = Array.from(document.querySelectorAll('.commonninja_component, [class*="commonninja"]'));
+      const visibleLegacy = legacyAll.find((el) => el.closest('.pm-widget-box, section, .pm-card')) || legacyAll[legacyAll.length - 1];
+      let container = visibleLegacy ? (visibleLegacy.closest('.pm-widget-box, section, .pm-card') || visibleLegacy.parentNode) : null;
+      if (!container) {
+        const heads = Array.from(document.querySelectorAll('h2, h3'));
         const igHead = heads.find((h) => /@pal_maestro/i.test(h.textContent || ''));
-        if (igHead) sec = igHead.closest('section');
+        if (igHead) container = igHead.parentNode;
       }
-      if (sec) {
+      if (container) {
         host = document.createElement('div');
         host.id = 'pm-ig-feed-native';
-        sec.appendChild(host);
-        sec.querySelectorAll('.commonninja_component, [class*="commonninja"]').forEach((el) => {
+        container.appendChild(host);
+        container.querySelectorAll('.commonninja_component, [class*="commonninja"]').forEach((el) => {
           el.style.setProperty('display', 'none', 'important');
         });
       }
