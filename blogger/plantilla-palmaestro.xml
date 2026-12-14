@@ -107,6 +107,32 @@
             "position": 5,
             "item": {
               "@type": "WebApplication",
+              "name": "Descargador de Videos",
+              "url": "https://www.palmaestro.xyz/p/descargar-videos-gratis.html",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Cubicación Maestra",
+              "url": "https://www.palmaestro.xyz/p/cubicacion.html",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "WebApplication",
               "name": "Dimensionador de Tablas",
               "url": "https://www.palmaestro.xyz/p/dimensionador.html",
               "applicationCategory": "UtilitiesApplication",
@@ -117,7 +143,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 8,
             "item": {
               "@type": "WebApplication",
               "name": "¿Cachai o no?",
@@ -130,7 +156,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 9,
             "item": {
               "@type": "WebPage",
               "name": "La Ferre de Julio",
@@ -140,12 +166,25 @@
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 10,
             "item": {
               "@type": "WebPage",
               "name": "Excels Útiles de Obra",
               "url": "https://www.palmaestro.xyz/p/utilidades-pamaestro.html",
               "inLanguage": "es-CL"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "WebApplication",
+              "name": "App Pa´l Maestro (Celular)",
+              "url": "https://shewinho.github.io/palmaestro-web/app/",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Android, iOS, Web",
+              "inLanguage": "es-CL",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
             }
           }
         ]
@@ -223,7 +262,7 @@
       <nav aria-label='Menú principal' class='pm-nav' id='pm-main-nav'>
         <!-- SUBMENÚ 1: HERRAMIENTAS PARA MAESTROS CREADORES -->
         <div class='pm-dropdown' data-cat='creadores'>
-          <button aria-expanded='false' aria-haspopup='true' class='pat-trigger pm-btn pm-dd-trigger' style='background:#FF5A1F; color:#FFFFFF;' type='button'>
+          <button aria-expanded='false' aria-haspopup='true' class='pat-trigger pm-btn pm-dd-trigger' style='background:#C92325; color:#FFFFFF;' type='button'>
             <svg class='ico-svg' fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='15'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>
             <span>Maestros Creadores</span>
             <svg class='pm-dd-caret' fill='none' height='13' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' viewBox='0 0 24 24' width='13'><polyline points='6 9 12 15 18 9'/></svg>
@@ -235,7 +274,7 @@
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/pal-sub.html' role='menuitem'><strong>Pa´l Sub</strong><span>Subtítulos palabra por palabra y overlay sin marca</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/pal-cuadro.html' role='menuitem'><strong>Pa´l Cuadro</strong><span>Pósters 300 DPI, placas y llaveros con QR</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/ya-nomah.html' role='menuitem'><strong>Ya Nomáh</strong><span>Conversor universal PDF, OCR, fotos, audio y ZIP</span></a></li>
-              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/descargar-videos-gratis.html' role='menuitem'><strong>Descargador de Videos</strong><span>Respaldo MP4 y audio para ver sin señal</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/descargar-videos-gratis.html' role='menuitem'><strong>Descargador de Videos</strong><span>YouTube, TikTok, IG, X · MP4 / MP3 / WAV sin anuncios</span></a></li>
             </ul>
             <a class='pm-submenu-all' href='/#creadores'>Ver sección Creadores →</a>
           </div>
@@ -251,6 +290,7 @@
           <div class='pm-submenu' role='menu'>
             <div class='pm-submenu-head'>Herramientas para Maestros Chasquilla</div>
             <ul>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cubicacion.html' role='menuitem'><strong>Cubicación Maestra</strong><span>Pintura, cerámicos/porcelanato y hormigón IDIEM 25 kg</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/dimensionador.html' role='menuitem'><strong>Dimensionador de Tablas</strong><span>Optimiza cortes en planchas de 1,22×2,44 m</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html' role='menuitem'><strong>Excels Útiles</strong><span>Planillas de cubicaciones, costos y obra</span></a></li>
             </ul>
@@ -271,6 +311,7 @@
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cachaiono.html' role='menuitem'><strong>¿Cachai o no? · Pregunta del Día</strong><span>Quiz diario de normativa, ferretería y obra</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html' role='menuitem'><strong>La Ferre de Julio</strong><span>Recomendados de ferretería por palabra clave</span></a></li>
               <li><a href='/#blog' role='menuitem'><strong>Artículos y Guías</strong><span>Lecturas técnicas y apuntes del taller</span></a></li>
+              <li><a class='pm-tool-link' href='https://shewinho.github.io/palmaestro-web/app/' role='menuitem'><strong>App Pa´l Maestro (Celular)</strong><span>Instala gratis en Android, iPhone y PC con modo sin señal</span></a></li>
             </ul>
             <a class='pm-submenu-all' href='/#datazos'>Ver sección Datazos →</a>
           </div>
@@ -278,7 +319,7 @@
 
         <form class='pm-search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
           <label class='pm-sr-only' for='pm-search-input'>Buscar en Pa´l Maestro</label>
-          <input id='pm-search-input' name='q' placeholder='Buscar herramienta o dato...' type='text'/>
+          <input id='pm-search-input' name='q' placeholder='Buscar herramienta...' type='text'/>
           <button aria-label='Buscar' type='submit'>
             <svg fill='none' height='15' stroke='#1F2536' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' viewBox='0 0 24 24' width='15'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>
           </button>
@@ -363,6 +404,7 @@
               <section class='pm-tool-group' id='chasquilla'>
                 <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Chasquilla</h3>
                 <ul class='pm-seo-fallback'>
+                  <li><a href='https://www.palmaestro.xyz/p/cubicacion.html'>Cubicación Maestra — Pintura, cerámicos/porcelanato y hormigón IDIEM (sacos 25 kg)</a></li>
                   <li><a href='https://www.palmaestro.xyz/p/dimensionador.html'>Dimensionador de Tablas — Optimización de cortes en planchas 1,22×2,44 m</a></li>
                   <li><a href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html'>Excels Útiles — Planillas de cubicaciones, presupuestos y avances</a></li>
                 </ul>
@@ -373,6 +415,7 @@
                   <li><a href='https://www.palmaestro.xyz/p/cachaiono.html'>¿Cachai o no? — Juego diario de normativa chilena, ferretería y obra</a></li>
                   <li><a href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html'>La Ferre de Julio — Recomendaciones de herramientas y ferretería</a></li>
                   <li><a href='/#blog'>Artículos y Guías — Lecturas técnicas de construcción y taller</a></li>
+                  <li><a href='https://shewinho.github.io/palmaestro-web/app/'>App Pa´l Maestro (Celular) — Instala gratis con modo sin señal en obra</a></li>
                 </ul>
               </section>
             </div>
@@ -380,7 +423,7 @@
 
           <div class='pm-card pm-led-card' id='stickers'>
             <div>
-              <div class='pm-tech-italic' style='text-transform:uppercase; font-size:10.5px;'>Mates servidos en el mesón</div>
+              <div class='pm-tech-italic' style='text-transform:uppercase; font-size:12px;'>Mates servidos en el mesón</div>
               <div style='display:flex; align-items:center; gap:9px; margin-top:5px;'>
                 <div class='pm-led-screen' id='pm-led-counter'>004821</div>
                 <button class='pm-btn' id='pm-btn-mate' style='background:#8D4B26; color:#FFFFFF; padding:6px 12px; font-size:12px;' type='button'>
@@ -570,7 +613,7 @@
                       <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 120, &quot;1:1&quot;)' loading='lazy'/>
                     </b:if>
                     <div>
-                      <a class='pm-title-xl' expr:href='data:post.href' style='font-size:15px; display:block;'><data:post.title/></a>
+                      <a class='pm-title-xl' expr:href='data:post.url' style='font-size:15px; display:block;'><data:post.title/></a>
                       <span class='pm-tech-italic'>Destacado del año</span>
                     </div>
                   </li>
@@ -627,7 +670,7 @@
     </a>
     <a href='https://www.palmaestro.xyz/p/cachaiono.html' style='color:#1C2754;'>
       <svg fill='none' height='19' stroke='currentColor' stroke-width='2.3' viewBox='0 0 24 24' width='19'><circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/><line x1='12' x2='12.01' y1='17' y2='17'/></svg>
-      Día #1
+      ¿Cachai?
     </a>
   </nav>
 

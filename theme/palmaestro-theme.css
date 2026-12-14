@@ -398,8 +398,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background-size: 28px 28px;
 }
 .pat-blue-soft {
-  background-color: #E0F7FF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 14H28M14 0V28' stroke='%2338BDF8' stroke-width='1.2' stroke-opacity='0.28'/%3E%3C/svg%3E");
+  background-color: #F2FAFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 14H28M14 0V28' stroke='%2338BDF8' stroke-width='1' stroke-opacity='0.14'/%3E%3C/svg%3E");
   background-size: 28px 28px;
 }
 .pat-orange {
@@ -408,8 +408,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background-size: 24px 24px;
 }
 .pat-orange-soft {
-  background-color: #FFF0E6;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M-6 24L18 0M6 24L30 0' stroke='%23FF5A1F' stroke-width='2.2' stroke-opacity='0.14'/%3E%3C/svg%3E");
+  background-color: #FFF7F2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M-6 24L18 0M6 24L30 0' stroke='%23FF5A1F' stroke-width='1.5' stroke-opacity='0.08'/%3E%3C/svg%3E");
   background-size: 24px 24px;
 }
 .pat-green {
@@ -418,13 +418,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background-size: 28px 28px;
 }
 .pat-green-soft {
-  background-color: #ECFDF3;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='7' cy='7' r='2' fill='%2322C55E' fill-opacity='0.22'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%2322C55E' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-color: #F4FDF7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='7' cy='7' r='1.6' fill='%2322C55E' fill-opacity='0.13'/%3E%3Ccircle cx='21' cy='21' r='1.6' fill='%2322C55E' fill-opacity='0.13'/%3E%3C/svg%3E");
   background-size: 28px 28px;
 }
 .pat-yellow-soft {
-  background-color: #FFF3B0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 9V19M9 14H19' stroke='%238D4B26' stroke-width='1.8' stroke-opacity='0.16' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-color: #FFFBEB;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10V18M10 14H18' stroke='%238D4B26' stroke-width='1.3' stroke-opacity='0.10' stroke-linecap='round'/%3E%3C/svg%3E");
   background-size: 28px 28px;
 }
 .pat-ig {
@@ -660,7 +660,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 6px 10px;
   font-family: var(--pm-font);
   font-size: 12.5px;
-  width: 155px;
+  width: 184px;
   outline: none;
   color: var(--pm-ink);
 }
@@ -674,10 +674,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
 }
 
-/* 10B. SPOTLIGHT PORTADA: ¿CACHAI O NO? · PREGUNTA DEL DÍA #001 */
+/* 10B. SPOTLIGHT PORTADA: ¿CACHAI O NO? · PREGUNTA DEL DÍA */
 .pm-daily-spotlight {
-  padding: 22px 24px;
-  margin-bottom: 24px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
   background-color: #FFFDF8;
   background-image:
     linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
@@ -842,13 +842,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: 0.08em;
 }
 
-/* 11. HUB BENTO (PORTADA) Y CAJA DE HERRAMIENTAS POR CATEGORÍAS */
+/* 11. HUB BENTO (PORTADA) — CAJA DE HERRAMIENTAS ANCHO COMPLETO (3 COL.) + FRANJA COMUNIDAD SIN HUECOS */
 .pm-bento {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 .pm-toolbox-card { padding: 22px; }
 .pm-toolbox-head {
@@ -939,7 +939,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .pm-tools-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .pm-tool-tile {
@@ -1002,8 +1002,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   gap: 5px;
 }
 
-/* Columna derecha del Bento: Spotify + Personaje Mate + IG + Recomendados */
-.pm-side-stack { display: flex; flex-direction: column; gap: 18px; }
+/* Franja inferior del Bento: Spotify + Personaje Mate/IG + Nota del mesón (3 columnas balanceadas en PC) */
+.pm-side-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.05fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.pm-led-card .pm-tech-italic { font-size: 12px !important; }
 
 .pm-radio-card {
   background: #1F2536;
@@ -1183,9 +1189,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin: 0 auto;
   padding: 28px 30px;
 }
+/* Unslop Pass 1, 7 y 9: páginas de herramientas (/p/...) limpias, sin marquesina que distraiga y sin solapar la barra móvil */
+body.pm-page-view .pm-marquee-bar {
+  display: none !important;
+}
+body.pm-page-view .pm-shell {
+  padding-top: 12px;
+}
 .pm-page-view .pm-article-wrap {
   max-width: 100%;
-  padding: 22px 24px;
+  padding: 16px 18px;
+}
+.pm-page-view .pm-article-content {
+  margin-top: 10px;
+}
+.pm-article-content iframe {
+  position: relative;
+  z-index: 1;
 }
 .pm-article-content {
   font-family: var(--pm-font) !important;
@@ -1341,19 +1361,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   text-align: center;
 }
 
-/* Barra inferior móvil tipo App */
+/* Barra inferior móvil tipo App (siempre sobre iframes) */
 .pm-mobile-bar {
   display: none;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 999;
+  z-index: 9999 !important;
   background: #FFFFFF;
   border-top: var(--pm-border);
   padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
   justify-content: space-around;
   align-items: center;
+  isolation: isolate;
 }
 .pm-mobile-bar a, .pm-mobile-bar button {
   background: none;
@@ -1371,8 +1392,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* 15. RESPONSIVO CELULAR (1 COLUMNA AMPLIA Y LIMPIA) */
 @media (max-width: 960px) {
-  .pm-bento, .pm-posts-grid, .pm-extras-grid, .pm-daily-grid {
+  .pm-bento, .pm-posts-grid, .pm-extras-grid, .pm-daily-grid, .pm-side-stack {
     grid-template-columns: 1fr !important;
+  }
+  .pm-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pm-header-top {
     width: 100%;
@@ -1422,12 +1446,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 @media (max-width: 680px) {
-  .pm-shell { padding: 14px 14px 86px; }
+  .pm-shell { padding: 14px 12px 86px; }
+  body.pm-page-view .pm-shell { padding: 8px 6px 86px; }
+  body.pm-page-view .pm-article-wrap { padding: 10px 6px; border-width: 2px; border-radius: 12px; box-shadow: none; }
+  body.pm-page-view .pm-article-wrap h1 { font-size: 22px !important; margin: 4px 0 !important; }
   .pm-tools-grid, .pm-mini-pair, .pm-radio-body, .pm-daily-options {
     grid-template-columns: 1fr !important;
   }
-  .pm-daily-spotlight { padding: 18px 16px; }
-  .pm-article-wrap { padding: 18px 16px; }
+  .pm-daily-spotlight { padding: 16px 14px; }
+  .pm-article-wrap { padding: 16px 14px; }
   .pm-mobile-bar { display: flex !important; }
   #pm-toast { bottom: 78px; }
 }
@@ -1466,6 +1493,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   animation: pmGlide32 1.6s linear infinite, pmLineBoilHi 0.52s steps(1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  .pm-marquee-track,
+  .pat-trigger:hover,
+  .pat-trigger:hover *,
   .pm-boil-ready .pm-brand-badge,
   .pm-boil-ready .pm-ransom-wordmark,
   .pm-boil-ready .pm-zine-accent,

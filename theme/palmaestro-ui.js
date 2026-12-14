@@ -118,14 +118,27 @@
         id: 'descargador',
         category: 'creadores',
         title: 'Descargador de Videos',
-        tech: 'Respaldo rápido · MP4 / Audio · Sin publicidad',
-        description: 'Guarda tutoriales y referencias técnicas para verlos en terreno incluso cuando no hay señal.',
+        tech: 'YouTube · TikTok · IG · X · MP4 / MP3 / WAV · Sin publicidad',
+        description: 'Guarda videos, audios y referencias técnicas en múltiples formatos con motor verificable y sin popups.',
         url: 'https://www.palmaestro.xyz/p/descargar-videos-gratis.html',
-        badge: 'En taller',
-        badgeColor: '#FFD000',
+        badge: 'Gratis',
+        badgeColor: '#22C55E',
         badgeText: '#1F2536',
         theme: 'orange',
         icon: 'download'
+      },
+      {
+        id: 'cubicacion',
+        category: 'chasquilla',
+        title: 'Cubicación Maestra',
+        tech: 'Pintura (galones/tinetas) · Cerámicos/Porcelanato (cajas/adhesivo/fragüe) · Hormigón IDIEM 25 kg',
+        description: 'Calcula pintura, cajas de cerámica/porcelanato con adhesivo y fragüe, y dosifica hormigón/mortero en Modo Obra o Modo Técnico IDIEM.',
+        url: 'https://www.palmaestro.xyz/p/cubicacion.html',
+        badge: 'Nuevo',
+        badgeColor: '#38BDF8',
+        badgeText: '#1F2536',
+        theme: 'yellow',
+        icon: 'chart'
       },
       {
         id: 'dimensionador',
@@ -191,6 +204,19 @@
         badgeText: '#1F2536',
         theme: 'blue',
         icon: 'book'
+      },
+      {
+        id: 'app-movil',
+        category: 'datazos',
+        title: 'App Pa´l Maestro (Celular)',
+        tech: 'Gratis · Android, iPhone y PC · Modo sin señal en obra',
+        description: 'Instala Pa´l Maestro en tu pantalla de inicio con Cubicación, ¿Cachai o no?, La Ferre y todas las herramientas.',
+        url: 'https://shewinho.github.io/palmaestro-web/app/',
+        badge: 'Instalar App',
+        badgeColor: '#22C55E',
+        badgeText: '#1F2536',
+        theme: 'yellow',
+        icon: 'download'
       }
     ],
     stickers: [
@@ -219,8 +245,8 @@
   };
 
   const CACHAI_CAT_META = {
-    ferreteria: { nombre: 'Ferretería', bg: '#FF5A1F', fg: '#FFFFFF', invitado: 'julio' },
-    mitos: { nombre: 'Mitos', bg: '#EC4899', fg: '#FFFFFF', invitado: null },
+    ferreteria: { nombre: 'Ferretería', bg: '#C92325', fg: '#FFFFFF', invitado: 'julio' },
+    mitos: { nombre: 'Mitos', bg: '#1C2754', fg: '#FFD000', invitado: null },
     normativa: { nombre: 'Normativa', bg: '#FFD000', fg: '#1F2536', invitado: null },
     diagnostico: { nombre: 'Mi muro', bg: '#38BDF8', fg: '#1F2536', invitado: null },
     que_compro: { nombre: '¿Qué compro?', bg: '#22C55E', fg: '#1F2536', invitado: 'julio' },
@@ -231,6 +257,11 @@
     ruler: `<svg class="ico-svg ico-ruler" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>`,
     download: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="ico-dl-arrow"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></svg>`,
     chart: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line class="ico-bar-1" x1="8" y1="17" x2="8" y2="11"/><line class="ico-bar-2" x1="12" y1="17" x2="12" y2="7"/><line class="ico-bar-3" x1="16" y1="17" x2="16" y2="13"/></svg>`,
+    cube: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+    money: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M12 8v8"/><path d="M9.5 10.5c0-1.1 1.1-1.7 2.5-1.7s2.5.6 2.5 1.7-1 1.4-2.5 1.7-2.5.6-2.5 1.7 1.1 1.7 2.5 1.7 2.5-.6 2.5-1.7"/></svg>`,
+    sheet: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>`,
+    news: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8"/><path d="M10 10h8"/><path d="M10 14h5"/></svg>`,
+    phone: `<svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
     wrench: `<svg class="ico-svg ico-wrench" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
     flame: `<svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4 4 8a4 4 0 1 1-8 0c0-2 1-4 4-8Z"/></svg>`,
     tag: `<svg class="ico-svg ico-tag" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".7" fill="currentColor"/></svg>`,
@@ -245,7 +276,7 @@
 
   const THEME_STYLES = {
     blue: { pat: 'pat-blue-soft', icoBg: '#38BDF8', icoColor: '#1F2536' },
-    orange: { pat: 'pat-orange-soft', icoBg: '#FF5A1F', icoColor: '#FFFFFF' },
+    orange: { pat: 'pat-orange-soft', icoBg: '#FF5A1F', icoColor: '#1F2536' },
     green: { pat: 'pat-green-soft', icoBg: '#22C55E', icoColor: '#1F2536' },
     yellow: { pat: 'pat-yellow-soft', icoBg: '#FFD000', icoColor: '#1F2536' }
   };
@@ -289,10 +320,14 @@
   }
   window.pmShowToast = showToast;
 
-  function renderMarquee(items) {
+  function renderMarquee(items, dayNum) {
     const track = document.getElementById('pm-marquee-track');
     if (!track || !Array.isArray(items) || !items.length) return;
-    const html = items.map((t) => `<span>• ${escapeHtml(t)}</span>`).join('');
+    const dayStr = '#' + String(dayNum || 1).padStart(3, '0');
+    const html = items.map((t) => {
+      const clean = String(t || '').replace(/#001\b/g, dayStr);
+      return `<span>• ${escapeHtml(clean)}</span>`;
+    }).join('');
     track.innerHTML = html + html;
   }
 
@@ -347,7 +382,7 @@
       }
 
       const defs = [
-        { id: 'creadores', label: 'Maestros Creadores', head: 'Herramientas para Maestros Creadores', bg: '#FF5A1F', fg: '#FFFFFF', ico: ICONS.layers, all: '/#creadores', allTxt: 'Ver sección Creadores →' },
+        { id: 'creadores', label: 'Maestros Creadores', head: 'Herramientas para Maestros Creadores', bg: '#C92325', fg: '#FFFFFF', ico: ICONS.layers, all: '/#creadores', allTxt: 'Ver sección Creadores →' },
         { id: 'chasquilla', label: 'Maestros Chasquilla', head: 'Herramientas para Maestros Chasquilla', bg: '#38BDF8', fg: '#1F2536', ico: ICONS.wrench, all: '/#chasquilla', allTxt: 'Ver sección Chasquilla →' },
         { id: 'datazos', label: 'Datazos Maestros', head: 'Datazos Maestros', bg: '#FFD000', fg: '#1F2536', ico: ICONS.wheel, all: '/#datazos', allTxt: 'Ver sección Datazos →' }
       ];
@@ -942,7 +977,7 @@
       if (txt === 'Caja de Herramientas') {
         h.innerHTML = 'Caja de <span class="pm-zine-accent">Herramientas</span>';
       } else if (txt === 'Pa´ leer e indagar') {
-        h.innerHTML = 'Pa´ leer e <span class="pm-zine-accent pink">indagar</span>';
+        h.innerHTML = 'Pa´ leer e <span class="pm-zine-accent navy">indagar</span>';
       } else if (txt === 'Lo más mejor') {
         h.innerHTML = 'Lo más <span class="pm-zine-accent navy">mejor</span>';
       } else if (txt === 'Temas del mesón') {
@@ -987,9 +1022,25 @@
       // Usa FALLBACK_CONFIG si está sin red o en vista previa local
     }
 
+    const liveDayNum = calcDailyDayNumber(cfg.campaignStartDate || '2026-12-01', 120);
     upgradeLegacyBloggerMarkup(cfg);
+    // Unslop Pass 2 & 4 en vivo: contraste WCAG AA en botón Creadores, placeholder completo y día real en barra móvil
+    document.querySelectorAll('.pm-dropdown[data-cat="creadores"] .pm-dd-trigger').forEach((btn) => {
+      btn.style.background = '#C92325';
+      btn.style.color = '#FFFFFF';
+    });
+    const searchInput = document.getElementById('pm-search-input');
+    if (searchInput) searchInput.placeholder = 'Buscar herramienta...';
+    document.querySelectorAll('.pm-mobile-bar a').forEach((a) => {
+      a.childNodes.forEach((n) => {
+        if (n.nodeType === 3 && /D[íi]a\s*#?1\b/i.test(n.textContent)) {
+          n.textContent = ` Día #${liveDayNum}`;
+        }
+      });
+    });
+
     initDropdownMenus(cfg);
-    renderMarquee(cfg.marqueeItems);
+    renderMarquee(cfg.marqueeItems, liveDayNum);
     renderTools(cfg.tools, cfg.categories, 'all');
     wireCategoryTabs(cfg.tools, cfg.categories);
     renderStickers(cfg.stickers);
