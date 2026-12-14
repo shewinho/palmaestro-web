@@ -851,6 +851,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: start;
   margin-bottom: 30px;
 }
+.pm-bento > *,
+.pm-toolbox-card,
+.pm-tools-groups,
+#pm-tools-slot {
+  min-width: 0;
+  max-width: 100%;
+}
 .pm-toolbox-card { padding: 24px; }
 .pm-toolbox-head {
   display: flex;
@@ -1143,6 +1150,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .pm-wii-deck {
   display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -1271,7 +1281,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .pm-wii-card:hover .pm-wii-cta { color: #C92325; }
 
-/* 11C. FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (REEMPLAZA COMMONNINJA) */
+/* 11C. FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (OCULTA COMMONNINJA EN INGLÉS) */
+.commonninja_component,
+[class*="commonninja"] {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+#pm-ig-feed-native {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
 .pm-ig-native-head {
   display: flex;
   flex-wrap: wrap;
@@ -1298,6 +1319,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .pm-ig-deck {
   display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;

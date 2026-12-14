@@ -83,7 +83,7 @@
       }
       if (cfgRes && cfgRes.ok) {
         const cfg = await cfgRes.json();
-        if (cfg && cfg.publicApiUrl) publicApiUrl = cfg.publicApiUrl;
+        if (cfg && cfg.publicApiReady && cfg.publicApiUrl) publicApiUrl = cfg.publicApiUrl;
       }
     } catch (_) {}
 

@@ -650,20 +650,29 @@
 
   /* ==================== FEED PROPIO DE INSTAGRAM @PAL_MAESTRO (REEMPLAZA COMMONNINJA) ==================== */
   async function initNativeIgFeed(cfg) {
-    const legacy = document.querySelector('.commonninja_component');
     let host = document.getElementById('pm-ig-feed-native');
-    if (!host && legacy) {
-      host = document.createElement('div');
-      host.id = 'pm-ig-feed-native';
-      legacy.parentNode.insertBefore(host, legacy);
-      legacy.style.display = 'none';
-      legacy.setAttribute('aria-hidden', 'true');
+    if (!host) {
+      const legacy = document.querySelector('.commonninja_component, [class*="commonninja"]');
+      let sec = legacy ? legacy.closest('section') : null;
+      if (!sec) {
+        const heads = Array.from(document.querySelectorAll('section h2'));
+        const igHead = heads.find((h) => /@pal_maestro/i.test(h.textContent || ''));
+        if (igHead) sec = igHead.closest('section');
+      }
+      if (sec) {
+        host = document.createElement('div');
+        host.id = 'pm-ig-feed-native';
+        sec.appendChild(host);
+        sec.querySelectorAll('.commonninja_component, [class*="commonninja"]').forEach((el) => {
+          el.style.setProperty('display', 'none', 'important');
+        });
+      }
     }
     if (!host) return;
 
     const igUrl = (cfg && cfg.instagramUrl) || 'https://www.instagram.com/pal_maestro/';
     const ttUrl = (cfg && cfg.tiktokUrl) || 'https://www.tiktok.com/@pal_maestro';
-    const apiUrl = (cfg && cfg.publicApiUrl) || '';
+    const apiUrl = (cfg && cfg.publicApiReady && cfg.publicApiUrl) ? cfg.publicApiUrl : '';
 
     function renderFeed(profile, items, isFallback) {
       const statsText = profile && profile.followers
