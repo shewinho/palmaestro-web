@@ -1024,10 +1024,21 @@
 
     const liveDayNum = calcDailyDayNumber(cfg.campaignStartDate || '2026-12-01', 120);
     upgradeLegacyBloggerMarkup(cfg);
-    // Unslop Pass 2 & 4 en vivo: contraste WCAG AA en botón Creadores, placeholder completo y día real en barra móvil
-    document.querySelectorAll('.pm-dropdown[data-cat="creadores"] .pm-dd-trigger').forEach((btn) => {
-      btn.style.background = '#C92325';
-      btn.style.color = '#FFFFFF';
+    // Unslop Pass 2 & 4 en vivo: nav sereno con punto de color por categoría, placeholder limpio y día real en barra móvil
+    const dotColors = { creadores: '#C92325', chasquilla: '#38BDF8', datazos: '#FFD000' };
+    document.querySelectorAll('.pm-dropdown').forEach((dd) => {
+      const btn = dd.querySelector('.pm-dd-trigger');
+      const cat = dd.dataset.cat;
+      if (!btn || !dotColors[cat]) return;
+      btn.style.background = '#FFFDF8';
+      btn.style.color = '#1F2536';
+      if (!btn.querySelector('.pm-dd-dot')) {
+        const dot = document.createElement('span');
+        dot.className = 'pm-dd-dot';
+        dot.style.background = dotColors[cat];
+        dot.setAttribute('aria-hidden', 'true');
+        btn.insertBefore(dot, btn.firstChild);
+      }
     });
     const searchInput = document.getElementById('pm-search-input');
     if (searchInput) searchInput.placeholder = 'Buscar herramienta...';

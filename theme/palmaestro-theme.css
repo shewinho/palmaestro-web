@@ -35,10 +35,11 @@
   --pm-mate: #8D4B26;
   --pm-pink: #EC4899;
 
-  --pm-radius: 18px;
+  --pm-radius: 16px;
   --pm-border: 2.5px solid var(--pm-ink);
-  --pm-shadow: 5px 5px 0 var(--pm-ink);
+  --pm-shadow: 4px 4px 0 var(--pm-ink);
   --pm-shadow-sm: 3px 3px 0 var(--pm-ink);
+  --pm-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --pm-font: 'Allo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -145,48 +146,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: var(--pm-radius);
   box-shadow: var(--pm-shadow);
   position: relative;
-  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
+  transition: transform 160ms var(--pm-ease), box-shadow 160ms var(--pm-ease), border-color 160ms var(--pm-ease);
 }
 .pm-card-hover:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--pm-ink);
+  box-shadow: 6px 6px 0 var(--pm-ink);
 }
 .pm-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   border: var(--pm-border);
   box-shadow: var(--pm-shadow-sm);
-  border-radius: 12px;
+  border-radius: 10px;
   font-family: var(--pm-font);
   font-weight: 800;
   font-variation-settings: "ROND" 90;
   cursor: pointer;
   color: var(--pm-ink);
   text-decoration: none;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 140ms var(--pm-ease), box-shadow 140ms var(--pm-ease), background-color 140ms var(--pm-ease);
 }
-.pm-btn:hover { transform: translate(-1.5px, -1.5px); box-shadow: 4.5px 4.5px 0 var(--pm-ink); }
-.pm-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pm-ink); }
+.pm-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pm-ink); }
+.pm-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--pm-ink); }
 
 .pm-badge {
-  display: inline-block;
-  font-size: 10.5px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
   font-weight: 800;
-  font-variation-settings: "ROND" 0;
-  padding: 3px 9px;
-  border-radius: 3px;
+  font-variation-settings: "ROND" 40;
+  padding: 3px 8px;
+  border-radius: 6px;
   border: 1.5px solid var(--pm-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  clip-path: polygon(2% 6%, 98% 0%, 99% 94%, 0% 100%);
-  transform: rotate(-1.6deg);
-  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1);
-}
-.pm-badge:hover,
-.pat-trigger:hover .pm-badge {
-  transform: rotate(2deg) scale(1.06);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  transition: background-color 140ms var(--pm-ease);
 }
 
 /* ==================== WORDMARK COLLAGE / RECORTE "pa'L maestRo" ==================== */
@@ -397,57 +394,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 28L28 0M-7 7L7 -7M21 35L35 21' stroke='%23E0F7FF' stroke-width='2' stroke-opacity='0.45'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%230284C7' fill-opacity='0.28'/%3E%3C/svg%3E");
   background-size: 28px 28px;
 }
-.pat-blue-soft {
-  background-color: #F2FAFF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 14H28M14 0V28' stroke='%2338BDF8' stroke-width='1' stroke-opacity='0.14'/%3E%3C/svg%3E");
-  background-size: 28px 28px;
+/* Unslop Pass 2 & 8: tarjetas limpias #FFFFFF sobre papel #FFF8EE; el color vive en íconos y acentos */
+.pat-blue-soft,
+.pat-orange-soft,
+.pat-green-soft,
+.pat-yellow-soft {
+  background-color: #FFFFFF;
+  background-image: none;
 }
+.pat-blue-soft:hover { background-color: #F4FBFF; }
+.pat-orange-soft:hover { background-color: #FFF7F2; }
+.pat-green-soft:hover { background-color: #F4FDF7; }
+.pat-yellow-soft:hover { background-color: #FFFDF0; }
+
 .pat-orange {
   background-color: #FF5A1F;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M-6 24L18 0M6 24L30 0M-18 24L6 0' stroke='%23FFD000' stroke-width='4' stroke-opacity='0.24'/%3E%3C/svg%3E");
-  background-size: 24px 24px;
-}
-.pat-orange-soft {
-  background-color: #FFF7F2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M-6 24L18 0M6 24L30 0' stroke='%23FF5A1F' stroke-width='1.5' stroke-opacity='0.08'/%3E%3C/svg%3E");
-  background-size: 24px 24px;
+  background-image: none;
 }
 .pat-green {
   background-color: #22C55E;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='7' cy='7' r='2.5' fill='%23DCFCE7' fill-opacity='0.42'/%3E%3Ccircle cx='21' cy='21' r='2.5' fill='%2314532D' fill-opacity='0.18'/%3E%3C/svg%3E");
-  background-size: 28px 28px;
-}
-.pat-green-soft {
-  background-color: #F4FDF7;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='7' cy='7' r='1.6' fill='%2322C55E' fill-opacity='0.13'/%3E%3Ccircle cx='21' cy='21' r='1.6' fill='%2322C55E' fill-opacity='0.13'/%3E%3C/svg%3E");
-  background-size: 28px 28px;
-}
-.pat-yellow-soft {
-  background-color: #FFFBEB;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10V18M10 14H18' stroke='%238D4B26' stroke-width='1.3' stroke-opacity='0.10' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 28px 28px;
+  background-image: none;
 }
 .pat-ig {
-  background-color: #EF3B39;
+  background-color: #1C2754;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 7L17.5 14.5L25 16L17.5 17.5L16 25L14.5 17.5L7 16L14.5 14.5Z' fill='%23FFFFFF' fill-opacity='0.22'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #F59E0B 0%, #EF3B39 50%, #EC4899 100%);
-  background-size: 32px 32px, 100% 100%;
+    linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
+/* Unslop Pass 9: sin fondos en movimiento continuo ni resortes exagerados */
 .pat-trigger:hover .pat-blue, .pat-trigger:hover.pat-blue,
 .pat-trigger:hover .pat-blue-soft, .pat-trigger:hover.pat-blue-soft,
 .pat-trigger:hover .pat-green, .pat-trigger:hover.pat-green,
 .pat-trigger:hover .pat-green-soft, .pat-trigger:hover.pat-green-soft,
-.pat-trigger:hover .pat-yellow-soft, .pat-trigger:hover.pat-yellow-soft {
-  animation: pmGlide28 1.5s linear infinite;
-}
+.pat-trigger:hover .pat-yellow-soft, .pat-trigger:hover.pat-yellow-soft,
 .pat-trigger:hover .pat-orange, .pat-trigger:hover.pat-orange,
-.pat-trigger:hover .pat-orange-soft, .pat-trigger:hover.pat-orange-soft {
-  animation: pmGlide24 1.1s linear infinite;
-}
+.pat-trigger:hover .pat-orange-soft, .pat-trigger:hover.pat-orange-soft,
 .pat-trigger:hover.pat-ig {
-  animation: pmGlide32 1.6s linear infinite;
+  animation: none;
 }
 
 /* 9. MICRO-ANIMACIONES DE ÍCONOS SVG (ESTILO LUCIDE ANIMATED) */
@@ -466,16 +451,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes pmSwingTag { 0%,100% { transform: rotate(0); } 35% { transform: rotate(14deg); } 70% { transform: rotate(-10deg); } }
 .pat-trigger:hover .ico-tag { transform-origin: top left; animation: pmSwingTag 0.75s ease-in-out infinite; }
 
-/* 10. CABECERA PRINCIPAL Y SUBMENÚS DE 3 CATEGORÍAS */
+/* 10. CABECERA PRINCIPAL Y SUBMENÚS QUIET CHROME (UNSLOP PASS 1, 2 y 6) */
 .pm-header {
-  padding: 14px 18px;
+  padding: 12px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 20px;
   z-index: 60;
+}
+.pm-dd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1.5px solid var(--pm-ink);
+  flex-shrink: 0;
+  display: inline-block;
+}
+.pm-nav .pm-dd-trigger {
+  background: #FFFDF8 !important;
+  color: var(--pm-ink) !important;
+}
+.pm-nav .pm-dd-trigger:hover,
+.pm-dropdown.is-open .pm-dd-trigger {
+  background: #FFF3B0 !important;
 }
 .pm-header-top {
   display: flex;
@@ -850,14 +851,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: start;
   margin-bottom: 30px;
 }
-.pm-toolbox-card { padding: 22px; }
+.pm-toolbox-card { padding: 24px; }
 .pm-toolbox-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 2px dashed rgba(31, 37, 54, 0.16);
 }
 .pm-cat-tabs {
@@ -940,54 +941,56 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .pm-tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .pm-tool-tile {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   padding: 16px;
   text-align: left;
   color: var(--pm-ink);
   min-width: 0;
   overflow: hidden;
+  border-radius: 14px;
 }
 .pm-tool-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .pm-tool-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   border: 2px solid var(--pm-ink);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.pm-tool-name { font-size: 20px; margin: 0; overflow-wrap: break-word; max-width: 100%; }
-.pm-tool-desc { font-size: 12.5px; font-weight: 500; color: #334155; margin: 0; line-height: 1.4; }
+.pm-tool-name { font-size: 19px; margin: 0; overflow-wrap: break-word; max-width: 100%; }
+.pm-tool-desc { font-size: 13px; font-weight: 500; color: #334155; margin: 0; line-height: 1.45; }
 
-/* Contador LED + Stickers */
+/* Contador LED + Stickers (sin glow neón) */
 .pm-led-card {
-  margin-top: 18px;
-  padding: 14px 18px;
+  margin-top: 20px;
+  padding: 16px 20px;
   background: #FFFDF8;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
 }
 .pm-led-screen {
-  background: #0F171A;
+  background: #1F2536;
   color: #4ADE80;
-  text-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+  text-shadow: none;
   font-family: ui-monospace, Consolas, monospace;
-  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
   font-size: 16px;
   font-weight: 800;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 8px;
   border: 2px solid var(--pm-ink);
 }
@@ -1074,16 +1077,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: #FFFFFF;
   border-radius: 16px;
   padding: 16px;
-  transform: rotate(-2deg);
+  border: var(--pm-border);
+  box-shadow: var(--pm-shadow);
+  transform: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
 }
 .pm-note-card {
-  background: #FEF08A;
-  padding: 15px 16px;
-  transform: rotate(0.8deg);
+  background: #FFF3B0;
+  padding: 16px;
+  transform: none;
 }
 
 /* 12. FEED DE ARTÍCULOS DE BLOGGER ("PA´ LEER E INDAGAR") */
@@ -1472,25 +1477,10 @@ body.pm-page-view .pm-shell {
   50%  { filter: url(#pm-boil-hi-2); }
   75%  { filter: url(#pm-boil-hi-3); }
 }
-.pm-boil-ready .pm-brand-badge,
-.pm-boil-ready .pm-ransom-wordmark,
-.pm-boil-ready .pm-zine-accent,
-.pm-boil-ready .pm-badge,
-.pm-boil-ready .pm-sticker,
-.pm-boil-ready .pm-washi,
-.pm-boil-ready .pm-tool-ico,
-.pm-boil-ready .pm-mascot-frame,
-.pm-boil-ready .pm-daily-host-card img,
-.pm-boil-ready .pm-boil {
+/* Unslop Pass 9: line boil solo bajo demanda (hover en marca), sin loop continuo en 40 elementos */
+.pm-boil-ready .pm-brand:hover .pm-brand-badge,
+.pm-boil-ready .pm-boil-hi:hover {
   animation: pmLineBoil 0.58s steps(1) infinite;
-  will-change: filter;
-}
-.pm-boil-ready .pm-btn:hover,
-.pm-boil-ready .pm-boil-hi {
-  animation: pmLineBoilHi 0.52s steps(1) infinite;
-}
-.pm-boil-ready .pat-trigger:hover.pat-ig {
-  animation: pmGlide32 1.6s linear infinite, pmLineBoilHi 0.52s steps(1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .pm-marquee-track,

@@ -25,7 +25,7 @@
   ],
   "quickNote": {
     "label": "Nota del mesón",
-    "text": "Hola maquinon@s: partimos la temporada de ¿Cachai o no? con pregunta nueva todos los días. Pasa, prueba las herramientas y si echas de menos alguna, escríbenos por @pal_maestro."
+    "text": "Todas las calculadoras de obra (Cubicación 7-en-1, Dimensionador 2D, Tarifario 2027 y Glosario Chile) funcionan gratis y sin señal desde la App Pa´l Maestro. Sugerencias en @pal_maestro."
   },
   "matesBaseCount": 4821,
   "categories": [
@@ -66,8 +66,8 @@
       "description": "Arma láminas tipo prensa, ventanas retro, stickers troquelados y recortes sin fondo directo en tu navegador.",
       "url": "https://www.palmaestro.xyz/p/meson-grafico.html",
       "badge": "Estudio",
-      "badgeColor": "#C92325",
-      "badgeText": "#FFFFFF",
+      "badgeColor": "#FFF8EE",
+      "badgeText": "#1F2536",
       "theme": "orange",
       "icon": "layers"
     },
@@ -79,8 +79,8 @@
       "description": "Subtitula tus Reels y TikToks sin marca de agua, ajusta la altura arrastrando y exporta listo para editar.",
       "url": "https://www.palmaestro.xyz/p/pal-sub.html",
       "badge": "Subtítulos",
-      "badgeColor": "#C92325",
-      "badgeText": "#FFFFFF",
+      "badgeColor": "#FFF3B0",
+      "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "subtitles"
     },
@@ -92,7 +92,7 @@
       "description": "Prepara cuadros y llaveros en 300 DPI de música, películas, series o regalos con foto propia y código QR.",
       "url": "https://www.palmaestro.xyz/p/pal-cuadro.html",
       "badge": "300 DPI",
-      "badgeColor": "#38BDF8",
+      "badgeColor": "#E0F7FF",
       "badgeText": "#1F2536",
       "theme": "blue",
       "icon": "frame"
@@ -104,8 +104,8 @@
       "tech": "Conversor universal · Taller PDF · OCR escaneos · Docs · Audio, Video y ZIP",
       "description": "Transforma fotos, PDFs, planillas, audio y video directo en tu equipo, sin subir tus archivos a la nube.",
       "url": "https://www.palmaestro.xyz/p/ya-nomah.html",
-      "badge": "Conversor",
-      "badgeColor": "#22C55E",
+      "badge": "Sin nube",
+      "badgeColor": "#ECFDF3",
       "badgeText": "#1F2536",
       "theme": "green",
       "icon": "convert"
@@ -117,8 +117,8 @@
       "tech": "YouTube · TikTok · IG · X · MP4 / MP3 / WAV · Sin publicidad",
       "description": "Guarda videos, audios y referencias técnicas en múltiples formatos con motor verificable y sin popups.",
       "url": "https://www.palmaestro.xyz/p/descargar-videos-gratis.html",
-      "badge": "Gratis",
-      "badgeColor": "#22C55E",
+      "badge": "Sin anuncios",
+      "badgeColor": "#ECFDF3",
       "badgeText": "#1F2536",
       "theme": "orange",
       "icon": "download"
@@ -131,7 +131,7 @@
       "description": "Calcula pintura, cerámicos, hormigón IDIEM, enfierradura con SVG, tabiques Metalcon, techos con traslapes y conversor.",
       "url": "https://www.palmaestro.xyz/p/cubicacion.html",
       "badge": "7 en 1",
-      "badgeColor": "#38BDF8",
+      "badgeColor": "#E0F7FF",
       "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "cube"
@@ -143,8 +143,8 @@
       "tech": "22 partidas Chile · Mano de Obra y Todo Costo · Excel .xls",
       "description": "Consulta valores reales por m² según zona y terminación, arma tu presupuesto en vivo y baja planillas con fórmulas.",
       "url": "https://www.palmaestro.xyz/p/tarifario.html",
-      "badge": "Excel Gratis",
-      "badgeColor": "#FFD000",
+      "badge": "Excel .xls",
+      "badgeColor": "#FFF3B0",
       "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "money"
@@ -156,8 +156,8 @@
       "tech": "Optimizador 2D · Melamina 183×250 · Terciado/OSB 122×244",
       "description": "Ordena tus cortes antes de ir a la barraca con planos SVG por plancha, porcentaje de merma y tapacanto en los 4 cantos.",
       "url": "https://www.palmaestro.xyz/p/dimensionador.html",
-      "badge": "Renovado",
-      "badgeColor": "#22C55E",
+      "badge": "Planos 2D",
+      "badgeColor": "#ECFDF3",
       "badgeText": "#1F2536",
       "theme": "blue",
       "icon": "ruler"
@@ -170,7 +170,7 @@
       "description": "Planillas probadas en terreno para ordenar materiales, costos, rendimientos y avances de proyecto.",
       "url": "https://www.palmaestro.xyz/p/utilidades-pamaestro.html",
       "badge": "Planillas",
-      "badgeColor": "#FFD000",
+      "badgeColor": "#FFF8EE",
       "badgeText": "#1F2536",
       "theme": "green",
       "icon": "sheet"
@@ -182,7 +182,7 @@
       "tech": "Pregunta diaria · Ruleta 6 categorías · 120 preguntas Chile",
       "description": "Pon a prueba tu oficio con normativa, ferretería y mitos de obra real, y comparte tu rango maestro.",
       "url": "https://www.palmaestro.xyz/p/cachaiono.html",
-      "badge": "Juego Diario",
+      "badge": "Juego diario",
       "badgeColor": "#C92325",
       "badgeText": "#FFFFFF",
       "theme": "yellow",
@@ -195,9 +195,9 @@
       "tech": "Catálogo curado · Fijaciones y hallazgos de ferretería",
       "description": "Las herramientas y accesorios que Julio recomienda de verdad, con búsqueda rápida por palabra clave.",
       "url": "https://www.palmaestro.xyz/p/la-ferre-de-julio.html",
-      "badge": "Recomendados",
-      "badgeColor": "#C92325",
-      "badgeText": "#FFFFFF",
+      "badge": "Catálogo",
+      "badgeColor": "#FFF8EE",
+      "badgeText": "#1F2536",
       "theme": "orange",
       "icon": "tag"
     },
@@ -208,8 +208,8 @@
       "tech": "24 fichas · Normas NCh · Precios ref. 2026–2027",
       "description": "Cómo pedir cada material en la ferretería, formatos comerciales y errores típicos que te ahorran plata.",
       "url": "https://www.palmaestro.xyz/p/glosario.html",
-      "badge": "Nuevo",
-      "badgeColor": "#22C55E",
+      "badge": "24 fichas",
+      "badgeColor": "#E0F7FF",
       "badgeText": "#1F2536",
       "theme": "blue",
       "icon": "book"
@@ -222,7 +222,7 @@
       "description": "Notas de obra, datos constructivos y guías prácticas para resolver dudas antes de comprar o construir.",
       "url": "https://www.palmaestro.xyz/#blog",
       "badge": "Lecturas",
-      "badgeColor": "#38BDF8",
+      "badgeColor": "#FFF8EE",
       "badgeText": "#1F2536",
       "theme": "blue",
       "icon": "news"
@@ -234,8 +234,8 @@
       "tech": "PWA Gratis · Android, iPhone y PC · Modo sin señal",
       "description": "Instala Pa´l Maestro en tu pantalla de inicio con Cubicación, Dimensionador, Tarifario y Glosario offline.",
       "url": "https://shewinho.github.io/palmaestro-web/app/",
-      "badge": "Instalar App",
-      "badgeColor": "#22C55E",
+      "badge": "PWA Offline",
+      "badgeColor": "#FFD000",
       "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "phone"
