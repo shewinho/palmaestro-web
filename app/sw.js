@@ -1,4 +1,4 @@
-const CACHE_NAME = 'palmaestro-pwa-v1';
+const CACHE_NAME = 'palmaestro-pwa-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -13,6 +13,9 @@ const PRECACHE_URLS = [
   '../apps/cubicacion/index.html',
   '../apps/cubicacion/styles.css',
   '../apps/cubicacion/app.js',
+  '../apps/dimensionador/index.html',
+  '../apps/dimensionador/styles.css',
+  '../apps/dimensionador/app.js',
   '../apps/cachai-o-no.html',
   '../apps/cachai-o-no-data/preguntas.json'
 ];

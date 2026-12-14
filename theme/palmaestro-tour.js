@@ -19,6 +19,11 @@
       { sel: '#tabBtnHormigon', title: 'Pasa a Hormigón IDIEM (NCh 170)', body: 'Haz clic en Hormigón para dosificar G15–G30 o morteros con sacos de 25 kg.', click: true },
       { sel: '[data-tour="concrete-mode"]', title: 'Modo Obra o Modo Técnico IDIEM', body: 'Alterna entre carretillas/baldes/receta por 1 saco (terreno) y tabla técnica kg/m³ con razón a/c.', click: false }
     ],
+    dimensionador: [
+      { sel: '[data-tour="board-cfg"]', title: 'Elige tu plancha y sierra', body: 'Selecciona Melamina 183×250, Terciado/OSB 122×244 o Yeso-Cartón 120×240, grosor de sierra y si quieres respetar veta.' },
+      { sel: '[data-tour="pieces-box"]', title: 'Agrega tus piezas y tapacantos', body: 'Ingresa largo, ancho, cantidad y marca los lados (L1, L2, A1, A2) que llevan tapacanto.' },
+      { sel: '[data-tour="cut-result"]', title: 'Planos SVG 2D y lista barraca', body: 'Obtén el plano visual de cada plancha, % de aprovechamiento, metros de tapacanto y copia la lista lista para la barraca.' }
+    ],
     descargador: [
       { sel: '[data-tour="url-box"]', title: 'Pega cualquier enlace público', body: 'Acepta TikTok, Instagram, YouTube, X, Facebook, Vimeo, Reddit, SoundCloud o archivos directos.' },
       { sel: '[data-tour="format-box"]', title: 'Elige Video o Solo Audio', body: 'Cambia en un toque entre Video (MP4/WebM) o Solo Audio (MP3, M4A, WAV, OGG).' },
@@ -28,8 +33,8 @@
     'pal-sub': [
       { sel: '.ps-header', title: 'Pa´l Sub: subtítulos sin marca de agua', body: 'Genera subtítulos palabra por palabra directo en tu navegador, ideal para Reels y TikToks.' },
       { sel: '#btnDemo, .ps-dropzone, input[type="file"]', title: 'Carga tu video o prueba la demo', body: 'Arrastra tu MP4/MOV vertical o toca Demo para probar los estilos tipográficos al instante.' },
-      { sel: '.ps-controls, .ps-styles, main', title: 'Ajusta estilo, color y altura', body: 'Arrastra los subtítulos directamente sobre el video y elige fuente, contorno y resaltado.' },
-      { sel: '#btnExport, .ps-export, footer', title: 'Exporta en MP4, Overlay, SRT o ASS', body: 'Descarga el video quemado o el overlay transparente listo para CapCut y Premiere.' }
+      { sel: '.ps-col-left .ps-card:nth-of-type(2), .ps-presets-bar, main', title: 'Ajusta estilo, color y altura', body: 'Arrastra los subtítulos directamente sobre el video y elige fuente, contorno y resaltado.' },
+      { sel: '.ps-card-export, #btnExpFull', title: 'Exporta en MP4, Overlay, SRT o ASS', body: 'Descarga el video quemado o el overlay transparente listo para CapCut y Premiere.' }
     ],
     'pal-cuadro': [
       { sel: '.ea-header', title: 'Pa´l Cuadro · 300 DPI para imprimir', body: 'Diseña pósters A5/A4/A3, placas reproductor y llaveros doble cara listos para imprenta.' },
@@ -48,9 +53,9 @@
       { sel: 'canvas, main, #root', title: 'Edita en vivo y exporta PNG', body: 'Personaliza colores, bordes y sombras estilo Pa´l Maestro y descarga tu pieza lista para redes.' }
     ],
     'cachai-o-no': [
-      { sel: 'header, .hero, h1', title: '¿Cachai o no? · Pregunta diaria', body: 'Cada día se desbloquea una pregunta real de normativa chilena, ferretería, mitos o errores en obra.' },
-      { sel: '#dailyCard, .daily-card, .card, main', title: 'Responde la Pregunta del Día', body: 'Marca tu alternativa para ver la explicación verificada y la norma chilena exacta.' },
-      { sel: '#wheelCanvas, canvas, .wheel-wrap, .tabs', title: 'Gira la ruleta y sube de rango', body: 'Practica en el modo Ruleta con las 6 categorías y comparte tu puntaje con otros maestros.' }
+      { sel: '.top-header, header, h1', title: '¿Cachai o no? · Pregunta diaria', body: 'Cada día se desbloquea una pregunta real de normativa chilena, ferretería, mitos o errores en obra.' },
+      { sel: '#dailyStage, .quiz-stage', title: 'Responde la Pregunta del Día', body: 'Marca tu alternativa para ver la explicación verificada y la norma chilena exacta.' },
+      { sel: '.nav-tabs, .wheel-wrap', title: 'Gira la ruleta y sube de rango', body: 'Practica en el modo Ruleta con las 6 categorías y comparte tu puntaje con otros maestros.' }
     ]
   };
 

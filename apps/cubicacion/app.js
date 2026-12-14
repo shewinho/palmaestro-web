@@ -549,15 +549,320 @@
     catch (_) { showToast('No se pudo copiar automáticamente'); }
   });
 
-  // Inicialización + lectura opcional de ?tab=ceramicos o ?tab=hormigon
+  // ==================== MÓDULO 4: ENFIERRADURA Y ALAMBRE N°18 (NCh 204 / NCh 430) ====================
+  const REBAR_KG_M = { 6: 0.222, 8: 0.395, 10: 0.617, 12: 0.888, 16: 1.578 };
+  let lastFierroSummary = '';
+
+  function renderRebarSectionSvg(bCm, hCm, coverCm, numBars, mainDia, stirDia) {
+    const svg = $('fSectionSvg');
+    if (!svg) return;
+    const maxDim = Math.max(bCm, hCm, 10);
+    const scale = 132 / maxDim;
+    const rw = bCm * scale;
+    const rh = hCm * scale;
+    const rx = (260 - rw) / 2;
+    const ry = (190 - rh) / 2;
+    const cpx = Math.max(8, Math.min(rw * 0.28, coverCm * scale));
+    const sx = rx + cpx, sy = ry + cpx, sw = Math.max(20, rw - cpx * 2), sh = Math.max(20, rh - cpx * 2);
+
+    const pts = [
+      [sx + 5, sy + 5], [sx + sw - 5, sy + 5],
+      [sx + 5, sy + sh - 5], [sx + sw - 5, sy + sh - 5]
+    ];
+    if (numBars >= 6) {
+      pts.push([sx + 5, sy + sh / 2], [sx + sw - 5, sy + sh / 2]);
+    }
+    if (numBars >= 8) {
+      pts.push([sx + sw / 2, sy + 5], [sx + sw / 2, sy + sh - 5]);
+    }
+
+    const barsSvg = pts.slice(0, numBars).map(([cx, cy]) =>
+      `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.8" fill="#C92325" stroke="#1F2536" stroke-width="1.5"/>`
+    ).join('');
+
+    svg.innerHTML = `
+      <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="3" fill="#CBD5E1" stroke="#1F2536" stroke-width="2.2"/>
+      <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" rx="5" fill="none" stroke="#1C2754" stroke-width="2.4"/>
+      <path d="M ${(sx + sw - 4).toFixed(1)} ${(sy + 4).toFixed(1)} l -10 10" stroke="#1C2754" stroke-width="2.2" stroke-linecap="round"/>
+      ${barsSvg}
+      <text x="130" y="${(ry - 7).toFixed(1)}" text-anchor="middle" fill="#1F2536" font-family="sans-serif" font-size="11" font-weight="900">b = ${bCm} cm · Recubr. ${coverCm} cm</text>
+      <text x="130" y="${(ry + rh + 16).toFixed(1)}" text-anchor="middle" fill="#1C2754" font-family="sans-serif" font-size="10.5" font-weight="800">${numBars}Ø${mainDia} + EØ${stirDia} (gancho 135°)</text>
+    `;
+  }
+
+  function calcFierro() {
+    const elemNames = { pilar: 'Pilar', cadena: 'Cadena / Viga', sobrecimiento: 'Sobrecimiento armado' };
+    const elem = elemNames[$('fElem').value] || 'Pilar';
+    const barLen = Number($('fBarLen').value) || 6;
+    const b = Math.max(10, Number($('fB').value) || 20);
+    const h = Math.max(10, Number($('fH').value) || 20);
+    const len = Math.max(0.3, Number($('fLen').value) || 2.5);
+    const qty = Math.max(1, Math.floor(Number($('fQty').value) || 1));
+    const numBars = Number($('fNumBars').value) || 4;
+    const mainDia = Number($('fMainDia').value) || 10;
+    const cover = Math.max(1.5, Number($('fCover').value) || 2.5);
+    const stirDia = Number($('fStirDia').value) || 6;
+    const stirSpCm = Math.max(5, Number($('fStirSp').value) || 15);
+    const extraEndCm = Math.max(0, Number($('fExtraEnd').value) || 0);
+
+    // 1. Barras longitudinales (incluye patas/empalmes en extremos + 5% despunte)
+    const singleBarLenM = len + (extraEndCm / 100);
+    const totalMainM = singleBarLenM * numBars * qty;
+    const mainTiras = Math.ceil((totalMainM * 1.05) / barLen);
+    const mainKg = totalMainM * (REBAR_KG_M[mainDia] || 0.617);
+
+    // 2. Estribos (núcleo interior + 2 ganchos sísmicos de 10 cm a 135°)
+    const coreB = Math.max(5, b - 2 * cover);
+    const coreH = Math.max(5, h - 2 * cover);
+    const hookCm = 20; // 2 ganchos sísmicos de 10 cm c/u
+    const stirDevCm = 2 * (coreB + coreH) + hookCm;
+    const stirDevM = stirDevCm / 100;
+    const stirsPerElem = Math.floor((len * 100) / stirSpCm) + 1;
+    const totalStirs = stirsPerElem * qty;
+    const totalStirM = totalStirs * stirDevM;
+    const stirTiras = Math.ceil((totalStirM * 1.08) / barLen);
+    const stirKg = totalStirM * (REBAR_KG_M[stirDia] || 0.222);
+
+    // 3. Alambre negro recocido N°18 (~14 g por amarra doble + 15% pérdida en obra)
+    const totalTies = totalStirs * numBars;
+    const wireKg = Math.max(0.5, (totalTies * 0.014) * 1.15);
+    const totalSteelKg = mainKg + stirKg;
+    const overlapCm = Math.round((40 * mainDia) / 10);
+
+    $('fOutMainLbl').textContent = `Ø${mainDia} (${barLen} m)`;
+    $('fOutStirLbl').textContent = `Ø${stirDia} (${barLen} m)`;
+    $('fOutMainTiras').textContent = `${fmtInt(mainTiras)} tiras`;
+    $('fOutStirTiras').textContent = `${fmtInt(stirTiras)} tiras`;
+    $('fOutWire').textContent = `${fmt(wireKg, 1)} kg`;
+
+    renderRebarSectionSvg(b, h, cover, numBars, mainDia, stirDia);
+
+    $('fExplainConfig').innerHTML = `
+      <strong>Qué estás configurando:</strong> ${qty} ${elem.toLowerCase()}(s) de <strong>${b} × ${h} cm</strong> y <strong>${fmt(len, 2)} m</strong> de largo, armado con <strong>${numBars} barras Ø${mainDia} mm</strong> y estribos <strong>Ø${stirDia} mm cada ${stirSpCm} cm</strong> (recubrimiento libre ${cover} cm). Longitud de traslape mínimo referencial (40·Ø): <strong>${overlapCm} cm</strong>.`;
+
+    $('fOutBreakdown').innerHTML = `
+      <strong>Materiales totales a comprar (tiras de ${barLen} m)</strong>
+      <ul class="cm-list">
+        <li><span>Fierro longitudinal Ø${mainDia} mm</span><b>${fmtInt(mainTiras)} tiras (${fmt(totalMainM, 1)} m · ${fmt(mainKg, 1)} kg)</b></li>
+        <li><span>Fierro estribos Ø${stirDia} mm</span><b>${fmtInt(stirTiras)} tiras (${fmtInt(totalStirs)} estribos · ${fmt(stirKg, 1)} kg)</b></li>
+        <li><span>Alambre negro recocido N°18</span><b>${fmt(wireKg, 1)} kg (${fmtInt(totalTies)} amarras dobles)</b></li>
+        <li><span>Peso total aproximado de acero</span><b>${fmt(totalSteelKg, 1)} kg</b></li>
+      </ul>`;
+
+    $('fOutExplainResult').innerHTML = `
+      <strong>Cómo se obtuvo este resultado (paso a paso):</strong>
+      <ul class="cm-list">
+        <li><span>Núcleo interior del estribo</span><b>${fmt(coreB, 1)} × ${fmt(coreH, 1)} cm (descontando 2×${cover} cm)</b></li>
+        <li><span>Desarrollo de 1 estribo (+2 ganchos 135°)</span><b>${fmt(stirDevCm, 0)} cm (${fmt(stirDevM, 2)} m)</b></li>
+        <li><span>Estribos por elemento</span><b>${stirsPerElem} u. (cada ${stirSpCm} cm en ${fmt(len, 2)} m)</b></li>
+        <li><span>Largo por barra principal (+patas/empalme)</span><b>${fmt(singleBarLenM, 2)} m × ${numBars} barras × ${qty} u.</b></li>
+      </ul>`;
+
+    lastFierroSummary = [
+      `CUBICACIÓN ENFIERRADURA · Pa´l Maestro`,
+      `Elemento: ${qty}x ${elem} (${b}×${h} cm, largo ${fmt(len, 2)} m)`,
+      `Configuración: ${numBars}Ø${mainDia} + Estribos Ø${stirDia}@${stirSpCm} cm (recubrimiento ${cover} cm)`,
+      `Fierro Ø${mainDia} mm: ${fmtInt(mainTiras)} tiras de ${barLen} m (${fmt(mainKg, 1)} kg)`,
+      `Fierro Ø${stirDia} mm (estribos): ${fmtInt(stirTiras)} tiras de ${barLen} m (${fmtInt(totalStirs)} estribos de ${fmt(stirDevCm, 0)} cm)`,
+      `Alambre recocido N°18: ${fmt(wireKg, 1)} kg (${fmtInt(totalTies)} amarras)`,
+      `Calculado en palmaestro.xyz/p/cubicacion.html?tab=fierro`
+    ].join('\n');
+    postHeight();
+  }
+
+  ['fElem', 'fBarLen', 'fB', 'fH', 'fLen', 'fQty', 'fNumBars', 'fMainDia', 'fCover', 'fStirDia', 'fStirSp', 'fExtraEnd'].forEach((id) => {
+    $(id).addEventListener('input', calcFierro);
+    $(id).addEventListener('change', calcFierro);
+  });
+  $('btnCopyFierro').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(lastFierroSummary); showToast('Cubicación de enfierradura copiada para WhatsApp'); }
+    catch (_) { showToast('No se pudo copiar automáticamente'); }
+  });
+
+  // ==================== MÓDULO 5: TABIQUERÍA METALCON ====================
+  let lastMetalconSummary = '';
+  const BOARD_NAMES = {
+    ST: 'Yeso-Cartón ST (gris estándar)',
+    RH: 'Yeso-Cartón RH (verde · húmedo)',
+    RF: 'Yeso-Cartón RF (rojo · cortafuego)',
+    FC: 'Fibrocemento / Internit'
+  };
+
+  function calcMetalcon() {
+    const l = Math.max(0.5, Number($('mL').value) || 4.2);
+    const h = Math.max(1, Number($('mH').value) || 2.4);
+    const qty = Math.max(1, Math.floor(Number($('mQty').value) || 1));
+    const doors = Math.max(0, Number($('mDoors').value) || 0);
+    const windows = Math.max(0, Number($('mWindows').value) || 0);
+    const spacing = Number($('mSpacing').value) || 0.4;
+    const faces = Number($('mFaces').value) || 2;
+    const boardKey = $('mBoard').value;
+    const insul = $('mInsul').value === 'yes';
+
+    const totalL = l * qty;
+    const grossArea = totalL * h;
+    const deduct = doors * 1.6 + windows * 1.44;
+    const netArea = Math.max(0.5, grossArea - deduct);
+
+    // Canales U (piso + cielo, tiras de 3 m + 10% pérdida)
+    const canalesTiras = Math.ceil(((totalL * 2) * 1.1) / 3);
+    // Montantes C (cada spacing + 1 cierre por muro + 2 refuerzos por puerta/ventana)
+    const studsPerWall = Math.ceil(l / spacing) + 1;
+    const totalStuds = studsPerWall * qty + (doors + windows) * 2;
+    const studLen = h <= 2.4 ? '2,40 m' : '3,00 m';
+
+    // Planchas 1,20 × 2,40 m (2,88 m² c/u + 10% cortes)
+    const boardAreaTotal = netArea * faces * 1.1;
+    const boardsCount = Math.ceil(boardAreaTotal / 2.88);
+
+    // Tornillos y terminación
+    const screwsFraming = Math.ceil(totalStuds * 6 * 1.15); // cabeza lenteja metal-metal
+    const screwsBoard = Math.ceil(boardsCount * 38 * 1.1);  // trompeta punta fina CRS
+    const tapeM = Math.ceil(netArea * faces * 1.6);
+    const compoundKg = Math.ceil(netArea * faces * 0.85);
+    const insulRolls = insul ? Math.ceil((netArea * 1.05) / 14.4) : 0;
+
+    $('mOutArea').textContent = `${fmt(netArea, 1)} m²`;
+    $('mOutBoards').textContent = `${fmtInt(boardsCount)} planchas`;
+    $('mOutStuds').textContent = `${fmtInt(totalStuds)} mont.`;
+
+    $('mOutBreakdown').innerHTML = `
+      <strong>Lista de materiales (${BOARD_NAMES[boardKey]})</strong>
+      <ul class="cm-list">
+        <li><span>Canales U (tiras de 3 m · piso/cielo)</span><b>${fmtInt(canalesTiras)} tiras</b></li>
+        <li><span>Montantes C (${studLen} · c/${Math.round(spacing * 100)} cm + vanos)</span><b>${fmtInt(totalStuds)} tiras</b></li>
+        <li><span>Planchas ${boardKey} (1,20 × 2,40 m · ${faces} cara/s)</span><b>${fmtInt(boardsCount)} planchas</b></li>
+        <li><span>Tornillos lenteja 8×1/2" (estructura)</span><b>~${fmtInt(screwsFraming)} u.</b></li>
+        <li><span>Tornillos trompeta CRS 6×1" (plancha)</span><b>~${fmtInt(screwsBoard)} u.</b></li>
+        ${insul ? `<li><span>Lana mineral/vidrio (rollo ~14,4 m²)</span><b>${fmtInt(insulRolls)} rollo(s) (${fmt(netArea, 1)} m²)</b></li>` : ''}
+        <li><span>Cinta junta + masilla base</span><b>${fmtInt(tapeM)} m cinta · ${fmtInt(compoundKg)} kg masilla</b></li>
+      </ul>`;
+
+    $('mOutTip').innerHTML = boardKey === 'RH'
+      ? '<strong>Dato de obra (baño/cocina):</strong> Usa siempre plancha <strong>RH (verde)</strong>, montantes cada <strong>40 cm</strong> si pegarás cerámica y sello impermeable en encuentros con ducha.'
+      : '<strong>Dato de obra:</strong> Para perfiles livianos (0,5 mm) usa tornillo <strong>punta fina hilo fino (CRS)</strong>; el punta broca es solo para acero estructural más grueso (≥ 0,85 mm).';
+
+    lastMetalconSummary = [
+      `CUBICACIÓN TABIQUERÍA METALCON · Pa´l Maestro`,
+      `Tabique: ${qty}x (${l} × ${h} m) | Área neta: ${fmt(netArea, 1)} m² | ${faces} cara(s) | Montantes c/${Math.round(spacing * 100)} cm`,
+      `Canales U (3 m): ${fmtInt(canalesTiras)} tiras | Montantes C (${studLen}): ${fmtInt(totalStuds)} tiras`,
+      `Planchas ${BOARD_NAMES[boardKey]} (1,20×2,40 m): ${fmtInt(boardsCount)} planchas`,
+      `Tornillos: ~${fmtInt(screwsFraming)} lenteja + ~${fmtInt(screwsBoard)} trompeta CRS`,
+      `${insul ? `Aislación: ${fmtInt(insulRolls)} rollo(s) | ` : ''}Cinta junta: ${fmtInt(tapeM)} m | Masilla: ${fmtInt(compoundKg)} kg`,
+      `Calculado en palmaestro.xyz/p/cubicacion.html?tab=metalcon`
+    ].join('\n');
+    postHeight();
+  }
+
+  ['mL', 'mH', 'mQty', 'mDoors', 'mWindows', 'mSpacing', 'mFaces', 'mBoard', 'mInsul'].forEach((id) => {
+    $(id).addEventListener('input', calcMetalcon);
+    $(id).addEventListener('change', calcMetalcon);
+  });
+  $('btnCopyMetalcon').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(lastMetalconSummary); showToast('Lista Metalcon copiada para WhatsApp'); }
+    catch (_) { showToast('No se pudo copiar automáticamente'); }
+  });
+
+  // ==================== MÓDULO 6: CONVERSOR DE UNIDADES DE OBRA ====================
+  const UNIT_SETS = {
+    length: {
+      base: 'mm',
+      units: [
+        { k: 'mm', name: 'Milímetros (mm)', toBase: 1 },
+        { k: 'cm', name: 'Centímetros (cm)', toBase: 10 },
+        { k: 'm',  name: 'Metros (m)', toBase: 1000 },
+        { k: 'in', name: 'Pulgadas (")', toBase: 25.4 },
+        { k: 'ft', name: 'Pies (ft)', toBase: 304.8 }
+      ],
+      chips: [
+        { lbl: '1/4"', u: 'in', v: 0.25 }, { lbl: '3/8"', u: 'in', v: 0.375 },
+        { lbl: '1/2"', u: 'in', v: 0.5 },  { lbl: '3/4"', u: 'in', v: 0.75 },
+        { lbl: '1"', u: 'in', v: 1 },      { lbl: '2"', u: 'in', v: 2 },
+        { lbl: '4"', u: 'in', v: 4 }
+      ]
+    },
+    volume: {
+      base: 'L',
+      units: [
+        { k: 'm3',     name: 'Metros cúbicos (m³)', toBase: 1000 },
+        { k: 'L',      name: 'Litros (L)', toBase: 1 },
+        { k: 'carret', name: 'Carretillas concreteras (90 L)', toBase: 90 },
+        { k: 'balde',  name: 'Baldes de obra (20 L)', toBase: 20 },
+        { k: 'palada', name: 'Paladas colmadas (~5 L)', toBase: 5 },
+        { k: 'gal',    name: 'Galones Chile (3,785 L)', toBase: 3.785 }
+      ],
+      chips: [
+        { lbl: '1 m³', u: 'm3', v: 1 }, { lbl: '1 carret.', u: 'carret', v: 1 },
+        { lbl: '1 balde', u: 'balde', v: 1 }, { lbl: '1 tineta (5 gal)', u: 'gal', v: 5 }
+      ]
+    },
+    mass: {
+      base: 'kg',
+      units: [
+        { k: 'saco25', name: 'Sacos de cemento (25 kg)', toBase: 25 },
+        { k: 'kg',     name: 'Kilogramos (kg)', toBase: 1 },
+        { k: 'ton',    name: 'Toneladas (t)', toBase: 1000 },
+        { k: 'm3ar',   name: 'm³ arena suelta (~1500 kg)', toBase: 1500 },
+        { k: 'm3gr',   name: 'm³ gravilla suelta (~1480 kg)', toBase: 1480 }
+      ],
+      chips: [
+        { lbl: '1 saco 25 kg', u: 'saco25', v: 1 }, { lbl: '10 sacos', u: 'saco25', v: 10 },
+        { lbl: '1 m³ arena', u: 'm3ar', v: 1 },     { lbl: '1 ton', u: 'ton', v: 1 }
+      ]
+    }
+  };
+
+  function populateUnitSelect() {
+    const set = UNIT_SETS[$('uCat').value] || UNIT_SETS.length;
+    $('uFrom').innerHTML = set.units.map((u) => `<option value="${u.k}">${u.name}</option>`).join('');
+    if ($('uCat').value === 'length') $('uFrom').value = 'in';
+    $('uQuickChips').innerHTML = set.chips.map((c, idx) =>
+      `<button type="button" class="cm-btn-mini" style="background:#FFD000;padding:5px 8px;font-size:11.5px;" data-uchip="${idx}">${c.lbl}</button>`
+    ).join('');
+    $('uQuickChips').querySelectorAll('[data-uchip]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const ch = set.chips[Number(b.dataset.uchip)];
+        if (ch) { $('uFrom').value = ch.u; $('uVal').value = ch.v; calcUnits(); }
+      });
+    });
+    calcUnits();
+  }
+
+  function calcUnits() {
+    const set = UNIT_SETS[$('uCat').value] || UNIT_SETS.length;
+    const fromKey = $('uFrom').value;
+    const fromObj = set.units.find((u) => u.k === fromKey) || set.units[0];
+    const val = Number($('uVal').value) || 0;
+    const baseVal = val * fromObj.toBase;
+
+    $('uResults').innerHTML = `
+      <strong>${fmt(val, val % 1 ? 2 : 0)} ${fromObj.name} equivale a:</strong>
+      <ul class="cm-list">
+        ${set.units.map((u) => {
+          const out = baseVal / u.toBase;
+          const dec = out >= 100 ? 1 : (out >= 1 ? 2 : 4);
+          return `<li><span>${u.name}</span><b>${fmt(out, dec)}</b></li>`;
+        }).join('')}
+      </ul>`;
+    postHeight();
+  }
+
+  $('uCat').addEventListener('change', populateUnitSelect);
+  $('uFrom').addEventListener('change', calcUnits);
+  $('uVal').addEventListener('input', calcUnits);
+
+  // Inicialización + lectura opcional de ?tab=ceramicos|hormigon|fierro|metalcon|unidades
   renderWalls();
   calcPaint();
   renderTileSurfaces();
   calcTiles();
   syncGeomBoxes();
+  calcFierro();
+  calcMetalcon();
+  populateUnitSelect();
   const params = new URLSearchParams(window.location.search);
-  if (params.get('tab') === 'ceramicos') $('tabBtnCeramicos').click();
-  else if (params.get('tab') === 'hormigon') $('tabBtnHormigon').click();
+  const tabMap = { ceramicos: 'tabBtnCeramicos', hormigon: 'tabBtnHormigon', fierro: 'tabBtnFierro', metalcon: 'tabBtnMetalcon', unidades: 'tabBtnUnidades' };
+  if (tabMap[params.get('tab')]) $(tabMap[params.get('tab')]).click();
   postHeight();
   setTimeout(postHeight, 300);
   if (typeof ResizeObserver !== 'undefined') {

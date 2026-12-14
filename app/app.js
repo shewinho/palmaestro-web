@@ -7,13 +7,13 @@
       id: 'cubicacion',
       cat: 'chasquilla',
       name: 'Cubicación Maestra',
-      desc: 'Pintura (tinetas/galones), Cerámicos y Porcelanato (cajas/adhesivo/fragüe) y Hormigón IDIEM en sacos de 25 kg.',
+      desc: '6 módulos de obra: Pintura, Cerámicos/Porcelanato, Hormigón IDIEM 25 kg, Enfierradura + Alambre N°18, Metalcon y Conversor.',
       badge: 'Offline OK',
       accent: '#38BDF8',
       src: '../apps/cubicacion/index.html',
       external: 'https://www.palmaestro.xyz/p/cubicacion.html',
       featured: true,
-      keywords: 'pintura litros galones tinetas ceramica porcelanato cajas adhesivo fragüe hormigon mortero cemento 25 kg idiem nch 170 radier'
+      keywords: 'pintura litros galones tinetas ceramica porcelanato cajas adhesivo fragüe hormigon mortero cemento 25 kg idiem nch 170 radier fierro enfierradura estribos alambre metalcon tabique conversor pulgadas'
     },
     {
       id: 'descargador',
@@ -78,14 +78,14 @@
     {
       id: 'dimensionador',
       cat: 'chasquilla',
-      name: 'Dimensionador de Tablas',
-      desc: 'Optimiza cortes en planchas de melamina y terciado 1,22 × 2,44 m antes de ir a la barraca.',
-      badge: 'Cortes',
+      name: 'Dimensionador Maestro',
+      desc: 'Optimizador 2D de cortes en planchas (melamina 183×250, terciado/OSB 122×244, yeso-cartón) con plano SVG y tapacanto.',
+      badge: 'Offline OK',
       accent: '#22C55E',
-      src: '',
+      src: '../apps/dimensionador/index.html',
       external: 'https://www.palmaestro.xyz/p/dimensionador.html',
       featured: true,
-      keywords: 'madera melamina terciado plancha cortes dimensionador barraca'
+      keywords: 'madera melamina terciado osb yeso carton internit plancha cortes dimensionador barraca tapacanto muebletron'
     },
     {
       id: 'excels',
