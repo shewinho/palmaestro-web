@@ -491,12 +491,35 @@
       });
     });
 
-    if (toggle && nav) {
+      if (toggle && nav) {
       toggle.addEventListener('click', () => {
         const open = nav.classList.toggle('is-open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (!open) closeAllDropdowns(null);
       });
+    }
+
+    // Inyecta botón "Mi Carnet" solo cuando carnetReady esté activado en config.json (evita 404 previo al lanzamiento)
+    if (nav && cfg && cfg.carnetReady && !document.getElementById('pm-nav-carnet-btn')) {
+      const carnetUrl = (cfg && cfg.carnetUrl) || 'https://www.palmaestro.xyz/p/carnet.html';
+      let label = 'Mi Carnet 3D';
+      try {
+        const saved = JSON.parse(localStorage.getItem('pm_carnet_badge_v1') || 'null');
+        if (saved && saved.memberNumber) {
+          label = `Carnet N° ${String(saved.memberNumber).padStart(4, '0')}`;
+        } else if (saved && saved.nickname) {
+          label = `Carnet · ${String(saved.nickname).slice(0, 18)}`;
+        }
+      } catch (_) {}
+      const btn = document.createElement('a');
+      btn.id = 'pm-nav-carnet-btn';
+      btn.className = 'pm-btn pm-tool-link';
+      btn.href = carnetUrl;
+      btn.style.cssText = 'background:#FFD000;color:#1F2536;padding:7px 13px;font-size:12.5px;white-space:nowrap;';
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 17c.6-2 1.8-3 3-3s2.4 1 3 3"/><line x1="14" y1="9.5" x2="19" y2="9.5"/><line x1="14" y1="13.5" x2="18" y2="13.5"/></svg><span>${escapeHtml(label)}</span>`;
+      const searchForm = nav.querySelector('.pm-search-form');
+      if (searchForm) nav.insertBefore(btn, searchForm);
+      else nav.appendChild(btn);
     }
 
     document.addEventListener('click', (e) => {
@@ -906,6 +929,34 @@
             title: 'Acceso directo en pantalla de inicio',
             desc: 'Sin llenar la memoria del teléfono: toca "Instalar app" y queda igual que una aplicación nativa.',
             svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="46" y="34" width="228" height="112" rx="16" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#1C2754">ANDROID · IPHONE · PC</text><rect x="82" y="92" width="156" height="34" rx="10" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">INSTALAR PWA</text></svg>`
+          }
+        ]
+      },
+      carnet: {
+        bullets: [
+          'Creador de personaje 3D estilo dibujo Paint giratorio en 360°',
+          'Accesorios chilenos: casco de obra, overol, chaleco reflectante, mate y huincha',
+          'Descarga tu Carnet Oficial en PNG e Historia 9:16 lista para Instagram y TikTok',
+          'Cuenta gratis con Google para desbloquear recursos exclusivos y concursos'
+        ],
+        features: [
+          {
+            short: 'Personaje 3D',
+            title: 'Creador 3D tipo Cartoon/Paint giratorio',
+            desc: 'Elige pelo, colores, ojos que parpadean, bocas, lentes, casco amarillo, chaleco reflectante y mate o huincha.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF8EE"/><rect x="92" y="20" width="136" height="140" rx="22" fill="#E0F7FF" stroke="#1F2536" stroke-width="3"/><circle cx="160" cy="84" r="36" fill="#F6C79F" stroke="#1F2536" stroke-width="3"/><path d="M122 72 Q160 36 198 72 Z" fill="#FFD000" stroke="#1F2536" stroke-width="3"/><text x="160" y="144" text-anchor="middle" font-family="monospace" font-weight="900" font-size="11" fill="#1C2754">3D PAINT · 360°</text></svg>`
+          },
+          {
+            short: 'Carnet + Historia',
+            title: 'Credencial PNG y formato Historia IG 9:16',
+            desc: 'Descarga tu Carnet Oficial con número de socio, apodo, rubro, timbre rojo y versión vertical para redes.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="34" y="26" width="252" height="128" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="3"/><rect x="34" y="26" width="252" height="32" rx="10" fill="#FFD000"/><text x="160" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#1F2536">CARNET PA´L MAESTRO</text><rect x="52" y="72" width="64" height="66" rx="8" fill="#38BDF8" stroke="#1F2536" stroke-width="2"/><rect x="130" y="76" width="136" height="16" rx="4" fill="#1F2536"/><rect x="130" y="102" width="102" height="12" rx="4" fill="#94A3B8"/><rect x="130" y="122" width="84" height="16" rx="4" fill="#22C55E"/></svg>`
+          },
+          {
+            short: 'Exclusivos y Sorteos',
+            title: 'Recursos privados y concursos en 1 clic',
+            desc: 'Inicia sesión con Google o correo para abrir descargables exclusivos y participar en sorteos con tu número de carnet.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#FFF2B8"/><rect x="36" y="30" width="248" height="120" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="3"/><text x="160" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#C92325">CONCURSOS Y RECURSOS</text><rect x="64" y="84" width="192" height="36" rx="10" fill="#22C55E" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="107" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1F2536">PARTICIPAR EN 1 CLIC</text></svg>`
           }
         ]
       }
@@ -1958,6 +2009,8 @@
       const txt = h.textContent.trim();
       if (txt === 'Caja de Herramientas') {
         h.innerHTML = 'Caja de <span class="pm-zine-accent">Herramientas</span>';
+      } else if (txt === 'Calculadoras de Obra y Herramientas Gratis') {
+        h.innerHTML = 'Calculadoras de Obra y <span class="pm-zine-accent">Herramientas Gratis</span>';
       } else if (txt === 'Pa´ leer e indagar') {
         h.innerHTML = 'Pa´ leer e <span class="pm-zine-accent navy">indagar</span>';
       } else if (txt === 'Lo más mejor') {
@@ -1966,6 +2019,241 @@
         h.innerHTML = 'Temas del <span class="pm-zine-accent">mesón</span>';
       }
     });
+  }
+
+  /* ==================== REFUERZO SEO + SCHEMA VÁLIDO PARA PÁGINAS /p/... ==================== */
+  function initPageSeoEnhancer() {
+    if (!document.body.classList.contains('pm-page-view')) return;
+    const path = (window.location.pathname || '').toLowerCase();
+    const SEO_PAGES = {
+      '/p/cubicacion': {
+        h2: 'Cómo cubicar hormigón en sacos de 25 kg, techos, Metalcon y pintura en Chile',
+        intro: 'Cubicación Maestra 7-en-1 reúne los cálculos reales que necesitas antes de ir a la ferretería en Chile: sacos de cemento de 25 kg por m³ (dosificación IDIEM G15–G30), litros de pintura, cajas de cerámica + adhesivo Bekron, barras de fierro con estribos SVG, perfiles Metalcon a 40/60 cm y planchas de zinc 5V o teja asfáltica con traslapes.',
+        bullets: [
+          'Cuántos sacos de cemento de 25 kg por metro cúbico: calcula radieres, cimientos y losas incluyendo merma del 5% al 10%.',
+          'Calcular planchas de zinc para techo: ingresa pendiente, aleros y traslapes y obtén corte SVG + tornillos techo.',
+          'Lista lista para copiar por WhatsApp y cotizar rápido en barraca o ferretería.'
+        ],
+        faqs: [
+          ['¿Cuántos sacos de cemento de 25 kg lleva 1 m³ de hormigón H20/G20 en Chile?', 'Un hormigón G20 tradicional preparado en obra utiliza entre 12 y 14 sacos de cemento de 25 kg por m³ (300 a 350 kg/m³), más arena, ripio y agua según dosificación IDIEM.'],
+          ['¿Cómo calcular planchas de zinc 5V o acanalado para un techo?', 'Mide el largo de cumbrera y el ancho inclinado del faldón según pendiente, divide por el ancho útil de la plancha (0,80 a 0,85 m) y suma traslape longitudinal (15–20 cm) y 8% de merma.']
+        ],
+        appName: 'Cubicación Maestra 7-en-1 Chile',
+        appCat: 'UtilitiesApplication'
+      },
+      '/p/tarifario': {
+        h2: '¿Cuánto cobrar por m² en construcción en Chile? Tarifario 2027 + Excels gratis',
+        intro: 'Consulta valores reales de referencia en pesos chilenos (CLP) por m² para pintura interior/exterior, instalación de cerámica y porcelanato, tabiquería Metalcon, radier, estuco y techumbre — diferenciando Solo Mano de Obra y Todo Costo según zona de Chile.',
+        bullets: [
+          'Ajuste automático por Zona Central, Norte Grande, Sur/Austral y nivel de terminación.',
+          'Armador de presupuesto en vivo con imprevistos, boleta o IVA 19% listo para mandar por WhatsApp.',
+          'Descarga gratis 2 planillas Excel (.xls) con fórmulas abiertas listas para tus obras.'
+        ],
+        faqs: [
+          ['¿Cuánto cobrar por m² de pintura interior en Chile?', 'Solo mano de obra (sellado + 2 manos en muro en buen estado) fluctúa entre $4.000 y $8.000 CLP/m²; con empaste o preparación completa sube entre $6.500 y $11.500 CLP/m².'],
+          ['¿Cuánto se cobra por instalar cerámica o porcelanato por m²?', 'Cerámica estándar promedia entre $10.000 y $25.000 CLP/m² solo mano de obra según formato y muro/piso, mientras que porcelanato gran formato con doble encolado se ubica entre $22.000 y $42.000 CLP/m².']
+        ],
+        appName: 'Tarifario Maestro 2027 Chile',
+        appCat: 'BusinessApplication'
+      },
+      '/p/dimensionador': {
+        h2: 'Optimizador de cortes de melamina 183×250 y terciado/OSB 122×244 gratis online',
+        intro: 'Ordena tus cortes antes de llevar la lista a la barraca o Sodimac. El Dimensionador Maestro acomoda tus piezas en planchas chilenas reales, dibuja el plano 2D en SVG a escala, calcula el porcentaje de aprovechamiento/merma con sierra (kerf) y suma los metros exactos de tapacanto.',
+        bullets: [
+          'Formatos chilenos precargados: Melamina 183×250 cm, Terciado/OSB 122×244 cm, MDF y Yeso-Cartón 120×240 cm.',
+          'Control de dirección de veta (rotación libre o fija) y descuento de espesor de sierra.',
+          'Tapacanto por borde (L1, L2, A1, A2) con resumen listo para imprimir o PDF.'
+        ],
+        faqs: [
+          ['¿Cuánto mide una plancha de melamina estándar en Chile?', 'El formato comercial más común en Chile (Arauco / Masisa) es 183×250 cm (4,575 m²), aunque también existen tableros de 183×244 cm y terciado/OSB de 122×244 cm.'],
+          ['¿Cómo calcular metros de tapacanto para un mueble?', 'Suma el largo o ancho de cada borde visible que llevará cubrecanto (L1, L2, A1, A2) y agrega un 10% de holgura por despuntes.']
+        ],
+        appName: 'Dimensionador Maestro 2D',
+        appCat: 'UtilitiesApplication'
+      },
+      '/p/glosario': {
+        h2: 'Glosario técnico y 24 fichas de materiales de construcción en Chile (NCh)',
+        intro: 'Aprende cómo pedir cada material en el mesón de la ferretería sin que te vendan otro espesor. Incluye formatos comerciales chilenos, normas NCh de referencia, rangos de precios 2026–2027 y alertas de errores típicos en obra.',
+        bullets: [
+          'Diferencia real entre Volcanita ST (gris), RH (verde humedad) y RF (rosada fuego).',
+          'Cuándo usar Metalcon tabique 0,5 mm vs estructural 0,85 mm según norma.',
+          'Precios orientativos en CLP y consejos prácticos para comprar justo lo necesario.'
+        ],
+        faqs: [
+          ['¿Cuál es la diferencia entre Volcanita ST, RH y RF?', 'ST es estándar para muros secos; RH (verde) resiste humedad en baños y cocinas; RF (rosada) entrega resistencia al fuego en muros cortafuego y medianeros.'],
+          ['¿Por qué el cemento en Chile viene en sacos de 25 kg?', 'La Ley 20.949 (Ley del Saco) fijó 25 kg como peso máximo de carga manual en Chile, reemplazando los antiguos sacos de 42,5 kg.']
+        ],
+        appName: 'Glosario y Fichas de Materiales Chile',
+        appCat: 'UtilitiesApplication'
+      },
+      '/p/pal-sub': {
+        h2: 'Subtitular videos gratis sin marca de agua para Reels, TikTok y Shorts',
+        intro: 'Genera subtítulos palabra por palabra con estilos editoriales, arrastra libremente la altura sobre la zona segura de Instagram/TikTok y exporta en MP4 1080p, Overlay transparente para CapCut/Premiere o archivos SRT y ASS.',
+        bullets: [
+          '16 estilos visuales listos para redes sin marcas de agua ni suscripciones.',
+          'Procesamiento 100% local en tu navegador: tus videos no se suben a servidores externos.'
+        ],
+        faqs: [
+          ['¿Puedo exportar los subtítulos para editarlos en CapCut o Premiere?', 'Sí, puedes bajar el archivo SRT/ASS o exportar un Overlay limpio para montarlo sobre tu edición en CapCut, Premiere o DaVinci.']
+        ],
+        appName: 'Pa´l Sub · Subtítulos Gratis',
+        appCat: 'MultimediaApplication'
+      },
+      '/p/meson-grafico': {
+        h2: 'El Mesón Gráfico: láminas prensa, tarjetas Windows 95, stickers y quita fondos',
+        intro: 'Estudio gráfico gratuito en tu navegador para creadores: arma tarjetas retro Win95/XP, titulares tipo prensa, stickers die-cut con borde blanco y recortes PNG sin fondo listos para tus videos o portadas.',
+        bullets: [
+          'Exportación en PNG 4K con fondo transparente o Chroma verde/azul para editores de video.',
+          'Funciona gratis sin instalar Photoshop ni pagar suscripciones.'
+        ],
+        faqs: [
+          ['¿Se pueden descargar los gráficos con fondo transparente?', 'Sí, activa el fondo Transparente y exporta directo en PNG de alta resolución listo para CapCut, Premiere o Canva.']
+        ],
+        appName: 'El Mesón Gráfico',
+        appCat: 'DesignApplication'
+      },
+      '/p/pal-cuadro': {
+        h2: 'Hacer pósters de películas, discos y placas Spotify en 300 DPI gratis',
+        intro: 'Crea cuadros imprimibles en tamaño A5, A4 o A3 a 300 DPI de tu película, álbum, serie o foto de regalo, con paleta de colores automática, ficha técnica y código QR directo a Spotify o IMDb.',
+        bullets: [
+          'Incluye modo Póster, Placa Reproductor y Llaveros acrílicos doble cara con medidas exactas.',
+          'Descarga gratis en PNG y PDF listos para imprenta sin marca de agua.'
+        ],
+        faqs: [
+          ['¿Sirve para imprimir en alta calidad en imprenta?', 'Sí, todos los diseños se exportan a 300 DPI reales en formato A5, A4 o A3 (PNG o PDF).']
+        ],
+        appName: 'Pa´l Cuadro 300 DPI',
+        appCat: 'DesignApplication'
+      },
+      '/p/ya-nomah': {
+        h2: 'Convertir PDF, fotos, Word, Excel y OCR gratis sin subir archivos a la nube',
+        intro: 'Ya Nomáh procesa tus documentos e imágenes 100% dentro de tu computador o celular: une y comprime PDFs, saca texto de escaneos con OCR, convierte fotos a WebP/PNG/JPG y empaqueta ZIPs con privacidad total.',
+        bullets: [
+          'Tus presupuestos, planos y fotos nunca salen de tu dispositivo.',
+          'Sin límites diarios de archivos ni marcas de agua.'
+        ],
+        faqs: [
+          ['¿Es seguro subir presupuestos o documentos confidenciales?', 'Tus archivos nunca se suben a ningún servidor: toda la conversión ocurre en la memoria local de tu navegador.']
+        ],
+        appName: 'Ya Nomáh · Conversor Local',
+        appCat: 'UtilitiesApplication'
+      },
+      '/p/descargar-videos': {
+        h2: 'Descargar videos de TikTok, Instagram Reels, YouTube y X gratis sin publicidad',
+        intro: 'Pega el enlace del video y bájalo en MP4 HD o extrae solo el audio en MP3/WAV/M4A sin ventanas emergentes, anuncios falsos ni registros.',
+        bullets: [
+          'Compatible con TikTok, Instagram Reels, YouTube, X, Facebook y Vimeo.',
+          'Ideal para respaldar tutoriales de obra, referencias técnicas o audios.'
+        ],
+        faqs: [
+          ['¿Puedo bajar solo el audio en MP3 o WAV?', 'Sí, selecciona la pestaña Solo Audio antes de descargar y elige entre MP3, WAV o M4A.']
+        ],
+        appName: 'Descargador de Videos Pa´l Maestro',
+        appCat: 'MultimediaApplication'
+      },
+      '/p/cachaiono': {
+        h2: '¿Cachai o no? Quiz diario y ruleta de construcción y normativa chilena',
+        intro: 'Pon a prueba tu oficio con la pregunta del día sincronizada con @pal_maestro y la ruleta de 120 preguntas reales de normativa NCh/OGUC, ferretería, estructura y terminaciones en Chile.',
+        bullets: [
+          'Explicación técnica inmediata en cada respuesta para aprender algo útil cada día.',
+          'Sube de rango maestro y comparte tu puntaje con tu cuadrilla.'
+        ],
+        faqs: [
+          ['¿Cada cuánto cambia la pregunta del día?', 'Todos los días a medianoche hora de Chile se activa una nueva pregunta sincronizada con los videos de @pal_maestro.']
+        ],
+        appName: '¿Cachai o no? · Pa´l Maestro',
+        appCat: 'GameApplication'
+      },
+      '/p/la-ferre-de-julio': {
+        h2: 'La Ferre de Julio: herramientas y accesorios recomendados de ferretería',
+        intro: 'Encuentra al tiro las herramientas, fijaciones y gadgets de taller que Julio muestra en Instagram y TikTok buscando por la palabra clave del video.',
+        bullets: [
+          'Búsqueda instantánea por palabra clave del video o categoría.',
+          'Enlaces directos a los productos revisados.'
+        ],
+        faqs: [
+          ['¿Cómo encuentro una herramienta que vi en un Reel?', 'Escribe en el buscador la palabra clave que dijo Julio en el video y toca Ver los links.']
+        ],
+        appName: 'La Ferre de Julio',
+        appCat: 'ShoppingApplication'
+      }
+    };
+
+    const matchKey = Object.keys(SEO_PAGES).find((k) => path.includes(k));
+    if (!matchKey) return;
+    const data = SEO_PAGES[matchKey];
+
+    // 1. Asegura meta description en el DOM si faltaba en el servidor
+    if (!document.querySelector('meta[name="description"]')) {
+      const m = document.createElement('meta');
+      m.name = 'description';
+      m.content = data.intro.slice(0, 158);
+      document.head.appendChild(m);
+    }
+
+    // 2. Inyecta JSON-LD limpio (WebApplication + FAQPage + BreadcrumbList)
+    if (!document.getElementById('pm-page-schema-ld')) {
+      const ld = document.createElement('script');
+      ld.id = 'pm-page-schema-ld';
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebApplication',
+            name: data.appName,
+            url: window.location.origin + window.location.pathname,
+            description: data.intro,
+            applicationCategory: data.appCat,
+            operatingSystem: 'Web',
+            inLanguage: 'es-CL',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP' },
+            publisher: { '@type': 'Organization', name: 'Pa´l Maestro', url: 'https://www.palmaestro.xyz/' }
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: data.faqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a }
+            }))
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.palmaestro.xyz/' },
+              { '@type': 'ListItem', position: 2, name: data.appName, item: window.location.origin + window.location.pathname }
+            ]
+          }
+        ]
+      });
+      document.head.appendChild(ld);
+    }
+
+    // 3. Inyecta bloque guía SEO visible debajo del iframe si la página Blogger aún no lo tiene pegado
+    const articleWrap = document.querySelector('.pm-article-wrap');
+    if (articleWrap && !articleWrap.querySelector('.pm-seo-guide')) {
+      const sec = document.createElement('section');
+      sec.className = 'pm-seo-guide';
+      sec.setAttribute('aria-label', data.h2);
+      sec.innerHTML = `
+        <h2>${escapeHtml(data.h2)}</h2>
+        <p>${escapeHtml(data.intro)}</p>
+        <ul>${data.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+        <h3>Preguntas frecuentes</h3>
+        <div class="pm-seo-faq">
+          ${data.faqs.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
+        </div>
+        <div class="pm-seo-links">
+          <a href="https://www.palmaestro.xyz/p/cubicacion.html">Cubicación 7-en-1</a>
+          <a href="https://www.palmaestro.xyz/p/tarifario.html">Tarifario 2027</a>
+          <a href="https://www.palmaestro.xyz/p/dimensionador.html">Dimensionador 2D</a>
+          <a href="https://www.palmaestro.xyz/p/glosario.html">Glosario NCh Chile</a>
+          <a href="https://www.palmaestro.xyz/p/cachaiono.html">¿Cachai o no?</a>
+        </div>
+      `;
+      articleWrap.appendChild(sec);
+    }
   }
 
   function initBoilFilters() {
@@ -2041,6 +2329,7 @@
     renderQuickNote(cfg.quickNote);
     initDailyCachaiWidget(cfg);
     initNativeIgFeed(cfg);
+    initPageSeoEnhancer();
     loadAssistantScript();
     if (cfg.recommendedUrl) {
       document.querySelectorAll('a[href*="compras-recomendadas.html"]').forEach((a) => {

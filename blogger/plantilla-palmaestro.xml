@@ -7,32 +7,101 @@
   <b:include data='blog' name='all-head-content'/>
   <title>
     <b:if cond='data:view.isHomepage'>
-      Pa´l Maestro Chile · Calculadoras de Construcción, Dimensionador, Tarifario 2027 y Herramientas Gratis
+      Pa´l Maestro Chile · Calculadoras de Obra y Taller Gratis
     <b:else/>
       <data:view.title.escaped/> · Pa´l Maestro Chile
     </b:if>
   </title>
   <link expr:href='data:view.url.canonical' rel='canonical'/>
   <b:if cond='data:view.isHomepage'>
-    <meta content='Herramientas gratuitas hechas en Chile: Cubicación Maestra 7-en-1 (pintura, cerámicos, hormigón IDIEM 25 kg, fierro, Metalcon, techos), Dimensionador 2D, Tarifario 2027 con Excels, Glosario Chile, Pa´l Sub, El Mesón Gráfico y ¿Cachai o no?.' name='description'/>
-    <meta content='Pa´l Maestro Chile · Calculadoras de Obra y Herramientas Gratis' property='og:title'/>
-    <meta content='Calculadoras de obra chilenas (pintura, hormigón IDIEM 25 kg, Metalcon, techos, melamina 2D), Tarifario 2027 con Excels y herramientas gratis para creadores.' property='og:description'/>
+    <meta content='Calculadoras de construcción hechas en Chile: Cubicación 7-en-1 (sacos 25 kg, techos, Metalcon), Tarifario 2027 con Excels, Dimensionador 2D de melamina y más.' name='description'/>
+    <meta content='Pa´l Maestro Chile · Calculadoras de Obra y Taller Gratis' property='og:title'/>
+    <meta content='Calculadoras de obra chilenas (hormigón IDIEM 25 kg, pintura, cerámicos, Metalcon, techos, melamina 2D), Tarifario 2027 con Excels y herramientas gratis.' property='og:description'/>
+    <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/cubicacion-2.webp' property='og:image'/>
     <meta content='https://www.palmaestro.xyz/' property='og:url'/>
   <b:else/>
     <meta expr:content='data:view.title.escaped + &quot; · Pa´l Maestro Chile&quot;' property='og:title'/>
     <meta expr:content='data:view.url.canonical' property='og:url'/>
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description.escaped' name='description'/>
+      <meta expr:content='data:view.description.escaped' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/cubicacion&quot;'/>
+      <meta content='Calcula cuántos sacos de cemento de 25 kg necesitas por m³, pintura, cerámicos, enfierradura SVG, tabiques Metalcon y planchas de zinc para techos en Chile.' name='description'/>
+      <meta content='Calculadora chilena 7-en-1: hormigón IDIEM en sacos de 25 kg, pintura, cerámicos, fierro SVG, Metalcon y techos con traslapes.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/tarifario&quot;'/>
+      <meta content='¿Cuánto cobrar por m² en Chile? Tarifario 2027 con 22 partidas reales (pintura, cerámica, Metalcon, radier), armador de presupuesto y 2 Excels gratis con fórmulas.' name='description'/>
+      <meta content='Precios por m² de construcción en Chile 2027 (Mano de Obra y Todo Costo) + armador de presupuesto y planillas Excel gratis.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/dimensionador&quot;'/>
+      <meta content='Optimizador de cortes de melamina 183x250 y terciado/OSB 122x244 gratis online. Genera planos 2D SVG por plancha, porcentaje de merma y metros de tapacanto.' name='description'/>
+      <meta content='Optimizador 2D de cortes en planchas de melamina, terciado y OSB para Chile con planos SVG y tapacanto exacto.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/glosario&quot;'/>
+      <meta content='24 fichas técnicas de materiales de construcción en Chile: diferencia Volcanita ST/RH/RF, Metalcon 0,5 vs 0,85, normas NCh, precios 2026-2027 y cómo pedir en ferretería.' name='description'/>
+      <meta content='Glosario técnico y 24 fichas de materiales de obra en Chile con normas NCh, formatos comerciales y precios referenciales.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/meson-grafico&quot;'/>
+      <meta content='Estudio gráfico gratis en tu navegador: crea láminas estilo prensa, tarjetas Windows 95/XP, stickers troquelados die-cut y quita fondos PNG sin subir fotos.' name='description'/>
+      <meta content='Arma láminas prensa, ventanas retro Win95, stickers troquelados y recortes sin fondo gratis directo en tu navegador.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/pal-sub&quot;'/>
+      <meta content='Subtitula videos gratis sin marca de agua para Reels, TikTok y Shorts. Resaltado palabra por palabra, altura arrastrable y exportación MP4, Overlay CapCut y SRT.' name='description'/>
+      <meta content='Genera subtítulos automáticos palabra por palabra gratis sin marca de agua y exporta en MP4, Overlay transparente y SRT.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/pal-cuadro&quot;'/>
+      <meta content='Crea pósters de películas, discos y placas reproductor Spotify en 300 DPI gratis para imprimir en A5, A4 o A3, más llaveros doble cara con código QR.' name='description'/>
+      <meta content='Diseña pósters 300 DPI de música, películas o regalos con foto propia y código QR listos para imprimir gratis.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/ya-nomah&quot;'/>
+      <meta content='Convierte archivos gratis sin subirlos a servidores: Taller PDF, OCR para escaneos, fotos JPG/PNG/WebP, Word, Excel, audio, video y ZIP 100% local y privado.' name='description'/>
+      <meta content='Conversor universal gratuito en tu navegador: PDF, OCR, imágenes, planillas, audio, video y ZIP sin nube.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/descargar-videos&quot;'/>
+      <meta content='Descarga videos de TikTok sin marca de agua, Instagram Reels, YouTube y X en MP4 HD o solo audio MP3/WAV gratis y sin ventanas emergentes ni publicidad.' name='description'/>
+      <meta content='Guarda videos en MP4 HD y audios MP3/WAV desde TikTok, Instagram, YouTube y X gratis y sin anuncios.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/cachaiono&quot;'/>
+      <meta content='Juego diario de construcción, normativa chilena NCh/OGUC y ferretería: responde la pregunta del día o gira la ruleta de 120 preguntas y descubre tu rango maestro.' name='description'/>
+      <meta content='¿Cachai o no? Quiz diario y ruleta con 120 preguntas de obra real, ferretería y normativa chilena.' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/la-ferre-de-julio&quot;'/>
+      <meta content='Catálogo curado de herramientas, fijaciones y hallazgos de ferretería probados por Julio Venegas en @pal_maestro con buscador por palabra clave y links verificados.' name='description'/>
+      <meta content='Herramientas y accesorios de ferretería recomendados por Julio Venegas con búsqueda rápida por palabra clave.' property='og:description'/>
+    <b:else/>
+      <meta expr:content='data:view.title.escaped + &quot; — Herramientas gratuitas, guías de construcción y datazos hechos en Chile por Pa´l Maestro.&quot;' name='description'/>
+      <meta expr:content='data:view.title.escaped + &quot; — Herramientas gratuitas y guías de construcción hechas en Chile por Pa´l Maestro.&quot;' property='og:description'/>
+    </b:if>
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='data:view.featuredImage' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/cubicacion&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/cubicacion-2.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/tarifario&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/tarifario-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/dimensionador&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/dimensionador-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/glosario&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/glosario-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/meson-grafico&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/meson-grafico-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/pal-sub&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/pal-sub-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/pal-cuadro&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/pal-cuadro-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/ya-nomah&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/ya-nomah-2.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/descargar-videos&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/descargador-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/cachaiono&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/cachai-o-no-1.webp' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/la-ferre-de-julio&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/ferre-de-julio-3.webp' property='og:image'/>
+    <b:else/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/cubicacion-2.webp' property='og:image'/>
+    </b:if>
   </b:if>
   <meta content='es_CL' property='og:locale'/>
   <meta content='Pa´l Maestro' property='og:site_name'/>
   <meta content='summary_large_image' name='twitter:card'/>
 
-  <!-- Preconnect fuentes y activos -->
+  <!-- Preconnect y Preload de fuente crítica (mejora LCP y evita saltos CLS) -->
   <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://shewinho.github.io' rel='preconnect'/>
+  <link href='https://script.google.com' rel='dns-prefetch'/>
+  <link as='font' crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/joshpuckett/allo@main/fonts/web/AlloVariable.woff2' rel='preload' type='font/woff2'/>
 
-  <!-- Datos estructurados SEO (Google Rich Results: WebSite + Directorio de Herramientas) -->
+  <!-- Datos estructurados SEO 100% válidos (sin CDATA para compatibilidad total con Google Schema Validator) -->
   <script type='application/ld+json'>
-  <![CDATA[
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -54,6 +123,7 @@
         "@id": "https://www.palmaestro.xyz/#organization",
         "name": "Pa´l Maestro",
         "url": "https://www.palmaestro.xyz/",
+        "logo": "https://shewinho.github.io/palmaestro-web/app/icon-512.png",
         "sameAs": [
           "https://www.instagram.com/pal_maestro/",
           "https://www.tiktok.com/@pal_maestro"
@@ -133,7 +203,7 @@
             "position": 6,
             "item": {
               "@type": "WebApplication",
-              "name": "Cubicación Maestra",
+              "name": "Cubicación Maestra 7-en-1",
               "url": "https://www.palmaestro.xyz/p/cubicacion.html",
               "applicationCategory": "UtilitiesApplication",
               "operatingSystem": "Web",
@@ -146,7 +216,7 @@
             "position": 7,
             "item": {
               "@type": "WebApplication",
-              "name": "Dimensionador de Tablas",
+              "name": "Dimensionador Maestro 2D",
               "url": "https://www.palmaestro.xyz/p/dimensionador.html",
               "applicationCategory": "UtilitiesApplication",
               "operatingSystem": "Web",
@@ -227,14 +297,13 @@
       }
     ]
   }
-  ]]>
   </script>
 
   <!-- Google AdSense (Preservado de tu respaldo original) -->
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9992214889101486'/>
 
   <!-- Estética compartida desde tu repositorio GitHub (shewinho/palmaestro-web) -->
-  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261214' rel='stylesheet'/>
+  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261217' rel='stylesheet'/>
 
   <!-- Skin mínimo requerido por Blogger -->
   <b:skin><![CDATA[
@@ -326,8 +395,9 @@
           <div class='pm-submenu' role='menu'>
             <div class='pm-submenu-head'>Herramientas para Maestros Chasquilla</div>
             <ul>
-              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cubicacion.html' role='menuitem'><strong>Cubicación Maestra</strong><span>Pintura, cerámicos/porcelanato y hormigón IDIEM 25 kg</span></a></li>
-              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/dimensionador.html' role='menuitem'><strong>Dimensionador de Tablas</strong><span>Optimiza cortes en planchas de 1,22×2,44 m</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cubicacion.html' role='menuitem'><strong>Cubicación Maestra 7-en-1</strong><span>Pintura, cerámicos, hormigón IDIEM 25 kg, fierro, Metalcon y techos</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/tarifario.html' role='menuitem'><strong>Tarifario Maestro 2027</strong><span>Precios m² Chile (Mano de Obra y Todo Costo) + Excels gratis</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/dimensionador.html' role='menuitem'><strong>Dimensionador Maestro 2D</strong><span>Optimiza cortes en melamina 183×250 y terciado/OSB 122×244</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/utilidades-pamaestro.html' role='menuitem'><strong>Excels Útiles</strong><span>Planillas de cubicaciones, costos y obra</span></a></li>
             </ul>
             <a class='pm-submenu-all' href='/#chasquilla'>Ver sección Chasquilla →</a>
@@ -345,6 +415,7 @@
             <div class='pm-submenu-head'>Datazos Maestros</div>
             <ul>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/cachaiono.html' role='menuitem'><strong>¿Cachai o no? · Pregunta del Día</strong><span>Quiz diario de normativa, ferretería y obra</span></a></li>
+              <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/glosario.html' role='menuitem'><strong>Glosario y Fichas Chile</strong><span>24 fichas técnicas NCh, formatos y precios ref. 2026-2027</span></a></li>
               <li><a class='pm-tool-link' href='https://www.palmaestro.xyz/p/la-ferre-de-julio.html' role='menuitem'><strong>La Ferre de Julio</strong><span>Recomendados de ferretería por palabra clave</span></a></li>
               <li><a href='/#blog' role='menuitem'><strong>Artículos y Guías</strong><span>Lecturas técnicas y apuntes del taller</span></a></li>
               <li><a class='pm-tool-link' href='https://shewinho.github.io/palmaestro-web/app/' role='menuitem'><strong>App Pa´l Maestro (Celular)</strong><span>Instala gratis en Android, iPhone y PC con modo sin señal</span></a></li>
@@ -376,7 +447,7 @@
               <span class='pm-badge' id='pm-daily-cat-badge' style='background:#FFD000; color:#1F2536;'>Normativa</span>
               <span class='pm-tech-italic' id='pm-daily-date-label'>01/12/2026 · Estreno temporada</span>
             </div>
-            <h1 class='pm-title-xl pm-daily-question' id='pm-daily-question'>¿Qué altura mínima de piso a cielo debe tener un dormitorio o un living, medida en obra terminada?</h1>
+            <h2 class='pm-title-xl pm-daily-question' id='pm-daily-question'>¿Qué altura mínima de piso a cielo debe tener un dormitorio o un living, medida en obra terminada?</h2>
             <div class='pm-daily-options' id='pm-daily-options'>
               <button class='pm-btn pm-daily-opt' data-key='A' type='button'><span class='pm-opt-letter'>A</span><span>2,10 m</span></button>
               <button class='pm-btn pm-daily-opt' data-key='B' type='button'><span class='pm-opt-letter'>B</span><span>2,30 m</span></button>
@@ -387,7 +458,7 @@
 
           <aside class='pm-daily-side'>
             <div class='pm-daily-host-card'>
-              <img alt='María Estér del Tránsito — ¿Cachai o no?' id='pm-daily-host-img' loading='eager' src='https://shewinho.github.io/palmaestro-web/apps/cachai-o-no-data/img/maria_duda_lapiz.png'/>
+              <img alt='María Estér del Tránsito — ¿Cachai o no?' fetchpriority='high' height='72' id='pm-daily-host-img' loading='eager' src='https://shewinho.github.io/palmaestro-web/apps/cachai-o-no-data/img/maria_duda_lapiz.png' width='72'/>
               <div class='pm-daily-host-copy'>
                 <div class='pm-daily-host-name' id='pm-daily-host-name'>María Estér del Tránsito</div>
                 <div class='pm-tech-italic' id='pm-daily-host-sub'>Responde aquí o juega la ruleta completa con 120 preguntas de obra chilena.</div>
@@ -413,8 +484,8 @@
             <div class='pm-washi'/>
             <div class='pm-toolbox-head'>
               <div>
-                <span class='pm-badge' style='background:#C92325; color:#FFFFFF;'>Directorio Gratuito</span>
-                <h2 class='pm-title-xl' style='font-size:30px; margin:8px 0 4px;'>Caja de Herramientas</h2>
+                <span class='pm-badge' style='background:#C92325; color:#FFFFFF;'>Directorio Gratuito · Chile</span>
+                <h1 class='pm-title-xl' style='font-size:30px; margin:8px 0 4px;'>Calculadoras de Obra y Herramientas Gratis</h1>
                 <div class='pm-tech-italic'>Tres mesas de trabajo: creadores, chasquillas y datazos de obra</div>
               </div>
               <div aria-label='Filtrar herramientas por categoría' class='pm-cat-tabs' id='pm-cat-tabs' role='tablist'>
@@ -648,7 +719,7 @@
                 <b:loop values='data:posts' var='post'>
                   <li>
                     <b:if cond='data:post.featuredImage'>
-                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 120, &quot;1:1&quot;)' loading='lazy'/>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 120, &quot;1:1&quot;)' height='58' loading='lazy' width='58'/>
                     </b:if>
                     <div>
                       <a class='pm-title-xl' expr:href='data:post.url' style='font-size:15px; display:block;'><data:post.title/></a>
@@ -712,8 +783,8 @@
   </nav>
 
   <!-- Scripts compartidos desde tu repositorio GitHub -->
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js?v=20261214'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261214'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js?v=20261214'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js?v=20261217'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261217'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js?v=20261217'/>
 </body>
 </html>

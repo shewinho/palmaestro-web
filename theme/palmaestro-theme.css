@@ -900,6 +900,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-direction: column !important;
   gap: 22px;
   margin-top: 18px;
+  min-height: 560px;
+}
+@media (max-width: 680px) {
+  #pm-tools-slot { min-height: 480px; }
 }
 .pm-tool-group {
   scroll-margin-top: 20px;
@@ -2014,6 +2018,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  min-height: 350px;
 }
 .pm-ig-native-head {
   display: flex;
