@@ -1,63 +1,36 @@
-# Pa´l Maestro — Repositorio Estético y Web (`palmaestro.xyz`)
+# Pa´l Maestro Chile — Calculadoras de Construcción y Herramientas Gratis
 
-Repositorio central de estética, componentes, loader animado, configuración y herramientas HTML para **Pa´l Maestro** (Chile), conectado automáticamente con **Blogger** vía **GitHub Pages**.
+Sitio oficial: **[palmaestro.xyz](https://www.palmaestro.xyz/)** · Instagram: **[@pal_maestro](https://www.instagram.com/pal_maestro/)** · TikTok: **[@pal_maestro](https://www.tiktok.com/@pal_maestro)**
 
-## Estructura de carpetas
-
-```text
-palmaestro-web/
-├── theme/
-│   ├── palmaestro-theme.css     ← Estética compartida (Allo variable, colores vivos, patrones hover, móvil)
-│   └── palmaestro-ui.js         ← Menú Caja de Herramientas, cinta de obra, stickers y contador LED
-├── loader/
-│   └── palmaestro-loader.js     ← Animación vectorial tetera roja + llamas + vapor + mate café
-├── config/
-│   └── palmaestro-config.json   ← Lista de herramientas, links, cinta de obra, nota y stickers
-├── blogger/
-│   └── plantilla-palmaestro.xml ← Plantilla limpia lista para subir 1 sola vez a Blogger
-├── admin/
-│   └── panel-maestro.html       ← Panel local visual para gestionar herramientas, artículos y apps
-└── apps/
-    └── (tus programas HTML)     ← Cada HTML que pongas acá queda online en GitHub Pages
-```
+Ecosistema de herramientas web gratuitas hechas en Chile para **construcción, cubicación de materiales, chasquillería, arquitectura y creadores de contenido**, corriendo en **Blogger + GitHub Pages** sin registros ni publicidad invasiva.
 
 ---
 
-## Puesta en marcha (solo se hace 1 vez)
+## Herramientas gratuitas en vivo (`palmaestro.xyz`)
 
-### Paso 1 — Subir este repositorio a GitHub
-1. Entra a [github.com/new](https://github.com/new) con tu cuenta **`shewinho`**.
-2. Crea un repositorio **Público** llamado exactamente **`palmaestro-web`** (sin inicializar con README).
-3. Sube todo el contenido de la carpeta `G:\Mi unidad\Pa´l Maestro\palmaestro-web` (ya sea arrastrando los archivos en GitHub o con Git desde tu PC):
-   ```bash
-   git init
-   git add .
-   git commit -m "Primera versión estética Pa'l Maestro"
-   git branch -M main
-   git remote add origin https://github.com/shewinho/palmaestro-web.git
-   git push -u origin main
-   ```
+### Maestros Chasquilla (Construcción y Obra Chile)
+- **[Cubicación Maestra 7-en-1](https://www.palmaestro.xyz/p/cubicacion.html)** — Dosificación de hormigón IDIEM en sacos de cemento de 25 kg, pintura, cerámicos/porcelanato, enfierradura SVG + alambre N°18, tabiquería Metalcon, techos y cubiertas (Zinc 5V, Acanalado, Teja Asfáltica, Policarbonato) y conversor de obra.
+- **[Tarifario Maestro 2027 Chile](https://www.palmaestro.xyz/p/tarifario.html)** — Valores referenciales por m² (Solo Mano de Obra y Todo Costo) en 22 partidas reales de Chile, filtro por zona/terminación, armador de presupuestos y 2 Excels `.xls` con fórmulas gratis.
+- **[Dimensionador Maestro 2D](https://www.palmaestro.xyz/p/dimensionador.html)** — Optimizador de cortes en planchas de melamina (183×250 cm), terciado/OSB (122×244 cm), MDF y yeso-cartón con planos SVG a escala, merma y tapacanto en los 4 lados.
+- **[Excels Útiles de Obra](https://www.palmaestro.xyz/p/utilidades-pamaestro.html)** — Planillas probadas en terreno para presupuestos, cubicaciones y control de avance.
 
-### Paso 2 — Activar GitHub Pages (gratis)
-1. En tu repo `shewinho/palmaestro-web`, entra a **Settings → Pages**.
-2. En **Build and deployment → Source**, elige **Deploy from a branch**.
-3. Selecciona la rama **`main`** y carpeta **`/ (root)`**, y haz clic en **Save**.
-4. En ~1 minuto tu estética quedará activa en:
-   `https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css`
+### Maestros Creadores (Gráfica, Video y Conversión Local)
+- **[El Mesón Gráfico](https://www.palmaestro.xyz/p/meson-grafico.html)** — Estudio gráfico en el navegador: láminas prensa, tarjetas Windows 95/XP, stickers die-cut y quita fondos PNG.
+- **[Pa´l Sub](https://www.palmaestro.xyz/p/pal-sub.html)** — Subtítulos palabra por palabra gratis sin marca de agua para Reels, TikTok y Shorts (MP4, Overlay CapCut/Premiere, SRT y ASS).
+- **[Pa´l Cuadro](https://www.palmaestro.xyz/p/pal-cuadro.html)** — Pósters imprimibles en 300 DPI (A5/A4/A3), placas reproductor Spotify y llaveros doble cara con código QR.
+- **[Ya Nomáh](https://www.palmaestro.xyz/p/ya-nomah.html)** — Conversor universal 100% local en tu navegador (Taller PDF, OCR de escaneos, imágenes, documentos, audio, video y ZIP sin subir archivos).
+- **[Descargador de Videos](https://www.palmaestro.xyz/p/descargar-videos-gratis.html)** — Descarga videos MP4 HD y audios MP3/WAV desde TikTok, Instagram, YouTube y X sin publicidad.
 
-### Paso 3 — Subir la nueva plantilla a Blogger (1 sola vez)
-*(Ya tienes tu respaldo guardado en `Estetica/theme-8001730903311089116.xml`, así que puedes volver atrás cuando quieras).*
-1. Entra a **Blogger → Tema**.
-2. Haz clic en la flechita al lado de **Personalizar → Restablecer → Subir**.
-3. Selecciona el archivo **`blogger/plantilla-palmaestro.xml`**.
-4. ¡Listo! Ya conserva tu **AdSense**, tu **mascota ofreciendo mate (`ÚNETE`)**, tu **Spotify + video animado**, tus **páginas `/p/...`** en ancho completo, **Lo más mejor** y tu widget de **Instagram**.
+### Datazos Maestros (Normativa, Ferretería y App Offline)
+- **[¿Cachai o no?](https://www.palmaestro.xyz/p/cachaiono.html)** — Pregunta diaria de obra y ruleta de 120 preguntas de normativa chilena NCh/OGUC y ferretería.
+- **[Glosario y Fichas de Materiales Chile](https://www.palmaestro.xyz/p/glosario.html)** — 24 fichas técnicas con formatos comerciales chilenos, normas NCh, precios 2026–2027 y cómo pedir en ferretería.
+- **[La Ferre de Julio](https://www.palmaestro.xyz/p/la-ferre-de-julio.html)** — Catálogo de herramientas y accesorios recomendados con buscador por palabra clave.
+- **[App Pa´l Maestro (PWA Offline)](https://shewinho.github.io/palmaestro-web/app/)** — Instalable gratis en Android, iPhone y PC para calcular sin señal en obra.
 
 ---
 
-## Día a día (cómo actualizar tu web sin tocar Blogger)
-* **Cambiar herramientas, links, cinta de obra o nota rápida:**
-  Abre `admin/panel-maestro.html` con doble clic → edita → **Guardar config.json** → sube a GitHub. En ~30 segundos cambia en `palmaestro.xyz`.
-* **Escribir un nuevo artículo con la estética de Pa´l Maestro:**
-  En `admin/panel-maestro.html` → pestaña **2. Redactor de Artículos** → escribe → **Copiar HTML listo para Blogger** → pégalo en Blogger (*Vista HTML*).
-* **Subir una nueva app HTML:**
-  Guarda tu archivo en `apps/mi-app.html`, súbelo a GitHub, y usa la pestaña **3. Incrustar Nueva App HTML** del panel local para copiar el código con tu loader de tetera + mate incluido.
+## Arquitectura técnica
+- `theme/` — Sistema de diseño **Mesón Digital** (`palmaestro-theme.css`), interfaz dinámica + menú Wii Coverflow + refuerzo SEO (`palmaestro-ui.js`), asistente **Orama + Maestro IA** (`palmaestro-assistant.js`) y capturas WebP reales (`theme/previews/`).
+- `apps/` — Aplicaciones HTML/JS/CSS 100% estáticas listas para GitHub Pages y embebidas en `palmaestro.xyz`.
+- `blogger/` — Plantilla XML limpia (`plantilla-palmaestro.xml`) y páginas `/p/...` con bloques SEO y datos estructurados Schema.org (`WebApplication`, `FAQPage`, `ItemList`).
+- `config/` — Catálogo de herramientas (`palmaestro-config.json`) e índice de búsqueda (`search-index.json`).
