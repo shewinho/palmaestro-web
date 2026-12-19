@@ -1,0 +1,56 @@
+<!-- Pegar en Blogger → Páginas → /p/reglamentacion-termica.html (Vista HTML) -->
+<style>
+  .pm-iframe-rt {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid #1F2536;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFF8EE;
+    box-shadow: 6px 6px 0 #1F2536;
+  }
+  .pm-iframe-rt iframe {
+    width: 100%;
+    min-height: 1180px;
+    border: 0;
+    display: block;
+  }
+</style>
+<div class="pm-iframe-rt">
+  <iframe id="pmRtFrame" src="https://shewinho.github.io/palmaestro-web/apps/reglamentacion-termica/" title="Reglamentación Térmica Pa´l Maestro · Modelador 3D de Muros, Valor U (NCh 853) e Higrotérmico (NCh 1973 / Res. Ex. 1802)" loading="lazy"></iframe>
+</div>
+<script>
+  window.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.type !== 'pm-rt-height') return;
+    var f = document.getElementById('pmRtFrame');
+    if (f && ev.data.height) f.style.height = Math.max(980, Math.ceil(ev.data.height) + 24) + 'px';
+  });
+</script>
+
+<section class="pm-seo-guide" aria-label="Guía de Reglamentación Térmica Chile DS N° 15">
+  <h2>Calculadora de Reglamentación Térmica Chile (DS N° 15 OGUC Art. 4.1.10 · NCh 853 · NCh 1973)</h2>
+  <p>Modela tu muro capa por capa en <strong>3D interactivo y corte técnico 2D</strong>, verifica si cumples el <strong>Valor U máximo</strong> para las <strong>9 zonas térmicas de Chile (A–I)</strong> según la actualización DS N° 15 de la OGUC Art. 4.1.10, evalúa riesgo de <strong>condensación superficial e intersticial (Glaser)</strong> bajo Res. Ex. 1802 MINVU o NCh 1973, recibe propuestas constructivas y exporta tu <strong>Lámina 2D+3D PNG</strong> o <strong>Memoria de Cálculo PDF</strong>.</p>
+  <ul>
+    <li><strong>Cálculo de transmitancia térmica (Valor U y RT · NCh 853):</strong> incluye comunas de Chile, materiales normados y opción de agregar materiales personalizados con ficha técnica (λ y μ).</li>
+    <li><strong>Análisis higrotérmico (Res. Ex. 1802 MINVU y NCh 1973):</strong> gráficos de temperatura, presión de vapor, punto de rocío y condensación por capa en julio crítico o ciclo anual de 12 meses.</li>
+    <li><strong>Exportación profesional gratis:</strong> descarga la lámina técnica en PNG de alta resolución y la memoria de cálculo lista para imprimir o guardar en PDF.</li>
+  </ul>
+  <h3>Preguntas frecuentes sobre Reglamentación Térmica en Chile</h3>
+  <div class="pm-seo-faq">
+    <details>
+      <summary>¿Qué cambia con el DS N° 15 en la OGUC Art. 4.1.10 en Chile?</summary>
+      <p>La actualización del DS N° 15 pasa de las antiguas 7 zonas térmicas a 9 zonas térmicas (A a la I), exige valores U más estrictos en muros, techumbres y pisos ventilados, e incorpora la verificación de riesgo de condensación superficial e intersticial (Res. Ex. 1802 MINVU).</p>
+    </details>
+    <details>
+      <summary>¿Qué diferencia hay entre evaluar con Res. Ex. 1802 y NCh 1973?</summary>
+      <p>La Res. Ex. 1802 evalúa el mes crítico de julio por comuna (Ti = 19 °C, HR = 75%), mientras que la NCh 1973 evalúa el balance anual completo de los 12 meses para verificar si la condensación invernal se seca durante el verano.</p>
+    </details>
+  </div>
+  <div class="pm-seo-links">
+    <a href="https://www.palmaestro.xyz/p/cubicacion.html">Cubicación Maestra 7-en-1</a>
+    <a href="https://www.palmaestro.xyz/p/tarifario.html">Tarifario Maestro 2027</a>
+    <a href="https://www.palmaestro.xyz/p/dimensionador.html">Dimensionador 2D</a>
+    <a href="https://www.palmaestro.xyz/p/glosario.html">Glosario y Fichas Chile</a>
+  </div>
+</section>

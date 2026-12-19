@@ -5,6 +5,9 @@
   "campaignStartDate": "2026-12-01",
   "publicApiReady": true,
   "publicApiUrl": "https://script.google.com/macros/s/AKfycbyg59oHPq7LHgD7szy7RnjHJqYFPxsvrBwvPKitgrplKIkLZlw-K01droMmcgHdz0RG/exec",
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "carnetUrl": "https://www.palmaestro.xyz/p/carnet.html",
   "instagramUrl": "https://www.instagram.com/pal_maestro?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
   "instagramHandle": "@pal_maestro",
   "tiktokUrl": "https://www.tiktok.com/@pal_maestro",
@@ -137,6 +140,19 @@
       "badgeText": "#1F2536",
       "theme": "yellow",
       "icon": "cube"
+    },
+    {
+      "id": "reglamentacion-termica",
+      "category": "chasquilla",
+      "title": "Reglamentación Térmica 3D",
+      "tech": "DS N° 15 (9 zonas A–I) · Valor U NCh 853 · Condensación NCh 1973 / Res. 1802 · PDF",
+      "description": "Modela tu muro en 3D y corte 2D, calcula Valor U y condensación (Glaser) para Chile y exporta Lámina PNG y Memoria PDF.",
+      "url": "https://www.palmaestro.xyz/p/reglamentacion-termica.html",
+      "badge": "3D + PDF",
+      "badgeColor": "#22C55E",
+      "badgeText": "#1F2536",
+      "theme": "blue",
+      "icon": "layers"
     },
     {
       "id": "tarifario",

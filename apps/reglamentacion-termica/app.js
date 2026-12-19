@@ -791,3 +791,23 @@ function recalculateAndRender(rebuildList = true) {
 // Boot
 initControls();
 loadPreset(PRESETS[0]);
+
+// Auto-altura limpia para iframe embebido en Blogger (/p/reglamentacion-termica.html)
+(function initIframeAutoHeight() {
+  if (window.self === window.top) return;
+  let lastH = 0;
+  const sendHeight = () => {
+    try {
+      const h = Math.ceil(document.documentElement.scrollHeight);
+      if (Math.abs(h - lastH) > 6) {
+        lastH = h;
+        window.parent.postMessage({ type: 'pm-rt-height', height: h }, '*');
+      }
+    } catch (_) {}
+  };
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('load', () => setTimeout(sendHeight, 350));
+  setTimeout(sendHeight, 600);
+})();

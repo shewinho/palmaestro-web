@@ -25,6 +25,9 @@
     <b:if cond='data:view.description'>
       <meta expr:content='data:view.description.escaped' name='description'/>
       <meta expr:content='data:view.description.escaped' property='og:description'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/reglamentacion-termica&quot;'/>
+      <meta content='Calculadora de Reglamentación Térmica Chile (DS N° 15 OGUC Art. 4.1.10): modela muros en 3D y 2D, calcula Valor U (NCh 853), condensación (NCh 1973 / Res. 1802) y exporta PDF.' name='description'/>
+      <meta content='Modelador 3D de muros con Valor U (NCh 853), análisis higrotérmico Glaser (Res. Ex. 1802 / NCh 1973) y Memoria PDF gratis para las 9 zonas térmicas de Chile.' property='og:description'/>
     <b:elseif cond='data:view.url.canonical contains &quot;/p/cubicacion&quot;'/>
       <meta content='Calcula cuántos sacos de cemento de 25 kg necesitas por m³, pintura, cerámicos, enfierradura SVG, tabiques Metalcon y planchas de zinc para techos en Chile.' name='description'/>
       <meta content='Calculadora chilena 7-en-1: hormigón IDIEM en sacos de 25 kg, pintura, cerámicos, fierro SVG, Metalcon y techos con traslapes.' property='og:description'/>
@@ -64,6 +67,8 @@
     </b:if>
     <b:if cond='data:view.featuredImage'>
       <meta expr:content='data:view.featuredImage' property='og:image'/>
+    <b:elseif cond='data:view.url.canonical contains &quot;/p/reglamentacion-termica&quot;'/>
+      <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/reglamentacion-termica-1.webp' property='og:image'/>
     <b:elseif cond='data:view.url.canonical contains &quot;/p/cubicacion&quot;'/>
       <meta content='https://shewinho.github.io/palmaestro-web/theme/previews/cubicacion-2.webp' property='og:image'/>
     <b:elseif cond='data:view.url.canonical contains &quot;/p/tarifario&quot;'/>

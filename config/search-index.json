@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-14T15:19:26.689Z",
-  "count": 68,
+  "generatedAt": "2026-12-19T00:25:00.000Z",
+  "count": 69,
   "items": [
+    {
+      "id": "tool-reglamentacion-termica",
+      "kind": "Herramienta",
+      "category": "chasquilla",
+      "title": "Reglamentación Térmica 3D (DS N° 15 Chile)",
+      "summary": "Modela tu muro en 3D y corte 2D, calcula Valor U (NCh 853) y condensación superficial e intersticial (NCh 1973 / Res. Ex. 1802 MINVU) para las 9 zonas térmicas de Chile y exporta Lámina PNG y Memoria PDF.",
+      "keywords": "Reglamentación Térmica · DS 15 · OGUC 4.1.10 · NCh 853 · NCh 1973 · Res 1802 · Valor U · transmitancia térmica · aislación térmica · condensación intersticial · Glaser · zonas térmicas Chile · muros 3D · memoria de cálculo PDF · chasquilla",
+      "url": "https://www.palmaestro.xyz/p/reglamentacion-termica.html"
+    },
     {
       "id": "tool-meson-grafico",
       "kind": "Herramienta",

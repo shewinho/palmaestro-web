@@ -680,6 +680,34 @@
           }
         ]
       },
+      'reglamentacion-termica': {
+        bullets: [
+          'Modelador 3D interactivo de muros capa por capa + corte técnico 2D en vivo',
+          'Cálculo normativo Chile: DS N° 15 (9 zonas térmicas A–I) y Valor U / RT (NCh 853)',
+          'Análisis higrotérmico de condensación superficial e intersticial (Res. Ex. 1802 y NCh 1973)',
+          'Propuestas automáticas de mejora + exportación de Lámina 2D+3D PNG y Memoria PDF'
+        ],
+        features: [
+          {
+            short: 'Muro 3D + Zonas',
+            title: 'Modelador 3D de muros y 9 zonas térmicas',
+            desc: 'Elige tu comuna de Chile, arma las capas de tu muro en 3D y comprueba al tiro si cumples el Valor U del DS N° 15.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1C2754"/><rect x="34" y="28" width="252" height="124" rx="14" fill="#FFF8EE" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#1C2754">REGLAMENTACIÓN TÉRMICA 3D</text><text x="160" y="106" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#166534">DS N° 15 · NCh 853 · ZONAS A–I</text></svg>`
+          },
+          {
+            short: 'Glaser & Corte 2D',
+            title: 'Condensación superficial e intersticial (Glaser)',
+            desc: 'Visualiza el perfil de temperatura, punto de rocío y corte técnico 2D según Res. Ex. 1802 MINVU y NCh 1973.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#E0F7FF"/><rect x="34" y="28" width="252" height="124" rx="14" fill="#FFFFFF" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#1C2754">ANÁLISIS HIGROTÉRMICO</text><text x="160" y="106" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#C92325">GLASER · NCh 1973 · RES. 1802</text></svg>`
+          },
+          {
+            short: 'Lámina & PDF',
+            title: 'Mejoras constructivas y Memoria de Cálculo PDF',
+            desc: 'Recibe soluciones reales para cumplir norma y descarga tu Lámina 2D+3D PNG o Memoria técnica en PDF.',
+            svg: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#ECFDF3"/><rect x="34" y="28" width="252" height="124" rx="14" fill="#FFD000" stroke="#1F2536" stroke-width="2.5"/><text x="160" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="15" fill="#1F2536">MEMORIA PDF + LÁMINA PNG</text><text x="160" y="106" text-anchor="middle" font-family="monospace" font-weight="900" font-size="12" fill="#1C2754">GRATIS · HECHO EN CHILE</text></svg>`
+          }
+        ]
+      },
       cubicacion: {
         bullets: [
           '7 módulos en uno: Pintura, Cerámicos, Hormigón, Enfierradura, Metalcon, Techos y Conversor',
@@ -2026,6 +2054,21 @@
     if (!document.body.classList.contains('pm-page-view')) return;
     const path = (window.location.pathname || '').toLowerCase();
     const SEO_PAGES = {
+      '/p/reglamentacion-termica': {
+        h2: 'Calculadora de Reglamentación Térmica Chile (DS N° 15 OGUC Art. 4.1.10 · NCh 853 · NCh 1973)',
+        intro: 'Modela tu muro en 3D y corte técnico 2D, calcula transmitancia térmica (Valor U / RT según NCh 853) para las 9 zonas térmicas de Chile (A–I), evalúa condensación superficial e intersticial (Res. Ex. 1802 MINVU y NCh 1973) y exporta tu Lámina PNG o Memoria de Cálculo PDF gratis.',
+        bullets: [
+          'Comunas de Chile con exigencias del DS N° 15 (OGUC Art. 4.1.10) y materiales normados + personalizados (λ y μ).',
+          'Gráficos higrotérmicos de Glaser en julio crítico (Res. Ex. 1802) o ciclo anual de 12 meses (NCh 1973).',
+          'Exportación directa de Lámina técnica 2D+3D en PNG y Memoria de Cálculo lista para PDF.'
+        ],
+        faqs: [
+          ['¿Cómo saber mi zona térmica en Chile según el DS N° 15?', 'Selecciona tu comuna en el buscador de la calculadora para obtener automáticamente tu zona térmica (de la A a la I), el Valor U máximo permitido para muros y los datos climáticos de julio.'],
+          ['¿Puedo descargar la memoria de cálculo térmica en PDF gratis?', 'Sí, pulsa Memoria PDF en la barra superior para generar el informe completo con tabla de capas, Valor U, verificación higrotérmica y gráficos listo para guardar o imprimir.']
+        ],
+        appName: 'Reglamentación Térmica Pa´l Maestro 3D',
+        appCat: 'EducationalApplication'
+      },
       '/p/cubicacion': {
         h2: 'Cómo cubicar hormigón en sacos de 25 kg, techos, Metalcon y pintura en Chile',
         intro: 'Cubicación Maestra 7-en-1 reúne los cálculos reales que necesitas antes de ir a la ferretería en Chile: sacos de cemento de 25 kg por m³ (dosificación IDIEM G15–G30), litros de pintura, cajas de cerámica + adhesivo Bekron, barras de fierro con estribos SVG, perfiles Metalcon a 40/60 cm y planchas de zinc 5V o teja asfáltica con traslapes.',

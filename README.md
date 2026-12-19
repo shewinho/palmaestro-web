@@ -10,6 +10,7 @@ Ecosistema de herramientas web gratuitas hechas en Chile para **construcción, c
 
 ### Maestros Chasquilla (Construcción y Obra Chile)
 - **[Cubicación Maestra 7-en-1](https://www.palmaestro.xyz/p/cubicacion.html)** — Dosificación de hormigón IDIEM en sacos de cemento de 25 kg, pintura, cerámicos/porcelanato, enfierradura SVG + alambre N°18, tabiquería Metalcon, techos y cubiertas (Zinc 5V, Acanalado, Teja Asfáltica, Policarbonato) y conversor de obra.
+- **[Reglamentación Térmica 3D (DS N° 15 Chile)](https://www.palmaestro.xyz/p/reglamentacion-termica.html)** — Modelador 3D interactivo de muros y corte 2D, cálculo de Valor U (NCh 853), análisis higrotérmico de condensación (NCh 1973 / Res. Ex. 1802 MINVU) para las 9 zonas térmicas de Chile y exportación de Lámina PNG y Memoria PDF.
 - **[Tarifario Maestro 2027 Chile](https://www.palmaestro.xyz/p/tarifario.html)** — Valores referenciales por m² (Solo Mano de Obra y Todo Costo) en 22 partidas reales de Chile, filtro por zona/terminación, armador de presupuestos y 2 Excels `.xls` con fórmulas gratis.
 - **[Dimensionador Maestro 2D](https://www.palmaestro.xyz/p/dimensionador.html)** — Optimizador de cortes en planchas de melamina (183×250 cm), terciado/OSB (122×244 cm), MDF y yeso-cartón con planos SVG a escala, merma y tapacanto en los 4 lados.
 - **[Excels Útiles de Obra](https://www.palmaestro.xyz/p/utilidades-pamaestro.html)** — Planillas probadas en terreno para presupuestos, cubicaciones y control de avance.
