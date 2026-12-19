@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reglamentación Térmica Pa´l Maestro: modela tu muro en 3D con corte técnico 2D, calcula transmitancia térmica (NCh 853) y análisis higrotérmico de condensación (NCh 1973 / Res. Ex. 1802 / DS N° 15 OGUC Art. 4.1.10), recibe mejoras constructivas reales y exporta tu Memoria de Cálculo PDF." />
+  <link rel="canonical" href="https://www.palmaestro.xyz/p/reglamentacion-termica.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Reglamentación Térmica Pa´l Maestro · Modelador 3D de Muros + RT e Higrotérmico" />
+  <meta property="og:description" content="Modela tu muro en 3D interactivo, calcula Valor U (NCh 853) y condensación superficial e intersticial (NCh 1973 / Res. Ex. 1802 MINVU) para las 9 zonas térmicas de Chile." />
+  <title>Reglamentación Térmica Pa´l Maestro · Modelador 3D + RT e Higrotérmico Chile</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reglamentación Térmica Pa´l Maestro",
+    "url": "https://www.palmaestro.xyz/p/reglamentacion-termica.html",
+    "description": "Modelador 3D de muros con cálculo de transmitancia térmica (NCh 853), análisis higrotérmico (NCh 1973 / Res. Ex. 1802 MINVU / OGUC Art. 4.1.10 DS N° 15), propuestas de mejoras reales y memoria de cálculo PDF.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-CL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" },
+    "publisher": { "@type": "Organization", "name": "Pa´l Maestro", "url": "https://www.palmaestro.xyz/" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="rt-app" id="rtApp">
+    <!-- ENCABEZADO -->
+    <header class="rt-header">
+      <div class="rt-brand">
+        <div class="rt-brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="rt-brand-row">
+            <h1 class="pm-title-xl rt-title">Reglamentación Térmica <span class="pm-zine-accent">Pa´l Maestro</span></h1>
+            <span class="rt-badge" style="background:#FFD000;">Muros v1 · DS N° 15</span>
+            <span class="rt-badge" style="background:#22C55E;">NCh 853 · NCh 1973 · Res. 1802</span>
+          </div>
+          <p class="pm-tech-italic rt-sub">Modelador 3D interactivo de muros · Cálculo de Valor U / RT + Condensación superficial e intersticial (Glaser) · Aprende paso a paso</p>
+        </div>
+      </div>
+
+      <div class="rt-header-actions">
+        <button type="button" class="rt-btn sky" id="btnExportSheet" title="Descarga una lámina de alta resolución con el corte 2D, el modelo 3D y la tabla de capas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Lámina 2D+3D (PNG)
+        </button>
+        <button type="button" class="rt-btn primary" id="btnExportPDF" title="Genera una memoria de cálculo lista para guardar en PDF o imprimir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Memoria PDF
+        </button>
+        <button type="button" class="rt-btn" id="btnGoLearn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Aprende RT
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA DE EJEMPLOS CHILENOS -->
+    <div class="rt-presets-bar" id="presetsBar" aria-label="Ejemplos constructivos chilenos">
+      <span class="rt-presets-label">Ejemplos:</span>
+    </div>
+
+    <!-- GRILLA PRINCIPAL -->
+    <div class="rt-main-grid">
+      <!-- COLUMNA IZQUIERDA: UBICACIÓN Y CONSTRUCTOR DE CAPAS -->
+      <aside>
+        <!-- 1. UBICACIÓN Y NORMATIVA -->
+        <section class="rt-card">
+          <div class="rt-card-head">
+            <h2>1. Ubicación y Criterio Normativo</h2>
+            <span class="rt-help-dot" title="Desde nov. 2025 rige el DS N° 15 (OGUC Art. 4.1.10) con 9 zonas térmicas (A–I) y la Res. Ex. 1802 MINVU para análisis higrotérmico.">?</span>
+          </div>
+
+          <div class="rt-field-grid">
+            <div class="rt-field">
+              <label for="selComuna">Comuna de Chile</label>
+              <input class="rt-input" id="inpComunaSearch" list="comunasDatalist" placeholder="Buscar comuna..." value="Santiago" />
+              <datalist id="comunasDatalist"></datalist>
+            </div>
+            <div class="rt-field">
+              <label for="selZone">Zona Térmica (A–I)</label>
+              <select class="rt-select" id="selZone"></select>
+            </div>
+          </div>
+
+          <div class="rt-zone-pill" id="zoneClimateBadge">
+            <span><strong>Zona D</strong> · U máx. = 0,80 W/m²K</span>
+            <span class="pm-tech-italic">Julio: Te 2,2 °C · HR 92%</span>
+          </div>
+
+          <div class="rt-field-grid" style="margin-top:10px;">
+            <div class="rt-field">
+              <label for="selMethod">Método Higrotérmico <span class="rt-help-dot" title="Res. Ex. 1802 evalúa julio crítico por comuna (Ti=19°C, HR=75%). NCh 1973 evalúa ciclo anual de 12 meses con Rsi mobiliario = 0,25.">?</span></label>
+              <select class="rt-select" id="selMethod">
+                <option value="res1802">Res. Ex. 1802 (Julio · Comuna)</option>
+                <option value="nch1973">NCh 1973 (Anual 12 meses)</option>
+              </select>
+            </div>
+            <div class="rt-field">
+              <label for="selPhiCr">Criterio Sup. (φsi,cr) <span class="rt-help-dot" title="1,0 (100%) verifica riesgo de condensación superficial (Res. 1802). 0,8 (80%) es más estricto y evalúa prevención de hongos/moho.">?</span></label>
+              <select class="rt-select" id="selPhiCr">
+                <option value="1">1,0 · Condensación (Res. 1802)</option>
+                <option value="0.8">0,8 · Riesgo de moho (estricto)</option>
+              </select>
+            </div>
+          </div>
+
+          <details style="margin-top:4px;font-size:12px;">
+            <summary style="cursor:pointer;font-weight:800;color:#475569;">Opciones avanzadas de proyecto (PDF, clima y puente térmico)</summary>
+            <div class="rt-field-grid" style="margin-top:8px;">
+              <div class="rt-field">
+                <label for="inpProjName">Nombre del proyecto</label>
+                <input class="rt-input" id="inpProjName" value="Muro Perimetral Vivienda" />
+              </div>
+              <div class="rt-field">
+                <label for="inpAuthor">Estudiante / Proyectista</label>
+                <input class="rt-input" id="inpAuthor" placeholder="Tu nombre" />
+              </div>
+              <div class="rt-field">
+                <label for="selMoistureClass">Clase de humedad (NCh 1973)</label>
+                <select class="rt-select" id="selMoistureClass"></select>
+              </div>
+              <div class="rt-field">
+                <label for="selGapsCorr">Corrección huecos Anexo F</label>
+                <select class="rt-select" id="selGapsCorr">
+                  <option value="0">Nivel 0 · Sin huecos (ΔUg'' = 0)</option>
+                  <option value="0.01">Nivel 1 · Huecos menores (0,01)</option>
+                  <option value="0.04">Nivel 2 · Huecos con convección (0,04)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- 2. CONSTRUCTOR DE CAPAS DEL MURO -->
+        <section class="rt-card">
+          <div class="rt-card-head">
+            <h2>2. Capas del Muro</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="rt-btn sm" id="btnCustomMat" title="Crea un material personalizado con tu propio λ y μ">+ Material</button>
+              <button type="button" class="rt-btn sm primary" id="btnAddLayer">+ Capa</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="rt-side-tag ext">❄ EXTERIOR (Capa 1 · Lado Frío)</span>
+            <span class="pm-tech-italic" id="lblTotalThick">Espesor: 106,3 mm</span>
+          </div>
+
+          <div class="rt-layer-list" id="layerList"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span class="rt-side-tag int">☀ INTERIOR (Lado Caliente · 19 °C)</span>
+          </div>
+
+          <!-- FRACCIÓN DE ESTRUCTURA (PUENTE TÉRMICO) -->
+          <div class="rt-framing-box" id="framingBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12.5px;">Estructura / Puente Térmico (Sección B)</strong>
+              <span class="rt-help-dot" title="Cuando una capa combina aislante + estructura (ej. lana mineral + pino 2×4&quot; o Metalcon), NCh 853 pondera por fracción de área f.">?</span>
+            </div>
+            <div class="rt-field-grid">
+              <div class="rt-field" style="margin-bottom:0;">
+                <label for="inpFrameFrac">Fracción estructura f (%)</label>
+                <input type="number" class="rt-input" id="inpFrameFrac" min="0" max="45" step="0.5" value="16" />
+              </div>
+              <div class="rt-field" style="margin-bottom:0;">
+                <label for="selScantling">Ayudante escuadría @60cm</label>
+                <select class="rt-select" id="selScantling">
+                  <option value="">Personalizada...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- COLUMNA DERECHA: VISOR 3D/2D + KPIs + PESTAÑAS DE ANÁLISIS -->
+      <main>
+        <!-- VISOR 3D & CORTE 2D -->
+        <section class="rt-card rt-stage-card">
+          <div class="rt-stage-toolbar">
+            <div class="rt-seg" id="viewModeSeg" role="group" aria-label="Modo de visualización">
+              <button type="button" data-view="split" class="is-active">Corte 2D + Modelo 3D</button>
+              <button type="button" data-view="3d">Solo 3D</button>
+              <button type="button" data-view="2d">Solo Corte 2D</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <div class="rt-seg" id="cutModeSeg" role="group" aria-label="Tipo de corte 3D">
+                <button type="button" data-cut="arc" class="is-active">Corte Arco</button>
+                <button type="button" data-cut="step">Escalonado</button>
+                <button type="button" data-cut="full">Completo</button>
+              </div>
+              <button type="button" class="rt-btn sm" id="btnCamIso" title="Vista axonométrica como plano constructivo">Iso</button>
+              <button type="button" class="rt-btn sm" id="btnCamFront">Ext</button>
+              <button type="button" class="rt-btn sm" id="btnCamBack">Int</button>
+              <button type="button" class="rt-btn sm" id="btnCamSide">Corte</button>
+            </div>
+          </div>
+
+          <div class="rt-viewport-split" id="viewportSplit">
+            <div class="rt-box-2d">
+              <span class="rt-box-label">Corte Técnico 2D</span>
+              <div id="section2dHost" style="width:100%;height:100%;"></div>
+            </div>
+            <div class="rt-box-3d">
+              <span class="rt-box-label">Modelo 3D Interactivo (arrastra para rotar)</span>
+              <div class="rt-canvas-3d" id="canvas3dHost"></div>
+              <div class="rt-pins-layer" id="pins3dHost"></div>
+            </div>
+          </div>
+
+          <div class="rt-3d-footer">
+            <div class="rt-slider-group">
+              <label for="rngExplode">Separar capas (Explosión):</label>
+              <input type="range" id="rngExplode" min="0" max="1" step="0.02" value="0" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="chkPins" checked /> Números ①②③
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="chkThermalOverlay" /> Mapa calor 2D
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="chkSubstrates" /> Losas sup/inf 3D
+              </label>
+              <button type="button" class="rt-btn sm" id="btnExport3DPng">PNG 3D</button>
+              <button type="button" class="rt-btn sm" id="btnExport2DSvg">SVG 2D</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TARJETAS KPI DE VEREDICTO NORMATIVO -->
+        <div class="rt-kpi-grid" id="kpiGrid"></div>
+
+        <!-- ASESOR DE MEJORAS REALES (VISIBLE CUANDO HAY PROBLEMAS O FELICITACIÓN) -->
+        <section class="rt-advisor-box" id="advisorBox"></section>
+
+        <!-- PESTAÑAS DE RESULTADOS DETALLADOS Y EDUCACIÓN -->
+        <section class="rt-card">
+          <div class="rt-tabs" role="tablist">
+            <button type="button" class="rt-tab-btn is-active" data-tab="hygro">Análisis Higrotérmico (Glaser)</button>
+            <button type="button" class="rt-tab-btn" data-tab="thermal">Cálculo Térmico Paso a Paso (NCh 853)</button>
+            <button type="button" class="rt-tab-btn" data-tab="learn">Guía Estudiantil &amp; Sitios Oficiales</button>
+          </div>
+
+          <!-- TAB 1: HIGROTÉRMICO -->
+          <div class="rt-tab-pane is-active" id="tab-hygro">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div class="pm-tech-italic" id="hygroSubtitle">Evaluación según Res. Ex. N° 1802 MINVU · Mes crítico de Julio</div>
+              <div class="rt-seg" id="sectionChartSeg">
+                <button type="button" data-sec="0" class="is-active">Sección A (Alma)</button>
+                <button type="button" data-sec="1" id="btnSecBChart">Sección B (Estructura)</button>
+              </div>
+            </div>
+            <div class="rt-charts-grid">
+              <div class="rt-chart-frame" id="tempChartHost"></div>
+              <div class="rt-chart-frame" id="glaserChartHost"></div>
+            </div>
+            <div class="rt-table-wrap" id="hygroTablesHost"></div>
+          </div>
+
+          <!-- TAB 2: TÉRMICO NCh 853 -->
+          <div class="rt-tab-pane" id="tab-thermal">
+            <div id="thermalStepByStep"></div>
+          </div>
+
+          <!-- TAB 3: GUÍA ESTUDIANTIL Y LINKS OFICIALES -->
+          <div class="rt-tab-pane" id="tab-learn">
+            <div class="rt-edu-grid" id="eduGuideHost"></div>
+            <h3 style="margin:18px 0 6px;font-size:15px;font-weight:900;">Sitios y Documentos Oficiales de Chile (MINVU · BCN · INN)</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#475569;">Si estás estudiando o preparando una entrega / expediente DOM, revisa siempre las fuentes oficiales actualizadas:</p>
+            <div class="rt-links-grid">
+              <a class="rt-link-card" href="https://www.minvu.gob.cl/" target="_blank" rel="noopener noreferrer">
+                <strong>Portal Oficial MINVU · Reglamentación Térmica&nbsp;↗</strong>
+                <span>Ministerio de Vivienda y Urbanismo: normativa vigente, noticias y acceso a DITEC.</span>
+              </a>
+              <a class="rt-link-card" href="https://www.minvu.gob.cl/elementos-tecnicos/normas-tecnicas/" target="_blank" rel="noopener noreferrer">
+                <strong>DITEC · Normas Técnicas, LOSCAT y Planillas&nbsp;↗</strong>
+                <span>Listado Oficial de Soluciones Constructivas (LOSCAT) y planillas Excel oficiales de análisis higrotérmico.</span>
+              </a>
+              <a class="rt-link-card" href="https://www.bcn.cl/leychile/navegar?idNorma=8201" target="_blank" rel="noopener noreferrer">
+                <strong>BCN Ley Chile · OGUC (Art. 4.1.10 / DS N° 15)&nbsp;↗</strong>
+                <span>Texto legal actualizado de la Ordenanza General de Urbanismo y Construcciones y sus zonas térmicas A–I.</span>
+              </a>
+              <a class="rt-link-card" href="https://www.inn.cl/" target="_blank" rel="noopener noreferrer">
+                <strong>INN · Normas NCh 853, NCh 1973 y NCh 1079&nbsp;↗</strong>
+                <span>Instituto Nacional de Normalización: metodología de cálculo térmico, condensación y zonificación climática.</span>
+              </a>
+              <a class="rt-link-card" href="https://normastecnicas.minvu.cl/" target="_blank" rel="noopener noreferrer">
+                <strong>Consulta Normas Técnicas MINVU&nbsp;↗</strong>
+                <span>Repositorio público para consultar normas técnicas de edificación e infraestructura en convenio MINVU–INN.</span>
+              </a>
+              <a class="rt-link-card" href="https://www.palmaestro.xyz/" target="_blank" rel="noopener noreferrer">
+                <strong>Más Herramientas Pa´l Maestro&nbsp;↗</strong>
+                <span>Cubicación, dimensionador de planchas, tarifario y guías prácticas de construcción hechas en Chile.</span>
+              </a>
+            </div>
+            <p class="pm-tech-italic" style="margin-top:14px;">
+              * Aviso educativo: esta herramienta replica fielmente la metodología de la planilla oficial MINVU/DITEC (v2026.07.13) para aprender, experimentar y prediseñar soluciones constructivas. Para trámites oficiales ante Direcciones de Obras Municipales (DOM), respalda tu expediente con la planilla oficial vigente del MINVU y firma profesional competente.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: MATERIAL PERSONALIZADO -->
+  <div class="rt-modal-backdrop" id="customMatModal" role="dialog" aria-modal="true" aria-labelledby="customMatTitle">
+    <div class="rt-modal">
+      <div class="rt-card-head">
+        <h2 id="customMatTitle">Crear Material Personalizado</h2>
+        <button type="button" class="rt-icon-btn" id="btnCloseModal">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:#475569;margin-top:0;">Ingresa los valores de la ficha técnica del fabricante o ensayo de laboratorio (λ, μ o Sd). Quedará disponible inmediatamente en el selector de capas.</p>
+      <div class="rt-field">
+        <label for="cmName">Nombre del material</label>
+        <input class="rt-input" id="cmName" placeholder="Ej: Lana de roca 60 kg/m³ (Ficha fabricante)" />
+      </div>
+      <div class="rt-field-grid">
+        <div class="rt-field">
+          <label for="cmLambda">Conductividad λ [W/(m·K)]</label>
+          <input type="number" step="0.001" min="0.005" class="rt-input" id="cmLambda" value="0.038" />
+        </div>
+        <div class="rt-field">
+          <label for="cmMu">Factor resistencia al vapor μ [-]</label>
+          <input type="number" step="1" min="1" class="rt-input" id="cmMu" value="5" />
+        </div>
+        <div class="rt-field">
+          <label for="cmMm">Espesor por defecto [mm]</label>
+          <input type="number" step="1" min="0.1" class="rt-input" id="cmMm" value="50" />
+        </div>
+        <div class="rt-field">
+          <label for="cmTex">Apariencia visual 3D</label>
+          <select class="rt-select" id="cmTex">
+            <option value="wool">Aislante fibroso (lana)</option>
+            <option value="eps">Poliestireno expandido (EPS)</option>
+            <option value="xps">Espuma rígida (XPS / PIR)</option>
+            <option value="wood">Madera</option>
+            <option value="osb">Tablero OSB</option>
+            <option value="fibercement">Fibrocemento / placa exterior</option>
+            <option value="gypsum">Yeso-cartón</option>
+            <option value="brick">Ladrillo / albañilería</option>
+            <option value="concrete">Hormigón / estuco</option>
+            <option value="membrane">Membrana hidrófuga</option>
+            <option value="vapor">Barrera de vapor</option>
+            <option value="metal">Acero / Metalcon</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="rt-btn" id="btnCancelModal">Cancelar</button>
+        <button type="button" class="rt-btn primary" id="btnSaveCustomMat">Guardar y agregar al muro</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
