@@ -1,0 +1,31 @@
+# Mano derecha cartoon — Apuntando (índice largo redondeado hacia adelante/arriba)
+_puno = sphere(0.112, segs=24, rings=16) | scale(1.02, 0.88, 0.95)
+
+# Dedo índice con punta esférica redondita
+_indice = tube([
+  (-0.024, -0.035, 0.042),
+  (-0.026, -0.145, 0.082),
+  (-0.028, -0.245, 0.112)
+], r=0.039)
+_indice_tip = sphere(0.039, segs=14, rings=10) | move(-0.028, -0.245, 0.112)
+
+# Pulgar gordito al costado con punta redonda
+_pulgar = tube([
+  (-0.082, -0.010, 0.020),
+  (-0.106, -0.055, 0.072),
+  (-0.088, -0.095, 0.096)
+], r=0.038)
+_pulgar_tip = sphere(0.038, segs=14, rings=10) | move(-0.088, -0.095, 0.096)
+
+# Bultito suave de los otros dedos doblados
+_dedos_dob = sphere(0.076, segs=18, rings=12)
+  | scale(0.95, 0.84, 0.96)
+  | move(0.048, -0.052, -0.030)
+
+hand_point = _puno
+  | add(_indice) | add(_indice_tip)
+  | add(_pulgar) | add(_pulgar_tip)
+  | add(_dedos_dob)
+  | remesh(voxel_size=0.011)
+  | mat("skin", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=60)

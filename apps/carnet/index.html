@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cuenta y Carnet Pa´l Maestro Chile: crea tu cuenta gratis con @usuario, arma tu Chavalit@ 3D portable, tómate foto de perfil, registra tu firma única y accede a concursos y coleccionables." />
+  <link rel="canonical" href="https://www.palmaestro.xyz/p/carnet.html" />
+  <title>Cuenta y Carnet Pa´l Maestro · Chavalit@ 3D Portable</title>
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261221b" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="pm-carnet-app" id="pmCarnetApp">
+    <!-- ENCABEZADO -->
+    <header class="cr-header">
+      <div class="cr-brand">
+        <div class="cr-brand-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+            <circle cx="8.5" cy="11" r="2.2"/>
+            <path d="M5.5 17c.6-2 1.8-3 3-3s2.4 1 3 3"/>
+            <line x1="14" y1="9.5" x2="19" y2="9.5"/>
+            <line x1="14" y1="13.5" x2="18" y2="13.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cr-brand-row">
+            <h1 class="pm-title-xl cr-title">Cuenta <span class="pm-zine-accent">Pa´l Maestro</span></h1>
+            <span class="pm-badge cr-count-badge" id="crMemberCountBadge">Club del Mesón · Gratis</span>
+          </div>
+          <p class="pm-tech-italic cr-sub">Crea tu cuenta con @usuario, arma tu Chavalit@ 3D portable, saca tu foto de perfil, registra tu firma y colecciona insignias</p>
+        </div>
+      </div>
+
+      <div class="cr-account-bar" id="crAccountBar">
+        <button type="button" class="cr-header-user-btn" id="btnHeaderAccount">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Iniciar sesión / Crear cuenta</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BANNER DE ESTADO NUBE / DEMO -->
+    <div class="cr-mode-banner" id="crModeBanner" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div>
+        <strong>Modo Prueba Local activo:</strong> ya puedes crear cuentas con @usuario, correo y contraseña, probar el inicio/cierre de sesión, foto de perfil, firma y Carnet en este navegador. Al pegar tus llaves de Supabase en <code>config/palmaestro-config.json</code>, todo pasará automáticamente a la nube real.
+      </div>
+    </div>
+
+    <!-- PESTAÑAS PRINCIPALES -->
+    <nav class="cr-tabs" role="tablist" aria-label="Secciones de la cuenta Pa´l Maestro">
+      <button type="button" class="cr-tab is-active" data-tab="account" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>1. Cuenta</span>
+      </button>
+      <button type="button" class="cr-tab" data-tab="avatar" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a7 7 0 0 1 14 0v2"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+        <span>2. Avatar 3D</span>
+      </button>
+      <button type="button" class="cr-tab" data-tab="studio" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>3. Foto y Firma</span>
+      </button>
+      <button type="button" class="cr-tab" data-tab="carnet" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="4" width="20" height="16" rx="2.5"/><line x1="14" y1="9.5" x2="19" y2="9.5"/><line x1="14" y1="13.5" x2="18" y2="13.5"/><circle cx="8" cy="11.5" r="2.2"/></svg>
+        <span>4. Carnet y Colección</span>
+      </button>
+      <button type="button" class="cr-tab" data-tab="exclusives" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>5. Exclusivos</span>
+      </button>
+    </nav>
+
+    <!-- LAYOUT PRINCIPAL: VISOR 3D FIJO A LA IZQUIERDA + PANELES A LA DERECHA -->
+    <div class="cr-workspace">
+      <!-- COLUMNA VISOR 3D -->
+      <aside class="cr-stage-col">
+        <div class="cr-card cr-stage-card">
+          <div class="cr-stage-top">
+            <span class="cr-pill-dark" id="crSocioPill">CHAVALIT@ 3D · VISTA PREVIA</span>
+            <div class="cr-stage-btns">
+              <button type="button" class="cr-mini-btn" id="btnResetCam">Centrar</button>
+              <button type="button" class="cr-mini-btn" id="btnFlipBack">Espalda</button>
+              <button type="button" class="cr-mini-btn cr-mini-yellow" id="btnRandomize">Al azar</button>
+            </div>
+          </div>
+
+          <div class="cr-viewport-wrap">
+            <div id="chavalitoViewport" class="cr-viewport" aria-label="Personaje Chavalit@ 3D interactivo"></div>
+            <div id="photoFlash" class="cr-flash" aria-hidden="true"></div>
+            <div class="cr-viewport-hint">Arrastra para rotar 360° · Rueda para acercar</div>
+          </div>
+
+          <div class="cr-stage-actions">
+            <button type="button" class="cr-btn-primary" id="btnQuickSave">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span id="btnQuickSaveLabel">Crear cuenta y guardar</span>
+            </button>
+            <div class="cr-stage-subrow">
+              <button type="button" class="cr-btn-sec" id="btnQuickPhoto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Tomar foto
+              </button>
+              <button type="button" class="cr-btn-sec" id="btnQuickSip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/></svg>
+                Tomar mate
+              </button>
+              <button type="button" class="cr-btn-sec" id="btnQuickSign3D">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                Ver firma 3D
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLUMNA DERECHA: PANELES POR PESTAÑA -->
+      <main class="cr-panels-col">
+        <!-- ==================== TAB 1: CUENTA ==================== -->
+        <section class="cr-panel is-active" id="panel-account">
+          <!-- Estado NO logueado -->
+          <div class="cr-card" id="boxAuthLoggedOut">
+            <div class="cr-auth-switch" role="tablist">
+              <button type="button" class="cr-switch-btn is-active" id="btnModeSignup">Crear cuenta gratis</button>
+              <button type="button" class="cr-switch-btn" id="btnModeLogin">Ya tengo cuenta</button>
+            </div>
+
+            <!-- Formulario Registro -->
+            <form id="formSignup" class="cr-form" novalidate>
+              <h2 class="cr-card-h2">Crea tu Cuenta Pa´l Maestro</h2>
+              <p class="cr-muted">Guarda tu Chavalit@ 3D, tu foto de perfil, tu firma única y tus coleccionables para usarlos en todas las apps de Pa´l Maestro.</p>
+
+              <div class="cr-grid-2">
+                <label class="cr-field">
+                  <span>Nombre de usuario (@usuario)</span>
+                  <div class="cr-input-prefix">
+                    <span>@</span>
+                    <input type="text" id="regUsername" maxlength="20" placeholder="maestro_lucho" autocomplete="username" required />
+                  </div>
+                  <small class="cr-hint-line" id="regUsernameStatus">3 a 20 caracteres: letras, números, punto o guión</small>
+                </label>
+
+                <label class="cr-field">
+                  <span>Apodo / Nombre visible</span>
+                  <input type="text" id="regNickname" maxlength="26" placeholder="Ej: Maestro Lucho" required />
+                </label>
+              </div>
+
+              <div class="cr-grid-2">
+                <label class="cr-field">
+                  <span>Correo electrónico</span>
+                  <input type="email" id="regEmail" placeholder="tu@correo.cl" autocomplete="email" required />
+                </label>
+
+                <label class="cr-field">
+                  <span>Contraseña (mín. 6 caracteres)</span>
+                  <input type="password" id="regPassword" minlength="6" placeholder="••••••••" autocomplete="new-password" required />
+                </label>
+              </div>
+
+              <div class="cr-grid-2">
+                <label class="cr-field">
+                  <span>Especialidad / Rubro</span>
+                  <select id="regSpecialty">
+                    <option value="Maestro Chasquilla">Maestro Chasquilla</option>
+                    <option value="Maestro Creador">Maestro Creador</option>
+                    <option value="Construcción / Obra">Construcción / Obra</option>
+                    <option value="Arquitectura / Diseño">Arquitectura / Diseño</option>
+                    <option value="Carpintero / Mueblista">Carpintero / Mueblista</option>
+                    <option value="Electricidad / Gasfitería">Electricidad / Gasfitería</option>
+                    <option value="Gamer / Creador Digital">Gamer / Creador Digital</option>
+                    <option value="Aprendiz del Mesón">Aprendiz del Mesón</option>
+                  </select>
+                </label>
+                <label class="cr-field">
+                  <span>Ciudad o comuna</span>
+                  <input type="text" id="regCity" maxlength="24" value="Santiago, Chile" placeholder="Ej: Concepción, Chile" />
+                </label>
+              </div>
+
+              <button type="submit" class="cr-btn-primary cr-btn-lg" id="btnSubmitSignup">
+                Crear cuenta y guardar mi Chavalit@ 3D
+              </button>
+            </form>
+
+            <!-- Formulario Login -->
+            <form id="formLogin" class="cr-form" hidden novalidate>
+              <h2 class="cr-card-h2">Iniciar sesión</h2>
+              <p class="cr-muted">Entra con tu correo y contraseña para cargar tu Chavalit@ 3D, modificar tu avatar o descargar tu Carnet.</p>
+
+              <label class="cr-field">
+                <span>Correo electrónico</span>
+                <input type="email" id="loginEmail" placeholder="tu@correo.cl" autocomplete="email" required />
+              </label>
+
+              <label class="cr-field">
+                <span>Contraseña</span>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+              </label>
+
+              <button type="submit" class="cr-btn-primary cr-btn-lg" id="btnSubmitLogin">
+                Entrar a mi Cuenta Pa´l Maestro
+              </button>
+            </form>
+
+            <div class="cr-msg" id="authFeedback" hidden></div>
+          </div>
+
+          <!-- Estado LOGUEADO -->
+          <div class="cr-card" id="boxAuthLoggedIn" hidden>
+            <div class="cr-profile-hero">
+              <div class="cr-avatar-ring">
+                <img id="profPhotoCircle" alt="Foto de perfil Chavalit@" hidden />
+                <div id="profPhotoPlaceholder" class="cr-avatar-fallback">PM</div>
+              </div>
+              <div class="cr-profile-meta">
+                <div class="cr-profile-name-row">
+                  <h2 id="profDisplayNick">Maestro</h2>
+                  <span class="cr-badge-yellow" id="profMemberBadge">N° 00001</span>
+                </div>
+                <div class="cr-profile-handle" id="profDisplayHandle">@usuario</div>
+                <div class="cr-profile-email" id="profDisplayEmail">correo@ejemplo.cl</div>
+              </div>
+              <button type="button" class="cr-btn-danger-sm" id="btnSignOut">Cerrar sesión</button>
+            </div>
+
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Nombre visible / Apodo</span>
+                <input type="text" id="editNickname" maxlength="26" />
+              </label>
+              <label class="cr-field">
+                <span>Especialidad / Rubro</span>
+                <select id="editSpecialty">
+                  <option value="Maestro Chasquilla">Maestro Chasquilla</option>
+                  <option value="Maestro Creador">Maestro Creador</option>
+                  <option value="Construcción / Obra">Construcción / Obra</option>
+                  <option value="Arquitectura / Diseño">Arquitectura / Diseño</option>
+                  <option value="Carpintero / Mueblista">Carpintero / Mueblista</option>
+                  <option value="Electricidad / Gasfitería">Electricidad / Gasfitería</option>
+                  <option value="Gamer / Creador Digital">Gamer / Creador Digital</option>
+                  <option value="Aprendiz del Mesón">Aprendiz del Mesón</option>
+                </select>
+              </label>
+              <label class="cr-field">
+                <span>Ciudad o comuna</span>
+                <input type="text" id="editCity" maxlength="24" />
+              </label>
+              <label class="cr-field">
+                <span>Instagram / TikTok (opcional)</span>
+                <input type="text" id="editInstagram" maxlength="24" placeholder="@tu_red" />
+              </label>
+            </div>
+
+            <div class="cr-btn-row">
+              <button type="button" class="cr-btn-primary" id="btnSaveProfileChanges">Guardar cambios de perfil y avatar</button>
+              <button type="button" class="cr-btn-sec" id="btnGoToStudio">Cambiar foto / firma</button>
+            </div>
+          </div>
+
+          <!-- ONBOARDING DE AFICIONES / EQUIPO -->
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <div>
+                <h2 class="cr-card-h2">¿De qué eres hincha?</h2>
+                <p class="cr-muted">Elige tu pasión y viste a tu Chavalit@ al tiro con la camiseta oficial de tu equipo (35 equipos + ropa de obra).</p>
+              </div>
+              <span class="cr-pill-light" id="selectedTeamPill">Sin equipo</span>
+            </div>
+
+            <div class="cr-cat-pills" id="onboardCats">
+              <button type="button" class="cr-cat-pill is-active" data-cat="futbol">Fútbol Chile (10)</button>
+              <button type="button" class="cr-cat-pill" data-cat="nba">NBA (5)</button>
+              <button type="button" class="cr-cat-pill" data-cat="esports_latam">Esports LATAM (6)</button>
+              <button type="button" class="cr-cat-pill" data-cat="esports_world">Esports Mundo (14)</button>
+              <button type="button" class="cr-cat-pill" data-cat="obra">Obra Pa´l Maestro</button>
+            </div>
+            <div class="cr-team-grid" id="onboardTeamGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: AVATAR 3D ==================== -->
+        <section class="cr-panel" id="panel-avatar">
+          <!-- Expresión, Pose y Bailes -->
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Expresión, Poses y Bailes</h2>
+            <span class="cr-sublabel">Mueca del rostro</span>
+            <div class="cr-chip-grid" id="moodChips"></div>
+            <span class="cr-sublabel">Pose corporal</span>
+            <div class="cr-chip-grid" id="poseChips"></div>
+            <span class="cr-sublabel">Bailes (Emotes)</span>
+            <div class="cr-chip-grid" id="danceChips"></div>
+            <div class="cr-inline-checks">
+              <label class="cr-check"><input type="checkbox" id="chkBlush" /> Mejillas rosadas</label>
+              <label class="cr-check"><input type="checkbox" id="chkMateEnabled" checked /> Llevar mate Pa´l Maestro</label>
+              <label class="cr-check"><input type="checkbox" id="chkMateAuto" checked /> Tomar mate automático</label>
+            </div>
+          </div>
+
+          <!-- Proporciones y Ojos Dibujados -->
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <h2 class="cr-card-h2">Proporciones y Ojos Dibujados</h2>
+              <button type="button" class="cr-mini-btn" id="btnResetProps">Restablecer</button>
+            </div>
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Estilo de ojos a mano</span>
+                <select id="selEyeStyle"></select>
+              </label>
+              <label class="cr-field">
+                <span>Tamaño de ojos: <strong id="valEyeScale">115%</strong></span>
+                <input type="range" id="rngEyeScale" min="70" max="165" value="115" />
+              </label>
+            </div>
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Altura general: <strong id="valCharHeight">100%</strong></span>
+                <input type="range" id="rngCharHeight" min="75" max="130" value="100" />
+              </label>
+              <label class="cr-field">
+                <span>Tamaño cabeza: <strong id="valHeadScale">100%</strong></span>
+                <input type="range" id="rngHeadScale" min="75" max="130" value="100" />
+              </label>
+              <label class="cr-field">
+                <span>Tamaño cuerpo: <strong id="valBodyScale">100%</strong></span>
+                <input type="range" id="rngBodyScale" min="75" max="130" value="100" />
+              </label>
+              <label class="cr-field">
+                <span>Tamaño manos: <strong id="valHandScale">100%</strong></span>
+                <input type="range" id="rngHandScale" min="75" max="135" value="100" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Pelo, Gorro, Lentes, Barba, Extras -->
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Estilo: Pelo, Gorros, Lentes y Accesorios</h2>
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Pelo 3D</span>
+                <select id="selHair"></select>
+              </label>
+              <label class="cr-field">
+                <span>Color pelo y barba</span>
+                <input type="color" id="colHair" value="#2B211E" />
+              </label>
+            </div>
+
+            <div class="cr-glb-box">
+              <input type="file" id="fileHairGlb" accept=".glb,.gltf" hidden />
+              <button type="button" class="cr-mini-btn" id="btnImportHair">Importar pelo propio (.glb)</button>
+              <div class="cr-glb-sliders" id="customHairSliders" hidden>
+                <label>Escala <input type="range" id="rngHairSc" min="60" max="150" value="100" /></label>
+                <label>Altura <input type="range" id="rngHairY" min="-35" max="35" value="0" /></label>
+              </div>
+            </div>
+
+            <div class="cr-grid-3">
+              <label class="cr-field">
+                <span>Gorro / Casco</span>
+                <select id="selHat"></select>
+              </label>
+              <label class="cr-field">
+                <span>Color base gorro</span>
+                <input type="color" id="colHat" value="#C92325" />
+              </label>
+              <label class="cr-field">
+                <span>Color detalle gorro</span>
+                <input type="color" id="colHatSec" value="#1F2536" />
+              </label>
+            </div>
+
+            <div class="cr-grid-3">
+              <label class="cr-field">
+                <span>Lentes</span>
+                <select id="selGlasses"></select>
+              </label>
+              <label class="cr-field">
+                <span>Color marco</span>
+                <input type="color" id="colGlasses" value="#111827" />
+              </label>
+              <label class="cr-field">
+                <span>Barba / Bigote</span>
+                <select id="selBeard"></select>
+              </label>
+            </div>
+
+            <div class="cr-grid-3">
+              <label class="cr-field">
+                <span>Extra cabeza</span>
+                <select id="selExtra"></select>
+              </label>
+              <label class="cr-field">
+                <span>Color cintillo</span>
+                <input type="color" id="colHpBand" value="#1F2536" />
+              </label>
+              <label class="cr-field">
+                <span>Color almohadillas</span>
+                <input type="color" id="colHpPad" value="#C92325" />
+              </label>
+            </div>
+
+            <div class="cr-grid-4">
+              <label class="cr-field">
+                <span>Piel</span>
+                <input type="color" id="colSkin" value="#FFFFFF" />
+              </label>
+              <label class="cr-field">
+                <span>Cuerpo</span>
+                <input type="color" id="colBody" value="#FFFFFF" />
+              </label>
+              <label class="cr-field">
+                <span>Trazo tinta</span>
+                <input type="color" id="colInk" value="#111827" />
+              </label>
+              <label class="cr-field">
+                <span>Color mate</span>
+                <input type="color" id="colMate" value="#8F5729" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Camiseta y Stickers -->
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Camiseta, Dorsal y Stickers en el Cuerpo</h2>
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Categoría</span>
+                <select id="selJerseyCat">
+                  <option value="all">Todos los equipos (37)</option>
+                  <option value="futbol">Fútbol Chile (10)</option>
+                  <option value="nba">NBA Básquetbol (5)</option>
+                  <option value="esports_latam">Esports LATAM (6)</option>
+                  <option value="esports_world">Esports Mundo (14)</option>
+                  <option value="obra">Obra Pa´l Maestro (2)</option>
+                </select>
+              </label>
+              <label class="cr-field">
+                <span>Camiseta</span>
+                <select id="selJersey"></select>
+              </label>
+            </div>
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Nombre espalda</span>
+                <input type="text" id="txtJerseyName" maxlength="12" value="MAESTRO" />
+              </label>
+              <label class="cr-field">
+                <span>Número dorsal</span>
+                <input type="text" id="txtJerseyNum" maxlength="3" value="10" />
+              </label>
+            </div>
+
+            <div class="cr-divider"></div>
+
+            <div class="cr-grid-2">
+              <label class="cr-field">
+                <span>Sticker troquelado</span>
+                <select id="selSticker"></select>
+              </label>
+              <label class="cr-field">
+                <span>Lado del cuerpo</span>
+                <select id="selStickerSide">
+                  <option value="front">Pecho (frente)</option>
+                  <option value="back">Espalda</option>
+                </select>
+              </label>
+            </div>
+            <div class="cr-grid-3">
+              <label class="cr-field"><span>Posición X</span><input type="range" id="rngStX" min="-80" max="80" value="0" /></label>
+              <label class="cr-field"><span>Posición Y</span><input type="range" id="rngStY" min="-60" max="70" value="10" /></label>
+              <label class="cr-field"><span>Tamaño</span><input type="range" id="rngStS" min="55" max="150" value="100" /></label>
+            </div>
+            <div class="cr-btn-row">
+              <button type="button" class="cr-mini-btn cr-mini-yellow" id="btnAddSticker">Pegar sticker</button>
+              <button type="button" class="cr-mini-btn" id="btnUndoSticker">Quitar último</button>
+              <button type="button" class="cr-mini-btn" id="btnClearStickers">Limpiar todos</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: FOTO Y FIRMA ==================== -->
+        <section class="cr-panel" id="panel-studio">
+          <!-- Estudio de Foto de Perfil -->
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Estudio de Foto de Perfil</h2>
+            <p class="cr-muted">Gira tu Chavalit@ en el visor 3D como quieras, elige un fondo de estudio y dispara la foto oficial para tu cuenta, la barra de Pa´l Maestro y tus juegos futuros.</p>
+
+            <span class="cr-sublabel">Fondo de estudio</span>
+            <div class="cr-bg-swatches" id="studioBgSwatches"></div>
+
+            <div class="cr-studio-row">
+              <p class="cr-muted">Rota o acerca a tu Chavalit@ en el visor 3D: la foto se captura desde el <strong>ángulo exacto</strong> que se ve en pantalla.</p>
+            </div>
+
+            <div class="cr-btn-row">
+              <button type="button" class="cr-btn-primary" id="btnTakeProfilePhoto">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Tomar Foto de Perfil
+              </button>
+              <button type="button" class="cr-btn-sec" id="btnDownloadPhoto" disabled>Descargar Foto</button>
+            </div>
+
+            <div class="cr-photo-previews">
+              <div class="cr-photo-slot">
+                <span>Vista circular (Portada y Apps)</span>
+                <div class="cr-preview-circle-wrap">
+                  <img id="studioPreviewCircle" alt="Foto circular Chavalit@" hidden />
+                  <span id="studioPreviewEmpty" class="cr-empty-txt">Sin foto aún</span>
+                </div>
+              </div>
+              <div class="cr-photo-slot">
+                <span>Vista cuadrada (Carnet)</span>
+                <div class="cr-preview-square-wrap">
+                  <img id="studioPreviewSquare" alt="Foto cuadrada Chavalit@" hidden />
+                  <span id="studioPreviewEmptySq" class="cr-empty-txt">Toma tu foto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firma Única a Mano Alzada -->
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <div>
+                <h2 class="cr-card-h2">Firma Única a Mano Alzada</h2>
+                <p class="cr-muted">Dibuja tu firma con el mouse o el dedo. Genera un código identificador único y tu Chavalit@ puede escribirla en vivo con su plumón 3D.</p>
+              </div>
+              <span class="cr-badge-yellow" id="sigCodeBadge">#PM-0000</span>
+            </div>
+
+            <div class="cr-sig-wrap">
+              <canvas id="sigPad" width="460" height="160" aria-label="Pizarra de firma a mano alzada"></canvas>
+            </div>
+
+            <div class="cr-btn-row">
+              <button type="button" class="cr-btn-primary" id="btnPlaySign3D">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Ver al Chavalit@ firmar en 3D
+              </button>
+              <button type="button" class="cr-btn-sec" id="btnDemoSig">Usar firma ejemplo</button>
+              <button type="button" class="cr-btn-sec" id="btnClearSig">Borrar firma</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: CARNET Y COLECCIÓN ==================== -->
+        <section class="cr-panel" id="panel-carnet">
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <div>
+                <h2 class="cr-card-h2">Tu Carnet Oficial Pa´l Maestro</h2>
+                <p class="cr-muted">Incluye tu foto de perfil 3D, tu @usuario, equipo favorito, firma registrada y código único.</p>
+              </div>
+              <button type="button" class="cr-mini-btn" id="btnRefreshCarnet">Actualizar vista</button>
+            </div>
+
+            <div class="cr-carnet-frame">
+              <img id="carnetPreviewImg" alt="Vista previa del Carnet Pa´l Maestro" />
+            </div>
+
+            <div class="cr-btn-row">
+              <button type="button" class="cr-btn-primary" id="btnDownloadCarnet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar Carnet PNG
+              </button>
+              <button type="button" class="cr-btn-story" id="btnDownloadStory">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                Historia IG 9:16
+              </button>
+            </div>
+          </div>
+
+          <!-- Vitrina Coleccionable -->
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <div>
+                <h2 class="cr-card-h2">Tu Colección e Insignias</h2>
+                <p class="cr-muted">Desbloquea insignias usando tu cuenta y preparándote para nuevos objetos coleccionables del Mesón.</p>
+              </div>
+              <span class="cr-badge-yellow" id="collectionPointsBadge">0 pts</span>
+            </div>
+            <div class="cr-collection-grid" id="collectionGrid"></div>
+          </div>
+
+          <!-- Portabilidad entre Apps -->
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Avatar 3D Portable para Otras Apps</h2>
+            <p class="cr-muted">Tu personaje (<code>avatar_json v2</code>), tu foto de perfil y tu firma quedan guardados en formato estándar para que cualquier futura app o juego de Pa´l Maestro pueda cargar tu Chavalit@ solo con tu <code>@usuario</code>.</p>
+            <div class="cr-btn-row">
+              <button type="button" class="cr-btn-sec" id="btnCopyPortableJson">Copiar JSON portable</button>
+              <button type="button" class="cr-btn-sec" id="btnDownloadPortableJson">Descargar perfil .json</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: EXCLUSIVOS Y CONCURSOS ==================== -->
+        <section class="cr-panel" id="panel-exclusives">
+          <div class="cr-card">
+            <div class="cr-head-inline">
+              <div>
+                <h2 class="cr-card-h2">Recursos Exclusivos del Mesón</h2>
+                <p class="cr-muted">Planillas, guías y descargas gratis reservadas para socios con Cuenta Pa´l Maestro.</p>
+              </div>
+              <span class="cr-pill-light" id="exclusivesLockPill">Requiere cuenta</span>
+            </div>
+            <div class="cr-resources-grid" id="resourcesGrid"></div>
+          </div>
+
+          <div class="cr-card">
+            <h2 class="cr-card-h2">Concursos y Sorteos Activos</h2>
+            <p class="cr-muted">Participa en 1 clic con tu @usuario y número de socio.</p>
+            <div class="cr-contests-list" id="contestsList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="cr-toast" id="crToast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js?v=20261221d"></script>
+</body>
+</html>

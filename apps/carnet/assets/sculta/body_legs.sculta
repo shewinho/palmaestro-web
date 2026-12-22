@@ -1,0 +1,21 @@
+# Cuerpo + piernitas Chavalit@ en una sola malla orgánica continua (sin cortes de outline!)
+# Calibrado exactamente a las dimensiones de chavalito-lab.html (Z-up -> Y-up en glTF)
+
+_torso = sphere(1.0, segs=30, rings=20)
+  | scale(0.32, 0.25, 0.37)
+  | move(0, 0, 0.51)
+
+_legL = sphere(1.0, segs=22, rings=14)
+  | scale(0.115, 0.16, 0.155)
+  | move(-0.155, 0, 0.145)
+
+_legR = sphere(1.0, segs=22, rings=14)
+  | scale(0.115, 0.16, 0.155)
+  | move(0.155, 0, 0.145)
+
+body_legs = _torso
+  | add(_legL)
+  | add(_legR)
+  | remesh(voxel_size=0.022)
+  | mat("body", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=65)

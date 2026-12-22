@@ -1,0 +1,19 @@
+# Mano derecha cartoon — Pulgar Arriba / Bacán (punta redonda y nudillos suaves)
+_puno = sphere(0.118, segs=24, rings=16) | scale(1.06, 0.88, 0.95)
+_nudillos = sphere(0.082, segs=18, rings=12)
+  | scale(0.92, 0.72, 0.96)
+  | move(0.045, -0.062, -0.012)
+
+_pulgar = tube([
+  (-0.058, -0.018, 0.050),
+  (-0.070, -0.026, 0.145),
+  (-0.056, -0.020, 0.218)
+], r=0.043)
+_pulgar_tip = sphere(0.043, segs=14, rings=10) | move(-0.056, -0.020, 0.218)
+
+hand_thumbsup = _puno
+  | add(_nudillos)
+  | add(_pulgar) | add(_pulgar_tip)
+  | remesh(voxel_size=0.011)
+  | mat("skin", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=60)

@@ -1,0 +1,82 @@
+# Pelo 6 v7: CORTE LIBRITO DELGADO Y DE LINEAS RECTAS A LOS LADOS (frente intacto!)
+# 2 partes (--scene): base_librito (delgado/recto) + mechones_frente (intacto!)
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+# --- PARTE 1: base_librito (costados delgados pegados a la cabeza, líneas rectas, nuca sellada) ---
+# Casquete interno fino que sella la coronilla y nuca (sin abultar los costados!)
+_sello = sphere(1.0, segs=30, rings=18)
+  | scale(0.85, 0.59, 0.63)
+  | move(0, 0.06, 0.14)
+_cut_cara = box(2.2, 0.92, 1.42) | move(0, -0.70, -0.10)
+_cut_bajo = box(2.6, 2.2, 0.90)  | move(0, 0.0, -0.68)
+_nuca_base = _sello | cut(_cut_cara) | cut(_cut_bajo)
+
+# Techo superior en 2 planos rectos biselados tipo "libro abierto" (más juntos al centro, líneas rectas!)
+_topL = box(0.92, 1.06, 0.24)
+  | bevel(all, 0.08, segs=2)
+  | rot(4, -13, 0)
+  | move(-0.44, 0.08, 0.72)
+
+_topR = box(0.92, 1.06, 0.24)
+  | bevel(all, 0.08, segs=2)
+  | rot(4,  13, 0)
+  | move( 0.44, 0.08, 0.72)
+
+# Cortinas laterales DELGADAS y RECTAS (solo 0.14 de espesor, levemente abiertas en A/trapecio como el boceto rojo!)
+_sideL = box(0.14, 0.94, 0.90)
+  | bevel(all, 0.045, segs=2)
+  | rot(0, 6, 0)
+  | move(-0.88, 0.10, 0.24)
+
+_sideR = box(0.14, 0.94, 0.90)
+  | bevel(all, 0.045, segs=2)
+  | rot(0, -6, 0)
+  | move( 0.88, 0.10, 0.24)
+
+# Placa trasera recta y delgada para cubrir la nuca con el mismo estilo limpio
+_back = box(1.72, 0.18, 0.88)
+  | bevel(all, 0.06, segs=2)
+  | move(0, 0.55, 0.24)
+
+# Partidura en V limpia al centro arriba
+_part_top = cone(0.22, 0.02, 0.50, segs=18)
+  | rot(65, 0, 0)
+  | scale(0.80, 1.3, 1.0)
+  | move(0, -0.36, 0.72)
+
+# Corte inferior limpio horizontal a z=-0.22 (altura borde inferior de lentes)
+_cut_bottom = box(2.8, 2.4, 0.60) | move(0, 0, -0.52)
+
+base_librito = _nuca_base
+  | add(_topL) | add(_topR)
+  | add(_sideL) | add(_sideR)
+  | add(_back)
+  | cut(_part_top)
+  | cut(_cut_bottom)
+  | remesh(voxel_size=0.026)
+  | mat("hair_base", color=(0.24, 0.17, 0.14), roughness=0.6)
+  | smooth(angle=45)
+
+# --- PARTE 2: mechones_frente (INTACTO - los 2 mechones en coma que ya quedaron bien!) ---
+_l1 = sphere(0.15, segs=16, rings=12) | scale(1.15, 0.62, 1.15) | move(-0.08, -0.34, 0.74)
+_l2 = sphere(0.18, segs=16, rings=12) | scale(1.15, 0.58, 1.15) | move(-0.24, -0.44, 0.76)
+_l3 = sphere(0.17, segs=16, rings=12) | scale(1.05, 0.55, 1.20) | move(-0.40, -0.52, 0.66)
+_l4 = sphere(0.14, segs=16, rings=12) | scale(0.90, 0.52, 1.25) | move(-0.48, -0.56, 0.50)
+_l5 = sphere(0.095, segs=14, rings=10)| scale(0.80, 0.50, 1.30) | move(-0.46, -0.58, 0.36)
+_l6 = sphere(0.055, segs=12, rings=8) | scale(0.75, 0.50, 1.35) | move(-0.42, -0.59, 0.25)
+
+_r1 = sphere(0.15, segs=16, rings=12) | scale(1.15, 0.62, 1.15) | move( 0.08, -0.34, 0.74)
+_r2 = sphere(0.18, segs=16, rings=12) | scale(1.15, 0.58, 1.15) | move( 0.24, -0.44, 0.77)
+_r3 = sphere(0.17, segs=16, rings=12) | scale(1.05, 0.55, 1.20) | move( 0.38, -0.52, 0.67)
+_r4 = sphere(0.14, segs=16, rings=12) | scale(0.90, 0.52, 1.25) | move( 0.42, -0.56, 0.52)
+_r5 = sphere(0.095, segs=14, rings=10)| scale(0.80, 0.50, 1.30) | move( 0.38, -0.58, 0.39)
+_r6 = sphere(0.055, segs=12, rings=8) | scale(0.75, 0.50, 1.35) | move( 0.33, -0.59, 0.29)
+
+_arch = sphere(0.28, segs=18, rings=12) | scale(0.85, 1.5, 1.1) | move(0, -0.56, 0.36)
+
+mechones_frente = _l1 | add(_l2) | add(_l3) | add(_l4) | add(_l5) | add(_l6)
+  | add(_r1) | add(_r2) | add(_r3) | add(_r4) | add(_r5) | add(_r6)
+  | cut(_arch)
+  | remesh(voxel_size=0.020)
+  | mat("hair_front", color=(0.24, 0.17, 0.14), roughness=0.6)
+  | smooth(angle=65)

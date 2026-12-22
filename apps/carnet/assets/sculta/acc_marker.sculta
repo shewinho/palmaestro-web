@@ -1,0 +1,23 @@
+# Plumón 3D Pa'l Maestro para que el Chavalit@ escriba la firma a mano alzada!
+# Punta fina hacia -Y (+Z en glTF, apuntando hacia el frente para dibujar!)
+
+cuerpo = cyl(0.044, 0.34, segs=18, axis=y)
+  | mat("cuerpo", color=(1.0, 0.82, 0.0), roughness=0.4)
+  | smooth(angle=45)
+
+tapa = cyl(0.048, 0.09, segs=18, axis=y)
+  | move(0, 0.19, 0)
+  | mat("tapa", color=(0.12, 0.15, 0.21), roughness=0.5)
+  | smooth(angle=45)
+
+cono = cone(0.044, 0.017, 0.09, segs=18)
+  | rot(90, 0, 0)
+  | move(0, -0.215, 0)
+  | mat("cono", color=(0.12, 0.15, 0.21), roughness=0.5)
+  | smooth(angle=45)
+
+punta = cone(0.016, 0.004, 0.055, segs=14)
+  | rot(90, 0, 0)
+  | move(0, -0.285, 0)
+  | mat("punta", color=(0.79, 0.14, 0.15), roughness=0.4)
+  | smooth(angle=45)

@@ -1,0 +1,48 @@
+# Gorro 1 v2: JOCKEY / GORRA MULTI-PARTE DETALLADA (--scene)
+# Partes diferenciadas: copa + visera + parche_frente + boton + broche_trasero
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+_domo_raw = sphere(1.0, segs=32, rings=20)
+  | scale(0.86, 0.63, 0.46)
+  | move(0, 0.02, 0.48)
+_cut_bajo = box(3.0, 3.0, 1.2) | move(0, 0, -0.17)
+copa = _domo_raw | cut(_cut_bajo)
+  | mat("copa", color=(0.79, 0.14, 0.15), roughness=0.55)
+  | smooth(angle=55)
+
+# Banda inferior / reborde ajustado
+borde = torus(0.75, 0.042, segs=32, rings=12)
+  | scale(1.13, 0.84, 1.0)
+  | move(0, 0.02, 0.45)
+  | mat("borde", color=(0.12, 0.15, 0.22), roughness=0.6)
+  | smooth(angle=55)
+
+# Visera curva gruesa diferenciada (color acento!)
+visera = sphere(1.0, segs=28, rings=14)
+  | scale(0.76, 0.56, 0.068)
+  | rot(9, 0, 0)
+  | move(0, -0.60, 0.44)
+  | mat("visera", color=(0.12, 0.15, 0.22), roughness=0.5)
+  | smooth(angle=55)
+
+# Parche frontal bordado en el frente de la copa
+parche = box(0.36, 0.08, 0.20)
+  | bevel(all, 0.025, segs=2)
+  | rot(26, 0, 0)
+  | move(0, -0.52, 0.65)
+  | mat("parche", color=(1.0, 0.82, 0.0), roughness=0.5)
+  | smooth(angle=45)
+
+# Botón superior diferenciado
+boton = sphere(0.088, segs=18, rings=12)
+  | scale(1.12, 1.12, 0.62)
+  | move(0, 0.02, 0.94)
+  | mat("boton", color=(0.12, 0.15, 0.22), roughness=0.5)
+  | smooth(angle=55)
+
+# Broche trasero snapback
+broche = box(0.38, 0.07, 0.10)
+  | bevel(all, 0.02, segs=2)
+  | move(0, 0.63, 0.48)
+  | mat("broche", color=(0.12, 0.15, 0.22), roughness=0.5)
+  | smooth(angle=45)

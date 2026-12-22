@@ -1,0 +1,61 @@
+# Accesorio 1 v2: AUDIFONOS OVER-EAR PRO MULTI-PARTE (--scene)
+# 6 partes diferenciadas: cintillo + cojin_top + brazos_metal + copas + anillos_acento + pads!
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+# 1) Arco exterior del cintillo (base)
+cintillo = tube([
+  (-0.88, 0.0, 0.36),
+  (-0.78, 0.0, 0.56),
+  (-0.58, 0.0, 0.72),
+  (-0.32, 0.0, 0.82),
+  ( 0.00, 0.0, 0.85),
+  ( 0.32, 0.0, 0.82),
+  ( 0.58, 0.0, 0.72),
+  ( 0.78, 0.0, 0.56),
+  ( 0.88, 0.0, 0.36)
+], r=0.072)
+  | scale(1.0, 1.45, 1.0)
+  | mat("cintillo", color=(0.12, 0.15, 0.22), roughness=0.45)
+  | smooth(angle=55)
+
+# 2) Cojín acolchado superior debajo del cintillo (color acento!)
+cojin_top = tube([
+  (-0.48, 0.0, 0.69),
+  (-0.24, 0.0, 0.76),
+  ( 0.00, 0.0, 0.78),
+  ( 0.24, 0.0, 0.76),
+  ( 0.48, 0.0, 0.69)
+], r=0.056)
+  | scale(1.0, 1.35, 1.0)
+  | mat("cojin", color=(0.79, 0.14, 0.15), roughness=0.75)
+  | smooth(angle=55)
+
+# 3) Brazos / extensores metálicos plateados conectando cintillo -> bisagra -> copa!
+_armL = tube([(-0.88, 0.0, 0.38), (-0.94, 0.0, 0.22), (-0.98, 0.0, 0.02)], r=0.036)
+_armR = tube([( 0.88, 0.0, 0.38), ( 0.94, 0.0, 0.22), ( 0.98, 0.0, 0.02)], r=0.036)
+_hingeL = box(0.11, 0.13, 0.10) | bevel(all, 0.02, segs=2) | move(-0.88, 0.0, 0.35)
+_hingeR = box(0.11, 0.13, 0.10) | bevel(all, 0.02, segs=2) | move( 0.88, 0.0, 0.35)
+brazos = _armL | add(_armR) | add(_hingeL) | add(_hingeR)
+  | mat("metal", color=(0.82, 0.85, 0.90), metallic=0.85, roughness=0.25)
+  | smooth(angle=45)
+
+# 4) Carcasas exteriores de las copas (ovaladas con forma pro!)
+_copaL = sphere(0.24, segs=24, rings=16) | scale(0.55, 0.92, 1.15) | move(-0.92, 0.0, 0.02)
+_copaR = sphere(0.24, segs=24, rings=16) | scale(0.55, 0.92, 1.15) | move( 0.92, 0.0, 0.02)
+copas = _copaL | add(_copaR)
+  | mat("copas", color=(0.12, 0.15, 0.22), roughness=0.4)
+  | smooth(angle=55)
+
+# 5) Anillos / placas exteriores de acento en cada copa (estilo gamer/estudio!)
+_ringL = torus(0.14, 0.032, segs=22, rings=10) | rot(0, 90, 0) | scale(0.85, 0.92, 1.12) | move(-1.04, 0.0, 0.02)
+_ringR = torus(0.14, 0.032, segs=22, rings=10) | rot(0, 90, 0) | scale(0.85, 0.92, 1.12) | move( 1.04, 0.0, 0.02)
+anillos = _ringL | add(_ringR)
+  | mat("anillos", color=(0.79, 0.14, 0.15), roughness=0.45)
+  | smooth(angle=55)
+
+# 6) Almohadillas gruesas interiores acolchadas contra la cabeza!
+_padL = torus(0.18, 0.072, segs=24, rings=14) | rot(0, 90, 0) | scale(0.85, 0.94, 1.14) | move(-0.83, 0.0, 0.02)
+_padR = torus(0.18, 0.072, segs=24, rings=14) | rot(0, 90, 0) | scale(0.85, 0.94, 1.14) | move( 0.83, 0.0, 0.02)
+pads = _padL | add(_padR)
+  | mat("pads", color=(0.79, 0.14, 0.15), roughness=0.75)
+  | smooth(angle=60)

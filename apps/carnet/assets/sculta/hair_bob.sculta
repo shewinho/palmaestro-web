@@ -1,0 +1,33 @@
+# Pelo 3: Melena / Bob cartoon suave con casco squircle completo (CERO huecos 360°!)
+# Cabeza squircle: rx=0.82, ry=0.56, rz=0.64
+
+_casco = box(1.82, 0.96, 1.08)
+  | bevel("all", 0.28, segs=4)
+  | move(0, 0.22, 0.24)
+
+_corona = sphere(1.0, segs=28, rings=18)
+  | scale(0.95, 0.68, 0.48)
+  | move(0, 0.04, 0.38)
+
+_nuca = box(1.78, 0.66, 0.72)
+  | bevel("all", 0.24, segs=4)
+  | move(0, 0.34, -0.26)
+
+# Caídas laterales suaves (abrazan la cabeza a los costados)
+_ladoL = box(0.38, 0.62, 0.92)
+  | bevel("all", 0.15, segs=4)
+  | move(-0.82, 0.04, -0.08)
+
+_ladoR = box(0.38, 0.62, 0.92)
+  | bevel("all", 0.15, segs=4)
+  | move( 0.82, 0.04, -0.08)
+
+# Chasquilla redondita arriba de los lentes
+_bangs = sphere(1.0, segs=22, rings=14)
+  | scale(0.78, 0.26, 0.24)
+  | move(0, -0.45, 0.55)
+
+hair_bob = _casco | add(_corona) | add(_nuca) | add(_ladoL) | add(_ladoR) | add(_bangs)
+  | remesh(voxel_size=0.038)
+  | mat("hair", color=(0.24, 0.14, 0.10), roughness=0.65)
+  | smooth(angle=65)

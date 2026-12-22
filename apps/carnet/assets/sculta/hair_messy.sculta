@@ -1,0 +1,30 @@
+# Pelo 2: Chascón / Desordenado cartoon con casco squircle completo (CERO huecos 360°!)
+# Cabeza squircle: rx=0.82, ry=0.56, rz=0.64
+
+_casco = box(1.80, 0.94, 1.00)
+  | bevel("all", 0.28, segs=4)
+  | move(0, 0.22, 0.26)
+
+_base = sphere(1.0, segs=28, rings=18)
+  | scale(0.94, 0.66, 0.44)
+  | move(0, 0.04, 0.42)
+
+# Mechones frontales cayendo hacia la frente
+_f1 = sphere(0.24, segs=16, rings=12) | scale(1.1, 0.8, 1.3) | rot(20, 0, -15) | move(-0.46, -0.34, 0.58)
+_f2 = sphere(0.25, segs=16, rings=12) | scale(1.2, 0.8, 1.2) | rot(25, 0, 5)   | move(-0.10, -0.44, 0.62)
+_f3 = sphere(0.24, segs=16, rings=12) | scale(1.1, 0.8, 1.2) | rot(22, 0, 18)  | move( 0.34, -0.40, 0.60)
+_f4 = sphere(0.22, segs=16, rings=12) | scale(1.0, 0.85, 1.2)| rot(12, 0, 28)  | move( 0.66, -0.22, 0.52)
+
+# Puntas rebeldes arriba
+_t1 = tube([(-0.25, 0.0, 0.60), (-0.42, -0.05, 0.84), (-0.52, -0.08, 0.90)], r=0.11)
+_t1p = sphere(0.085, segs=12, rings=8) | move(-0.52, -0.08, 0.90)
+_t2 = tube([( 0.02, 0.05, 0.62), ( 0.08, -0.04, 0.88), ( 0.24, -0.08, 0.93)], r=0.12)
+_t2p = sphere(0.09, segs=12, rings=8) | move(0.24, -0.08, 0.93)
+_t3 = tube([( 0.35, 0.08, 0.56), ( 0.58, 0.04, 0.78), ( 0.70, 0.02, 0.82)], r=0.105)
+_t3p = sphere(0.08, segs=12, rings=8) | move(0.70, 0.02, 0.82)
+
+hair_messy = _casco | add(_base) | add(_f1) | add(_f2) | add(_f3) | add(_f4)
+  | add(_t1) | add(_t1p) | add(_t2) | add(_t2p) | add(_t3) | add(_t3p)
+  | remesh(voxel_size=0.038)
+  | mat("hair", color=(0.18, 0.14, 0.12), roughness=0.65)
+  | smooth(angle=65)

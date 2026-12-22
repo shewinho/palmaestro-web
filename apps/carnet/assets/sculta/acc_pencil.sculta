@@ -1,0 +1,20 @@
+# Accesorio 2: Lápiz de Carpintero Pa'l Maestro en la oreja derecha
+# Origen = centro de cabeza (rx=0.82, ry_front=-0.56, rz_top=+0.64)
+
+cuerpo = cyl(0.048, 0.62, segs=6, axis=y)
+  | scale(1.0, 1.0, 0.72)
+  | rot(14, 0, -8)
+  | move(0.89, -0.04, 0.14)
+  | mat("lapiz", color=(1.0, 0.82, 0.0), roughness=0.45)
+
+punta = cone(0.045, 0.004, 0.15, segs=8)
+  | rot(-90, 0, 0)
+  | rot(14, 0, -8)
+  | move(0.85, -0.41, 0.05)
+  | mat("punta", color=(0.92, 0.76, 0.56), roughness=0.7)
+
+goma = cyl(0.048, 0.10, segs=12, axis=y)
+  | scale(1.0, 1.0, 0.75)
+  | rot(14, 0, -8)
+  | move(0.93, 0.30, 0.22)
+  | mat("goma", color=(0.96, 0.48, 0.56), roughness=0.8)

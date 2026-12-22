@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Video 3D · Chavalit@s Pa´l Maestro</title>
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #141824;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .st-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .st-wrap { grid-template-columns: 1fr; } }
+    .st-top {
+      max-width: 1440px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #1F2536;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+    .st-top h1 { margin: 0; font-size: 1.15rem; font-weight: 900; color: #FFD000; }
+    .st-top p { margin: 2px 0 0; font-size: 0.78rem; color: #CBD5E1; }
+    .st-panel { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 108px); overflow-y: auto; padding-right: 4px; }
+    .st-card {
+      background: #1F2536;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .st-card h2 { margin: 0; font-size: 0.86rem; font-weight: 900; color: #FFD000; text-transform: uppercase; letter-spacing: 0.04em; }
+    .st-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .st-row > * { flex: 1 1 90px; }
+    .st-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label.st-fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; font-weight: 800; color: #CBD5E1; }
+    input[type="text"], select {
+      width: 100%;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    input[type="range"] { width: 100%; accent-color: #FFD000; }
+    .st-btn {
+      border: 2px solid #0F172A;
+      border-radius: 9px;
+      padding: 7px 10px;
+      background: #334155;
+      color: #F8FAFC;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .st-btn:hover { background: #475569; }
+    .st-btn.is-active, .st-btn.pri { background: #FFD000; color: #111827; }
+    .st-btn.red { background: #C92325; color: #FFFFFF; }
+    .st-btn.green { background: #22C55E; color: #052E16; }
+    .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .st-chips .st-btn { flex: 0 1 auto; padding: 5px 9px; font-size: 0.73rem; }
+    .st-stage {
+      background: #1F2536;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .st-vp {
+      width: 100%;
+      height: calc(100vh - 190px);
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #0F172A;
+      position: relative;
+    }
+    .st-vp canvas { width: 100% !important; height: 100% !important; display: block; }
+    .st-keys {
+      font-size: 0.72rem;
+      color: #94A3B8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .st-keys code { background: #0F172A; color: #FFD000; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+    .st-rec-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      margin-right: 5px;
+      animation: blinkRec 1s infinite;
+    }
+    @keyframes blinkRec { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="st-top">
+    <div>
+      <h1>Estudio de Video 3D · Pa´l Maestro</h1>
+      <p>Modo creador separado del Carnet de usuarios: habla con micrófono en vivo, Chroma Verde, bailes Fortnite y grabación directa</p>
+    </div>
+    <div class="st-row" style="flex:0 0 auto;">
+      <button class="st-btn green" id="btnMic">Activar Micrófono (Hablar)</button>
+      <button class="st-btn red" id="btnRec">Grabar Video .webm</button>
+      <button class="st-btn pri" id="btnSnap">Captura PNG</button>
+      <a class="st-btn" href="./index.html" style="text-decoration:none;text-align:center;">Ir a Cuentas</a>
+    </div>
+  </header>
+
+  <div class="st-wrap">
+    <aside class="st-panel">
+      <!-- 1. Cargar Chavalit@ desde Supabase por @usuario -->
+      <section class="st-card">
+        <h2>1. Cargar personaje desde Cuenta</h2>
+        <div class="st-row">
+          <input type="text" id="inpLoadUser" placeholder="@usuario (ej: tu_usuario)" />
+          <button class="st-btn pri" id="btnLoadUser" style="flex:0 0 auto;">Cargar @</button>
+        </div>
+        <div id="loadStatus" style="font-size:0.74rem;color:#94A3B8;">Carga cualquier Chavalit@ guardado en Supabase o arma uno al vuelo.</div>
+      </section>
+
+      <!-- 2. Fondo, Voz y Cámara -->
+      <section class="st-card">
+        <h2>2. Escena y Cámara</h2>
+        <div class="st-grid-2">
+          <label class="st-fld">Fondo de grabación
+            <select id="selBg">
+              <option value="#00FF00" selected>Chroma Verde (Video)</option>
+              <option value="#0000FF">Chroma Azul</option>
+              <option value="#FFF8EE">Papel Crema Pa´l Maestro</option>
+              <option value="#1C2754">Plano Azul Mesón</option>
+              <option value="#111827">Pizarra Oscura</option>
+            </select>
+          </label>
+          <label class="st-fld">Estilo de ojos
+            <select id="selEyeStyle"></select>
+          </label>
+        </div>
+        <div class="st-row">
+          <button class="st-btn" id="btnCenter">Centrar</button>
+          <button class="st-btn" id="btnFlip">Espalda</button>
+          <button class="st-btn" id="btnSip">Tomar Mate (M)</button>
+          <button class="st-btn" id="btnSign">Firmar 3D (F)</button>
+        </div>
+      </section>
+
+      <!-- 3. Bailes Fortnite y Poses -->
+      <section class="st-card">
+        <h2>3. Bailes Fortnite y Poses</h2>
+        <div class="st-chips" id="danceBtns"></div>
+        <div class="st-chips" id="poseBtns"></div>
+      </section>
+
+      <!-- 4. Expresiones rápidas -->
+      <section class="st-card">
+        <h2>4. Muecas (Teclas 1–9)</h2>
+        <div class="st-chips" id="moodBtns"></div>
+      </section>
+
+      <!-- 5. Proporciones y Cabeza -->
+      <section class="st-card">
+        <h2>5. Proporciones, Ojos y Cabeza</h2>
+        <div class="st-grid-2">
+          <label class="st-fld">Altura <span id="vH">100%</span><input type="range" id="rH" min="75" max="130" value="100" /></label>
+          <label class="st-fld">Cabeza <span id="vHead">100%</span><input type="range" id="rHead" min="75" max="130" value="100" /></label>
+          <label class="st-fld">Cuerpo <span id="vBody">100%</span><input type="range" id="rBody" min="75" max="130" value="100" /></label>
+          <label class="st-fld">Manos <span id="vHand">100%</span><input type="range" id="rHand" min="75" max="135" value="100" /></label>
+          <label class="st-fld">Ojos <span id="vEye">115%</span><input type="range" id="rEye" min="70" max="165" value="115" /></label>
+          <label class="st-fld">Wiggle <span id="vWig">2.6</span><input type="range" id="rWig" min="0" max="6" step="0.4" value="2.6" /></label>
+          <label class="st-fld">Giro cabeza <span id="vYaw">0°</span><input type="range" id="rYaw" min="-45" max="45" value="0" /></label>
+          <label class="st-fld">Inclinación <span id="vTilt">0°</span><input type="range" id="rTilt" min="-30" max="30" value="0" /></label>
+        </div>
+      </section>
+
+      <!-- 6. Estilo rápido -->
+      <section class="st-card">
+        <h2>6. Cambio Rápido de Look</h2>
+        <div class="st-grid-2">
+          <label class="st-fld">Pelo<select id="selHair"></select></label>
+          <label class="st-fld">Gorro<select id="selHat"></select></label>
+          <label class="st-fld">Lentes<select id="selGlasses"></select></label>
+          <label class="st-fld">Camiseta<select id="selJersey"></select></label>
+        </div>
+        <button class="st-btn pri" id="btnRand">Estilo aleatorio</button>
+      </section>
+    </aside>
+
+    <main class="st-stage">
+      <div id="studioViewport" class="st-vp"></div>
+      <div class="st-keys">
+        <span>Atajos en vivo: <code>1-9</code> Muecas · <code>Q</code> Natural · <code>W</code> Floss · <code>E</code> Default · <code>R</code> Hype · <code>T</code> Robot · <code>Y</code> Victoria · <code>M</code> Mate · <code>F</code> Firmar</span>
+        <span id="recBadge" hidden><span class="st-rec-dot"></span>Grabando video...</span>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import {
+      ChavalitoEngine,
+      MOOD_OPTIONS,
+      POSE_OPTIONS,
+      DANCE_OPTIONS,
+      EYE_STYLE_OPTIONS,
+      HAIR_OPTIONS,
+      HAT_OPTIONS,
+      HAT_PRESETS,
+      GLASSES_OPTIONS,
+      JERSEY_DB,
+      DEFAULT_AVATAR_CONFIG,
+      makeDemoSigStrokes,
+      computeSigCode,
+    } from './chavalito-engine.js';
+    import { PalMaestroSDK, normalizeUsername } from './palmaestro-sdk.js';
+
+    const $ = (id) => document.getElementById(id);
+    const sdk = new PalMaestroSDK();
+    let loadedSigStrokes = makeDemoSigStrokes();
+
+    const engine = new ChavalitoEngine($('studioViewport'), {
+      assetsBase: './assets/',
+      initialConfig: { ...DEFAULT_AVATAR_CONFIG, bgHex: '#00FF00' },
+    });
+    // Encuadre más abierto en el Estudio para que ningún baile toque los bordes del Chroma (incluso en vertical 9:16)
+    engine.camera.position.set(0.22, 1.24, 6.8);
+    engine.controls.target.set(0, 1.08, 0);
+    engine.controls.update();
+
+    function fillSelect(sel, arr, v = 'id', l = 'label') {
+      sel.innerHTML = '';
+      arr.forEach((it) => {
+        const o = document.createElement('option');
+        o.value = it[v]; o.textContent = it[l] || it.name;
+        sel.appendChild(o);
+      });
+    }
+    fillSelect($('selEyeStyle'), EYE_STYLE_OPTIONS);
+    fillSelect($('selHair'), HAIR_OPTIONS);
+    fillSelect($('selHat'), HAT_OPTIONS);
+    fillSelect($('selGlasses'), GLASSES_OPTIONS);
+    fillSelect($('selJersey'), JERSEY_DB, 'id', 'name');
+
+    // Botones de bailes, poses y muecas
+    function renderActionButtons() {
+      const db = $('danceBtns');
+      db.innerHTML = '';
+      DANCE_OPTIONS.forEach((d) => {
+        const b = document.createElement('button');
+        b.className = 'st-btn'; b.dataset.pose = d.id; b.textContent = d.label;
+        b.onclick = () => { engine.setPose(d.id); syncButtons(); };
+        db.appendChild(b);
+      });
+
+      const pb = $('poseBtns');
+      pb.innerHTML = '';
+      [...POSE_OPTIONS, { id: 'talk', label: 'Hablando (Auto)' }].forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'st-btn'; b.dataset.pose = p.id; b.textContent = p.label;
+        b.onclick = () => { engine.setPose(p.id); syncButtons(); };
+        pb.appendChild(b);
+      });
+
+      const mb = $('moodBtns');
+      mb.innerHTML = '';
+      MOOD_OPTIONS.forEach((m, i) => {
+        const b = document.createElement('button');
+        b.className = 'st-btn'; b.dataset.mood = m.id;
+        b.textContent = (i < 9 ? `${i + 1}. ` : '') + m.label;
+        b.onclick = () => { engine.setMood(m.id); syncButtons(); };
+        mb.appendChild(b);
+      });
+      syncButtons();
+    }
+
+    function syncButtons() {
+      const s = engine.state;
+      document.querySelectorAll('[data-pose]').forEach((b) => b.classList.toggle('is-active', b.dataset.pose === s.pose));
+      document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('is-active', b.dataset.mood === s.mood));
+      $('selEyeStyle').value = s.eyeStyle || 'auto';
+      $('selHair').value = s.hairStyle || 'none';
+      $('selHat').value = s.hatStyle || 'none';
+      $('selGlasses').value = s.glassesStyle || 'square';
+      $('selJersey').value = s.jersey || 'none';
+      const ch = Math.round((s.charHeight || 1) * 100); $('rH').value = ch; $('vH').textContent = ch + '%';
+      const hs = Math.round((s.headScale || 1) * 100); $('rHead').value = hs; $('vHead').textContent = hs + '%';
+      const bs = Math.round((s.bodyScale || 1) * 100); $('rBody').value = bs; $('vBody').textContent = bs + '%';
+      const hnd = Math.round((s.handScale || 1) * 100); $('rHand').value = hnd; $('vHand').textContent = hnd + '%';
+      const ey = Math.round((s.eyeScale || 1.15) * 100); $('rEye').value = ey; $('vEye').textContent = ey + '%';
+    }
+    renderActionButtons();
+
+    // Controles
+    $('selBg').onchange = (e) => engine.setBackground(e.target.value);
+    $('selEyeStyle').onchange = (e) => engine.setConfig({ eyeStyle: e.target.value });
+    $('selHair').onchange = (e) => engine.setConfig({ hairStyle: e.target.value });
+    $('selHat').onchange = (e) => {
+      const h = e.target.value;
+      const pr = HAT_PRESETS[h];
+      engine.setConfig(pr ? { hatStyle: h, hatColor: pr.base, hatSecColor: pr.sec, hatAccColor: pr.acc } : { hatStyle: h });
+    };
+    $('selGlasses').onchange = (e) => engine.setConfig({ glassesStyle: e.target.value });
+    $('selJersey').onchange = (e) => engine.setConfig({ jersey: e.target.value });
+    $('btnRand').onclick = () => { engine.randomize(); syncButtons(); };
+
+    $('rH').oninput = (e) => { $('vH').textContent = e.target.value + '%'; engine.setConfig({ charHeight: e.target.value / 100 }); };
+    $('rHead').oninput = (e) => { $('vHead').textContent = e.target.value + '%'; engine.setConfig({ headScale: e.target.value / 100 }); };
+    $('rBody').oninput = (e) => { $('vBody').textContent = e.target.value + '%'; engine.setConfig({ bodyScale: e.target.value / 100 }); };
+    $('rHand').oninput = (e) => { $('vHand').textContent = e.target.value + '%'; engine.setConfig({ handScale: e.target.value / 100 }); };
+    $('rEye').oninput = (e) => { $('vEye').textContent = e.target.value + '%'; engine.setConfig({ eyeScale: e.target.value / 100 }); };
+    $('rWig').oninput = (e) => { $('vWig').textContent = parseFloat(e.target.value).toFixed(1); engine.setConfig({ wiggleScale: parseFloat(e.target.value) }); };
+    $('rYaw').oninput = (e) => { $('vYaw').textContent = e.target.value + '°'; engine.setConfig({ headYawDeg: parseInt(e.target.value, 10) }); };
+    $('rTilt').oninput = (e) => { $('vTilt').textContent = e.target.value + '°'; engine.setConfig({ headTiltDeg: parseInt(e.target.value, 10) }); };
+
+    $('btnCenter').onclick = () => {
+      engine.showingBack = false;
+      engine.camera.position.set(0.22, 1.24, 6.8);
+      engine.controls.target.set(0, 1.08, 0);
+      engine.controls.update();
+    };
+    $('btnFlip').onclick = () => engine.flipView();
+    $('btnSip').onclick = () => engine.triggerMateSip();
+    $('btnSign').onclick = () => engine.playSignature(loadedSigStrokes, computeSigCode(loadedSigStrokes));
+
+    // Micrófono en vivo
+    $('btnMic').onclick = async () => {
+      if (engine.isMicActive()) {
+        engine.disableMic();
+        $('btnMic').textContent = 'Activar Micrófono (Hablar)';
+        $('btnMic').className = 'st-btn green';
+      } else {
+        try {
+          await engine.enableMic();
+          $('btnMic').textContent = 'Micrófono ACTIVO (Habla!)';
+          $('btnMic').className = 'st-btn red';
+        } catch (err) {
+          alert('No se pudo activar el micrófono: ' + err.message);
+        }
+      }
+    };
+
+    // Grabador de Video WebM directo del canvas 3D
+    let mediaRec = null;
+    let recChunks = [];
+    $('btnRec').onclick = () => {
+      if (mediaRec && mediaRec.state === 'recording') {
+        mediaRec.stop();
+        return;
+      }
+      const canvas = engine.renderer.domElement;
+      const stream = canvas.captureStream(30);
+      if (engine._micStream) {
+        engine._micStream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+      }
+      recChunks = [];
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      mediaRec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      mediaRec.ondataavailable = (ev) => { if (ev.data.size) recChunks.push(ev.data); };
+      mediaRec.onstop = () => {
+        const blob = new Blob(recChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `chavalito_video_${Date.now()}.webm`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        $('btnRec').textContent = 'Grabar Video .webm';
+        $('recBadge').hidden = true;
+      };
+      mediaRec.start();
+      $('btnRec').textContent = 'Detener y Descargar';
+      $('recBadge').hidden = false;
+    };
+
+    $('btnSnap').onclick = () => {
+      const a = document.createElement('a');
+      a.href = engine.takeProfilePhoto({ size: 1080, format: 'image/png' });
+      a.download = 'chavalito_estudio.png';
+      a.click();
+    };
+
+    // Cargar cualquier @usuario desde Supabase
+    async function loadUserByHandle() {
+      const u = normalizeUsername($('inpLoadUser').value);
+      if (!u) return;
+      $('loadStatus').textContent = `Buscando @${u} en Supabase...`;
+      const prof = await sdk.getPublicProfile(u);
+      if (!prof) {
+        $('loadStatus').textContent = `No se encontró el usuario @${u}.`;
+        return;
+      }
+      if (prof.avatar_json && Object.keys(prof.avatar_json).length) {
+        engine.setConfig({ ...DEFAULT_AVATAR_CONFIG, ...prof.avatar_json, bgHex: $('selBg').value });
+      }
+      if (prof.signature_json?.strokes?.length) {
+        loadedSigStrokes = prof.signature_json.strokes;
+      }
+      syncButtons();
+      $('loadStatus').textContent = `Cargado: ${prof.nickname || u} (@${prof.username})`;
+    }
+    $('btnLoadUser').onclick = loadUserByHandle;
+    $('inpLoadUser').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadUserByHandle(); });
+
+    // Atajos de teclado en vivo (mientras grabas!)
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k >= '1' && k <= '9') {
+        const m = MOOD_OPTIONS[parseInt(k, 10) - 1];
+        if (m) { engine.setMood(m.id); syncButtons(); }
+      } else if (k === 'q') { engine.setPose('idle'); syncButtons(); }
+      else if (k === 'w') { engine.setPose('dance_floss'); syncButtons(); }
+      else if (k === 'e') { engine.setPose('dance_groove'); syncButtons(); }
+      else if (k === 'r') { engine.setPose('dance_hype'); syncButtons(); }
+      else if (k === 't') { engine.setPose('dance_robot'); syncButtons(); }
+      else if (k === 'y') { engine.setPose('dance_victory'); syncButtons(); }
+      else if (k === 'a') { engine.setPose('wave'); syncButtons(); }
+      else if (k === 's') { engine.setPose('point'); syncButtons(); }
+      else if (k === 'd') { engine.setPose('thumbsup'); syncButtons(); }
+      else if (k === 'c') { engine.setPose('cheer'); syncButtons(); }
+      else if (k === 'm') { engine.triggerMateSip(); }
+      else if (k === 'f') { engine.playSignature(loadedSigStrokes, computeSigCode(loadedSigStrokes)); }
+    });
+
+    await sdk.init();
+    // Si el usuario ya inició sesión en Cuenta, carga automáticamente su Chavalit@ en el Estudio!
+    const sess = await sdk.getSession();
+    if (sess && sess.user) {
+      const prof = await sdk.fetchOrCreateProfile(sess.user, {});
+      if (prof && prof.avatar_json && Object.keys(prof.avatar_json).length) {
+        engine.setConfig({ ...DEFAULT_AVATAR_CONFIG, ...prof.avatar_json, bgHex: $('selBg').value });
+        if (prof.signature_json?.strokes?.length) loadedSigStrokes = prof.signature_json.strokes;
+        $('inpLoadUser').value = prof.username || '';
+        $('loadStatus').textContent = `Sesión activa cargada: @${prof.username}`;
+        syncButtons();
+      }
+    }
+  </script>
+</body>
+</html>

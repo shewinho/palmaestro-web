@@ -1,0 +1,14 @@
+# Mano derecha cartoon — Natural / Relajada (una sola malla continua sin cortes)
+# Sculta Z-up: +X afuera (derecha), -Y frente (+Z en glTF), +Z arriba (+Y en glTF)
+
+palma = sphere(0.125, segs=24, rings=16) | scale(1.06, 0.72, 1.05)
+pulgar = sphere(0.068, segs=20, rings=14)
+  | scale(0.95, 0.85, 1.25)
+  | rot(0, 26, 0)
+  | move(-0.088, -0.025, 0.078)
+
+hand_relaxed = palma
+  | add(pulgar)
+  | remesh(voxel_size=0.013)
+  | mat("skin", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=60)

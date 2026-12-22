@@ -1,0 +1,46 @@
+# Pelo femenino 1: Pelo largo liso con casco squircle completo (CERO huecos 360°!)
+# Cabeza squircle: rx=0.82, ry=0.56 (frente=-Y, atrás=+Y), rz=0.64
+
+_casco = box(1.82, 0.96, 1.08)
+  | bevel("all", 0.28, segs=4)
+  | move(0, 0.22, 0.24)
+
+_corona = sphere(1.0, segs=28, rings=18)
+  | scale(0.95, 0.68, 0.46)
+  | move(0, 0.04, 0.38)
+
+# Melena larga cayendo por toda la espalda
+_largo = box(1.80, 0.72, 1.24)
+  | bevel("all", 0.24, segs=4)
+  | move(0, 0.34, -0.36)
+
+# Caídas lisas enmarcando la cara por ambos lados
+_ladoL = box(0.38, 0.64, 1.28)
+  | bevel("all", 0.15, segs=4)
+  | move(-0.82, 0.04, -0.22)
+
+_ladoR = box(0.38, 0.64, 1.28)
+  | bevel("all", 0.15, segs=4)
+  | move( 0.82, 0.04, -0.22)
+
+# Flequillo suave ladeado arriba de los lentes
+_flequilloA = sphere(1.0, segs=22, rings=14)
+  | scale(0.60, 0.26, 0.24)
+  | rot(0, 8, -8)
+  | move(-0.22, -0.44, 0.56)
+
+_flequilloB = sphere(1.0, segs=20, rings=14)
+  | scale(0.48, 0.24, 0.22)
+  | rot(0, -10, 8)
+  | move(0.36, -0.42, 0.54)
+
+hair_long = _casco
+  | add(_corona)
+  | add(_largo)
+  | add(_ladoL)
+  | add(_ladoR)
+  | add(_flequilloA)
+  | add(_flequilloB)
+  | remesh(voxel_size=0.040)
+  | mat("hair", color=(0.24, 0.14, 0.10), roughness=0.65)
+  | smooth(angle=65)

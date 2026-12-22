@@ -1,0 +1,31 @@
+# Gorro 3 v2: GORRO DE LANA / BEANIE MULTI-PARTE (--scene)
+# Partes diferenciadas: copa + doblez + etiqueta + pompon
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+_copa_raw = sphere(1.0, segs=30, rings=18)
+  | scale(0.84, 0.62, 0.50)
+  | move(0, 0.02, 0.48)
+copa = _copa_raw | cut(box(3.0, 3.0, 1.2) | move(0, 0, -0.17))
+  | mat("copa", color=(0.15, 0.40, 0.82), roughness=0.8)
+  | smooth(angle=60)
+
+# Doblez grueso inferior separado (color secundario / más oscuro!)
+doblez = torus(0.76, 0.135, segs=32, rings=16)
+  | scale(1.12, 0.84, 1.0)
+  | move(0, 0.02, 0.47)
+  | mat("doblez", color=(0.10, 0.28, 0.64), roughness=0.85)
+  | smooth(angle=60)
+
+# Etiqueta / parche rectangular cosido al frente del doblez
+etiqueta = box(0.28, 0.09, 0.14)
+  | bevel(all, 0.02, segs=2)
+  | move(0.26, -0.68, 0.48)
+  | rot(0, 0, -18)
+  | mat("etiqueta", color=(1.0, 0.82, 0.0), roughness=0.5)
+  | smooth(angle=45)
+
+# Pompón gordito arriba en color contraste!
+pompon = sphere(0.20, segs=20, rings=14)
+  | move(0, 0.03, 1.04)
+  | mat("pompon", color=(0.95, 0.96, 0.98), roughness=0.9)
+  | smooth(angle=60)

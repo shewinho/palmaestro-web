@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chavalit@s · Laboratorio 3D Dibujo Animado · Pa'l Maestro</title>
+  <link rel="stylesheet" href="../../theme/palmaestro-theme.css" />
+  <style>
+    body { margin: 0; padding: 16px; }
+    .lab-wrap { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 420px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .lab-wrap { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--pm-white); border: var(--pm-border); border-radius: var(--pm-radius);
+      box-shadow: var(--pm-shadow); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h2 { margin: 0; font-size: .95rem; font-weight: 900; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row > * { flex: 1 1 110px; }
+    label { font-size: .77rem; font-weight: 800; display: flex; flex-direction: column; gap: 4px; color: var(--pm-ink); }
+    .lbl-inline { display: flex; align-items: center; justify-content: space-between; font-size: .77rem; font-weight: 800; }
+    select, input[type="range"], input[type="text"], input[type="number"] { width: 100%; box-sizing: border-box; }
+    select, input[type="text"], input[type="number"] {
+      border: 2px solid var(--pm-ink); border-radius: 9px; padding: 6px 8px;
+      font-weight: 700; font-family: inherit; background: #fff; color: var(--pm-ink);
+    }
+    input[type="color"] { width: 100%; height: 34px; border: 2px solid var(--pm-ink); border-radius: 8px; padding: 2px; background: #fff; cursor: pointer; }
+    input[type="range"] { accent-color: var(--pm-red); }
+    .btn {
+      border: 2px solid var(--pm-ink); box-shadow: 2.5px 2.5px 0 var(--pm-ink); border-radius: 10px;
+      padding: 6px 9px; font-weight: 900; font-size: .78rem; font-family: inherit;
+      background: var(--pm-paper); color: var(--pm-ink); cursor: pointer; transition: .1s;
+    }
+    .btn:hover { background: #fef08a; }
+    .btn.active, .btn.pri { background: var(--pm-yellow); }
+    .btn.red { background: var(--pm-red); color: #fff; }
+    .btn.green { background: #86efac; }
+    .moods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .stage-card {
+      background: var(--pm-white); border: var(--pm-border); border-radius: var(--pm-radius);
+      box-shadow: var(--pm-shadow); padding: 14px; position: sticky; top: 16px;
+    }
+    #viewport {
+      width: 100%; height: 650px; border-radius: 14px; border: var(--pm-border);
+      overflow: hidden; background: #FFF8EE; position: relative; cursor: grab;
+    }
+    #viewport:active { cursor: grabbing; }
+    #viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .hint {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(31,37,54,.86); color: #fff; padding: 4px 12px; border-radius: 999px;
+      font-size: .74rem; font-weight: 700; pointer-events: none; z-index: 5;
+    }
+    #drawPad {
+      width: 100%; aspect-ratio: 1; background: #FFFDF8; border: 2px dashed var(--pm-ink);
+      border-radius: 10px; cursor: crosshair; touch-action: none; display: block;
+    }
+    #sigPad {
+      width: 100%; height: 112px; background: #FFFDF8; border: 2px dashed var(--pm-ink);
+      border-radius: 10px; cursor: crosshair; touch-action: none; display: block;
+    }
+    .sig-code {
+      display: inline-block; background: #1F2536; color: #FFD000;
+      padding: 2px 8px; border-radius: 7px; font-weight: 900; font-size: .75rem; letter-spacing: .04em;
+    }
+    .colors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .chk-row { flex-direction: row !important; align-items: center; gap: 6px !important; cursor: pointer; }
+    .chk-row input { width: auto; accent-color: var(--pm-red); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Filtro SVG Wiggle real (line boil orgánico continuo) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="wiggleFilter" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence id="wigTurb" type="turbulence" baseFrequency="0.017" numOctaves="2" seed="1" result="noise" />
+        <feDisplacementMap id="wigDisp" in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div style="max-width:1380px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1 class="pm-title-xl" style="margin:0;font-size:1.7rem;">Chavalit@s <span class="pm-zine-accent">3D Dibujo Animado</span></h1>
+      <p class="pm-tech-italic" style="margin:2px 0 0;font-size:.82rem;">Muecas orgánicas con cejas · Gestos espontáneos · Seguimiento de cabeza · Accesorios 3D dibujados</p>
+    </div>
+    <button class="btn pri" id="btnSnap">📸 Capturar PNG</button>
+  </div>
+
+  <div class="lab-wrap">
+    <aside style="display:flex;flex-direction:column;gap:12px;">
+      <!-- 1. Muecas Elaboradas -->
+      <section class="card">
+        <h2>1. Muecas y Expresiones</h2>
+        <div class="moods-grid" id="moodGrid">
+          <button class="btn active" data-mood="normal">😌 Normal (boceto)</button>
+          <button class="btn" data-mood="happy">😄 Entusiasmado</button>
+          <button class="btn" data-mood="skeptic">🤨 ¿En serio?</button>
+          <button class="btn" data-mood="shock">😱 Impactado</button>
+          <button class="btn" data-mood="angry">😠 Gruñón</button>
+          <button class="btn" data-mood="silly">😜 Pícaro / Lengua</button>
+          <button class="btn" data-mood="starry">🤩 Estrellado</button>
+          <button class="btn" data-mood="sleepy">😴 Con sueño</button>
+          <button class="btn" data-mood="nervous">😬 Nervioso</button>
+          <button class="btn" data-mood="cool">😎 Bacán</button>
+        </div>
+        <div class="row">
+          <label class="chk-row"><input type="checkbox" id="chkBlush" /> Mejillas rosadas</label>
+          <button class="btn pri" id="btnRandomStyle">Estilo aleatorio</button>
+        </div>
+        <div class="colors-grid">
+          <label>Piel <input type="color" id="colSkin" value="#FFFFFF" /></label>
+          <label>Cuerpo <input type="color" id="colBody" value="#FFFFFF" /></label>
+          <label>Lentes <input type="color" id="colGlasses" value="#111827" /></label>
+          <label>Trazo <input type="color" id="colInk" value="#111827" /></label>
+        </div>
+        <label>Fondo
+          <select id="selBg">
+            <option value="#FFF8EE" selected>Papel Crema Pa'l Maestro</option>
+            <option value="#FFFFFF">Blanco puro (boceto)</option>
+            <option value="#FFD000">Amarillo Obra</option>
+            <option value="#1F2536">Azul Taller Oscuro</option>
+            <option value="#00FF00">Chroma Verde (Video)</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- 1B. Estilo: Pelo, Gorros, Lentes, Audífonos y Barba -->
+      <section class="card">
+        <h2>2. Pelo, Gorros, Lentes y Audífonos</h2>
+        <div class="row">
+          <label>Tipo de pelo
+            <select id="selHair">
+              <option value="none" selected>Sin pelo (boceto)</option>
+              <option value="curtains">Librito (partidura al medio)</option>
+              <option value="tuft">Mechón / Copete</option>
+              <option value="messy">Chascón / Desordenado</option>
+              <option value="bob">Melena / Chasquilla</option>
+              <option value="curly">Rulos / Afro</option>
+              <option value="bun">Moño / Tomate arriba</option>
+            </select>
+          </label>
+          <label style="flex:0 0 82px;">Color pelo
+            <input type="color" id="colHair" value="#3A261E" />
+          </label>
+        </div>
+        <div class="row">
+          <input type="file" id="fileHairGlb" accept=".glb,.gltf" style="display:none;" />
+          <button class="btn" id="btnImportHair">Importar pelo .glb (Roblox/Sketchfab)</button>
+        </div>
+        <div class="row" id="customHairAdjust" style="display:none;">
+          <label>
+            <span class="lbl-inline"><span>Escala pelo</span><span id="vHairSc">100%</span></span>
+            <input type="range" id="rngHairSc" min="50" max="170" value="100" />
+          </label>
+          <label>
+            <span class="lbl-inline"><span>Altura</span><span id="vHairY">0</span></span>
+            <input type="range" id="rngHairY" min="-40" max="40" value="0" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Gorro o casco
+            <select id="selHat">
+              <option value="none" selected>Sin gorro</option>
+              <option value="cap">Jockey / Gorra</option>
+              <option value="cap_back">Jockey para atrás</option>
+              <option value="helmet">Casco de Obra Pa'l Maestro</option>
+              <option value="beanie">Gorro de lana (Beanie)</option>
+              <option value="bucket">Sombrero Bucket</option>
+            </select>
+          </label>
+          <label style="flex:0 0 66px;">Base
+            <input type="color" id="colHat" value="#C92325" />
+          </label>
+          <label style="flex:0 0 66px;">Detalle
+            <input type="color" id="colHatSec" value="#1F2536" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Lentes
+            <select id="selGlasses">
+              <option value="square" selected>Cuadrados (boceto)</option>
+              <option value="round">Redondos</option>
+              <option value="rect">Rectangulares finos</option>
+              <option value="shades">Lentes de Sol</option>
+              <option value="goggles">Antiparras de Obra</option>
+              <option value="none">Sin lentes</option>
+            </select>
+          </label>
+          <label>Bigote / Barba
+            <select id="selBeard">
+              <option value="none" selected>Sin barba</option>
+              <option value="mustache">Bigote Maestro</option>
+              <option value="goatee">Chivita</option>
+              <option value="beard">Barba corta</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Audífonos y extras
+            <select id="selExtra">
+              <option value="none" selected>Sin extra</option>
+              <option value="headphones">Audífonos Over-Ear</option>
+              <option value="headphones_mic">Audífonos + Micrófono</option>
+              <option value="pencil">Lápiz de Obra en oreja</option>
+            </select>
+          </label>
+          <label style="flex:0 0 68px;">Base
+            <input type="color" id="colHpBand" value="#1F2536" />
+          </label>
+          <label style="flex:0 0 68px;">Acento
+            <input type="color" id="colHpPad" value="#C92325" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 2B. Camisetas (Equipos/Obra) y Stickers en el Cuerpo -->
+      <section class="card">
+        <h2>3. Camisetas y Stickers del Cuerpo</h2>
+        <div class="row">
+          <label style="flex:0 0 130px;">Categoría
+            <select id="selJerseyCat">
+              <option value="all" selected>Todos (38)</option>
+              <option value="futbol">Fútbol Chile (10)</option>
+              <option value="nba">NBA Básquet (5)</option>
+              <option value="esports_latam">Esports LATAM (6)</option>
+              <option value="esports_world">Esports Mundo (14)</option>
+              <option value="obra">Obra Pa'l Maestro</option>
+            </select>
+          </label>
+          <label>Camiseta / Equipo
+            <select id="selJersey"></select>
+          </label>
+        </div>
+        <div class="row">
+          <label style="flex:0 0 74px;">Dorsal
+            <input type="text" id="txtJerseyNum" maxlength="2" value="10" placeholder="10" />
+          </label>
+          <label>Apodo en espalda
+            <input type="text" id="txtJerseyName" maxlength="10" value="MAESTRO" placeholder="APODO" />
+          </label>
+          <button class="btn" id="btnFlipView" style="flex:0 0 auto;align-self:end;">Girar espalda</button>
+        </div>
+
+        <div style="border-top:2px dashed #e5dfd3;padding-top:8px;display:flex;flex-direction:column;gap:8px;">
+          <div class="row">
+            <label>Sticker para pegar
+              <select id="selSticker">
+                <option value="hammer">Martillo Pa'l Maestro</option>
+                <option value="mate">Matecito</option>
+                <option value="chile">Bandera Chile</option>
+                <option value="star">Estrella Dorada</option>
+                <option value="bolt">Rayo Eléctrico</option>
+                <option value="fire">Llama / Fuego</option>
+                <option value="gamepad">Control Gamer</option>
+                <option value="ball">Pelota Fútbol</option>
+                <option value="heart">Corazón</option>
+                <option value="smile">Carita Feliz</option>
+                <option value="drawing">Mi dibujo de pizarra</option>
+              </select>
+            </label>
+            <label style="flex:0 0 92px;">Lado
+              <select id="selStickerSide">
+                <option value="front" selected>Pecho</option>
+                <option value="back">Espalda</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              <span class="lbl-inline"><span>Pos X</span><span id="vStX">0%</span></span>
+              <input type="range" id="rngStX" min="-70" max="70" value="0" />
+            </label>
+            <label>
+              <span class="lbl-inline"><span>Pos Y</span><span id="vStY">0%</span></span>
+              <input type="range" id="rngStY" min="-60" max="55" value="0" />
+            </label>
+            <label>
+              <span class="lbl-inline"><span>Tamaño</span><span id="vStS">100%</span></span>
+              <input type="range" id="rngStS" min="45" max="170" value="100" />
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn pri" id="btnAddSticker">Pegar sticker</button>
+            <button class="btn" id="btnUndoSticker">Deshacer</button>
+            <button class="btn red" id="btnClearStickers">Limpiar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2C. Firma Única a Mano Alzada + Animación del Personaje Firmando -->
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h2>4. Tu Firma Única (Carnet)</h2>
+          <span class="sig-code" id="sigCodeBadge">#PM-DEMO</span>
+        </div>
+        <canvas id="sigPad" width="320" height="112"></canvas>
+        <div class="row">
+          <button class="btn pri" id="btnPlaySign">Ver al Chavalit@ firmar</button>
+          <button class="btn red" id="btnClearSign" style="flex:0 0 auto;">Borrar</button>
+        </div>
+      </section>
+
+      <!-- 2. Movimiento de Cabeza, Poses y Voz -->
+      <section class="card">
+        <h2>5. Cabeza, Manos y Saltitos</h2>
+        <label class="chk-row"><input type="checkbox" id="chkFollow" checked /> Seguir el mouse con la cabeza y los ojos</label>
+        <label class="chk-row"><input type="checkbox" id="chkSpont" checked /> Micro-gestos espontáneos (manos y cabeza)</label>
+        <div class="row">
+          <button class="btn active" data-pose="idle">Natural</button>
+          <button class="btn" data-pose="hop">Caminar (saltitos)</button>
+          <button class="btn" data-pose="wave">Saludar</button>
+          <button class="btn" data-pose="point">Apuntar</button>
+          <button class="btn" data-pose="thumbsup">Pulgar arriba</button>
+          <button class="btn" data-pose="talk">Hablando</button>
+          <button class="btn" data-pose="cheer">Celebrar</button>
+          <button class="btn" data-pose="think">Pensar</button>
+        </div>
+        <div class="row">
+          <label>Mano izquierda
+            <select id="selHandL">
+              <option value="auto" selected>Automática</option>
+              <option value="relaxed">Natural</option>
+              <option value="grip">Sujetando</option>
+              <option value="point">Apuntando</option>
+              <option value="open">Abierta</option>
+              <option value="thumbsup">Pulgar arriba</option>
+            </select>
+          </label>
+          <label>Mano derecha
+            <select id="selHandR">
+              <option value="auto" selected>Automática</option>
+              <option value="relaxed">Natural</option>
+              <option value="grip">Sujetando</option>
+              <option value="point">Apuntando</option>
+              <option value="open">Abierta</option>
+              <option value="thumbsup">Pulgar arriba</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span class="lbl-inline"><span>Giro cabeza</span><span id="vHeadY">0°</span></span>
+            <input type="range" id="rngHeadY" min="-35" max="35" value="0" />
+          </label>
+          <label>
+            <span class="lbl-inline"><span>Inclinación</span><span id="vHeadZ">0°</span></span>
+            <input type="range" id="rngHeadZ" min="-22" max="22" value="0" />
+          </label>
+        </div>
+        <button class="btn green" id="btnMic">Activar Micrófono (Habla en vivo)</button>
+      </section>
+
+      <!-- 2B. Mate Pa'l Maestro -->
+      <section class="card">
+        <h2>3. Mate Pa'l Maestro</h2>
+        <div class="row">
+          <label class="chk-row"><input type="checkbox" id="chkMate" checked /> Sostener mate</label>
+          <label class="chk-row"><input type="checkbox" id="chkMateAuto" checked /> Tomar cada cierto tiempo</label>
+        </div>
+        <div class="row">
+          <label>Mano del mate
+            <select id="selMateHand">
+              <option value="left" selected>Mano izquierda</option>
+              <option value="right">Mano derecha</option>
+            </select>
+          </label>
+          <label>Color mate
+            <input type="color" id="colMate" value="#8F5729" />
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn pri" id="btnSipMate">Tomar un mate ahora</button>
+          <label>
+            <span class="lbl-inline"><span>Cada</span><span id="vMateEvery">10s</span></span>
+            <input type="range" id="rngMateEvery" min="5" max="25" step="1" value="10" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. Trazo y Wiggle -->
+      <section class="card">
+        <h2>4. Trazo y Wiggle</h2>
+        <div class="row">
+          <label>
+            <span class="lbl-inline"><span>Grosor trazo</span><span id="vOut">3.6</span></span>
+            <input type="range" id="rngOut" min="0" max="6.5" step="0.2" value="3.6" />
+          </label>
+          <label>
+            <span class="lbl-inline"><span>Wiggle</span><span id="vWig">2.8</span></span>
+            <input type="range" id="rngWig" min="0" max="7" step="0.4" value="2.8" />
+          </label>
+        </div>
+        <label>
+          <span class="lbl-inline"><span>Ritmo Wiggle</span><span id="vFps">7 FPS</span></span>
+          <input type="range" id="rngFps" min="0" max="14" step="1" value="7" />
+        </label>
+      </section>
+
+      <!-- 4. Dibuja tu propio accesorio 3D -->
+      <section class="card">
+        <h2>5. Dibuja un Accesorio 3D</h2>
+        <div class="row">
+          <label>Dónde montarlo
+            <select id="selSlot">
+              <option value="hand_r" selected>✋ En la mano derecha</option>
+              <option value="hand_l">🤚 En la mano izquierda</option>
+              <option value="head">🎩 En la cabeza</option>
+            </select>
+          </label>
+          <label>Color accesorio
+            <input type="color" id="colAcc" value="#FFD000" />
+          </label>
+        </div>
+        <canvas id="drawPad" width="240" height="240"></canvas>
+        <div class="row">
+          <button class="btn pri" id="btnApplyDraw">✨ Poner en el Chavalit@</button>
+          <button class="btn red" id="btnClearDraw">🗑️ Borrar</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- VISOR 3D -->
+    <section class="stage-card">
+      <div id="viewport">
+        <div class="hint">✋ Arrastra para rotar 360° · Mueve el mouse para que te mire</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const $ = (id) => document.getElementById(id);
+    const vp = $('viewport');
+    const wigTurb = $('wigTurb');
+    const wigDisp = $('wigDisp');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#FFF8EE');
+
+    const camera = new THREE.PerspectiveCamera(32, vp.clientWidth / vp.clientHeight, 0.1, 50);
+    camera.position.set(0.28, 1.32, 5.15);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    vp.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 1.15, 0);
+
+    const state = {
+      mood: 'normal',
+      glassesStyle: 'square',
+      hairStyle: 'none',
+      hairColor: '#3A261E',
+      hatStyle: 'none',
+      hatColor: '#C92325',
+      hatSecColor: '#1F2536',
+      beardStyle: 'none',
+      extraStyle: 'none',
+      hpBandColor: '#1F2536',
+      hpPadColor: '#C92325',
+      blush: false,
+      skin: '#FFFFFF',
+      body: '#FFFFFF',
+      glassesCol: '#111827',
+      ink: '#111827',
+      outlineWidth: 0.036,
+      wiggleScale: 2.8,
+      wiggleFps: 7,
+      pose: 'idle',
+      handLMode: 'auto',
+      handRMode: 'auto',
+      followMouse: true,
+      spontaneous: true,
+      headYawDeg: 0,
+      headTiltDeg: 0,
+      mouseX: 0,
+      mouseY: 0,
+      hasHandRAcc: false,
+      hasHandLAcc: false,
+      mateEnabled: true,
+      mateAuto: true,
+      mateHand: 'left',
+      mateColor: '#8F5729',
+      mateEvery: 10,
+      jersey: 'none',
+      jerseyNum: '10',
+      jerseyName: 'MAESTRO',
+      stickers: [],
+    };
+
+    // Seguir puntero del mouse
+    window.addEventListener('mousemove', (e) => {
+      const r = vp.getBoundingClientRect();
+      state.mouseX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      state.mouseY = Math.max(-1, Math.min(1, -(((e.clientY - r.top) / r.height) * 2 - 1)));
+    });
+
+    // ---------- SHADER CEL-SHADED PURO + STENCIL POR PARTE (CERO RAYAS NEGRAS EN PLIEGUES!) ----------
+    const STENCIL = {
+      HEAD: 1,
+      BODY: 2,
+      HAND_L: 3,
+      HAND_R: 4,
+      MATE_PORONGO: 5,
+      MATE_VIROLA: 6,
+      MATE_YERBA: 7,
+      MATE_BOMBILLA: 8,
+      ACC: 9,
+      HAIR: 10,
+      HAT: 11,
+      HP_BAND: 12,
+      HP_PADS: 13,
+      PENCIL: 14,
+      MIC: 15,
+      MARKER: 16,
+      HAIR_FRONT: 17,
+      HAT_SEC: 18,
+      HAT_ACC: 19,
+      HAT_TRIM: 20,
+      HP_METAL: 21,
+      HP_RINGS: 22,
+      HP_COJIN: 23,
+    };
+
+    const sharedSkinColor = { value: new THREE.Color(state.skin) };
+    const sharedBodyColor = { value: new THREE.Color(state.body) };
+    const sharedHairColor = { value: new THREE.Color(state.hairColor) };
+    const sharedHatColor = { value: new THREE.Color(state.hatColor) };
+    const sharedHatSecColor = { value: new THREE.Color(state.hatSecColor) };
+    const sharedHatAccColor = { value: new THREE.Color('#FFD000') };
+    const sharedHpBandColor = { value: new THREE.Color(state.hpBandColor) };
+    const sharedHpPadColor = { value: new THREE.Color(state.hpPadColor) };
+    const sharedLightDir = { value: new THREE.Vector3(0.45, 0.78, 0.85).normalize() };
+    // Wiggle (line boil) 100% en GPU GLSL: jamás corrompe el compositor de Chromium y sale en las fotos PNG!
+    const sharedWiggleStep = { value: 0.0 };
+    const sharedWiggleAmp = { value: state.wiggleScale * 0.0022 };
+
+    const WIGGLE_GLSL = `
+      uniform float uWiggleStep;
+      uniform float uWiggleAmp;
+      vec3 applyWiggle(vec3 p) {
+        if (uWiggleAmp <= 0.00001) return p;
+        float s = uWiggleStep * 1.73;
+        vec3 off = vec3(
+          sin(p.y * 12.0 + p.z * 8.5 + s),
+          cos(p.x * 11.0 + p.z * 7.5 - s * 1.3),
+          sin(p.x * 9.0 - p.y * 11.5 + s * 0.9)
+        );
+        return p + off * uWiggleAmp;
+      }
+    `;
+
+    function applyStencilWrite(mat, stencilRef) {
+      if (stencilRef > 0) {
+        mat.stencilWrite = true;
+        mat.stencilRef = stencilRef;
+        mat.stencilFunc = THREE.AlwaysStencilFunc;
+        mat.stencilFail = THREE.KeepStencilOp;
+        mat.stencilZFail = THREE.KeepStencilOp;
+        mat.stencilZPass = THREE.ReplaceStencilOp;
+      }
+    }
+
+    function createCartoonMat(hexColorOrUniform, stencilRef = 0) {
+      const colorUniform = (hexColorOrUniform && hexColorOrUniform.isColor)
+        ? { value: hexColorOrUniform }
+        : (hexColorOrUniform && hexColorOrUniform.value)
+          ? hexColorOrUniform
+          : { value: new THREE.Color(hexColorOrUniform) };
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: colorUniform,
+          uLightDir: sharedLightDir,
+          uWiggleStep: sharedWiggleStep,
+          uWiggleAmp: sharedWiggleAmp,
+        },
+        vertexShader: `
+          ${WIGGLE_GLSL}
+          varying vec3 vNormalW;
+          void main() {
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            vec3 p = applyWiggle(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform vec3 uLightDir;
+          varying vec3 vNormalW;
+          void main() {
+            float ndl = dot(normalize(vNormalW), uLightDir);
+            float shade = ndl > -0.22 ? 1.0 : 0.91;
+            gl_FragColor = vec4(uColor * shade, 1.0);
+          }
+        `,
+      });
+      applyStencilWrite(mat, stencilRef);
+      return mat;
+    }
+
+    function createTexturedCartoonMat(mapTex, stencilRef = 0) {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uMap: { value: mapTex },
+          uLightDir: sharedLightDir,
+          uWiggleStep: sharedWiggleStep,
+          uWiggleAmp: sharedWiggleAmp,
+        },
+        vertexShader: `
+          ${WIGGLE_GLSL}
+          varying vec3 vNormalW;
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            vec3 p = applyWiggle(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uMap;
+          uniform vec3 uLightDir;
+          varying vec3 vNormalW;
+          varying vec2 vUv;
+          void main() {
+            vec3 col = texture2D(uMap, vUv).rgb;
+            float ndl = dot(normalize(vNormalW), uLightDir);
+            float shade = ndl > -0.22 ? 1.0 : 0.92;
+            gl_FragColor = vec4(col * shade, 1.0);
+          }
+        `,
+      });
+      applyStencilWrite(mat, stencilRef);
+      return mat;
+    }
+
+    const outlineUniforms = {
+      uColor: { value: new THREE.Color(state.ink) },
+      uThickness: { value: state.outlineWidth },
+    };
+    const outlineMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        ...outlineUniforms,
+        uWiggleStep: sharedWiggleStep,
+        uWiggleAmp: sharedWiggleAmp,
+      },
+      vertexShader: `
+        ${WIGGLE_GLSL}
+        uniform float uThickness;
+        void main() {
+          vec3 p = applyWiggle(position) + normalize(normal) * uThickness;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        void main() { gl_FragColor = vec4(uColor, 1.0); }
+      `,
+    });
+
+    // Shader cel-shaded especial para PELO: 3 bandas (sombra + base + brillo cartoon) para que se note el volumen y la partidura incluso en pelo oscuro!
+    function createHairCartoonMat(colorUniform, stencilRef) {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: colorUniform,
+          uLightDir: sharedLightDir,
+          uWiggleStep: sharedWiggleStep,
+          uWiggleAmp: sharedWiggleAmp,
+        },
+        vertexShader: `
+          ${WIGGLE_GLSL}
+          varying vec3 vNormalW;
+          void main() {
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            vec3 p = applyWiggle(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform vec3 uLightDir;
+          varying vec3 vNormalW;
+          void main() {
+            vec3 n = normalize(vNormalW);
+            float ndl = dot(n, uLightDir);
+            vec3 col = uColor;
+            if (ndl < -0.15) {
+              col = uColor * 0.72;
+            } else if (ndl > 0.72 && n.y > 0.25) {
+              // Banda sutil de brillo cartoon arriba del pelo (se lee increíble incluso en negro!)
+              col = min(vec3(1.0), uColor * 1.28 + vec3(0.11, 0.10, 0.09));
+            }
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+      applyStencilWrite(mat, stencilRef);
+      return mat;
+    }
+
+    const headSkinMat = createCartoonMat(sharedSkinColor, STENCIL.HEAD);
+    const handLSkinMat = createCartoonMat(sharedSkinColor, STENCIL.HAND_L);
+    const handRSkinMat = createCartoonMat(sharedSkinColor, STENCIL.HAND_R);
+    const bodyMat = createCartoonMat(sharedBodyColor, STENCIL.BODY);
+    const hairMat = createHairCartoonMat(sharedHairColor, STENCIL.HAIR);
+    const hairFrontMat = createHairCartoonMat(sharedHairColor, STENCIL.HAIR_FRONT);
+    const hatMat = createCartoonMat(sharedHatColor, STENCIL.HAT);
+    const hatSecMat = createCartoonMat(sharedHatSecColor, STENCIL.HAT_SEC);
+    const hatAccMat = createCartoonMat(sharedHatAccColor, STENCIL.HAT_ACC);
+    const hatTrimMat = createCartoonMat('#E2E8F0', STENCIL.HAT_TRIM);
+    const hpBandMat = createCartoonMat(sharedHpBandColor, STENCIL.HP_BAND);
+    const hpPadMat = createCartoonMat(sharedHpPadColor, STENCIL.HP_PADS);
+    const hpMetalMat = createCartoonMat('#D1D5DB', STENCIL.HP_METAL);
+    const hpRingsMat = createCartoonMat(sharedHpPadColor, STENCIL.HP_RINGS);
+    const hpCojinMat = createCartoonMat(sharedHpPadColor, STENCIL.HP_COJIN);
+    const glassesMat = new THREE.MeshBasicMaterial({ color: state.glassesCol });
+
+    // Calcula normales suaves promediadas por posición para que el outline BackSide nunca tenga grietas!
+    function buildSmoothOutlineGeo(srcGeo) {
+      const geo = srcGeo.clone();
+      const pos = geo.attributes.position;
+      const nrm = geo.attributes.normal;
+      if (!nrm) geo.computeVertexNormals();
+      const normAttr = geo.attributes.normal;
+      const accum = new Map();
+      for (let i = 0; i < pos.count; i++) {
+        const key = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+        let a = accum.get(key);
+        if (!a) { a = [0, 0, 0]; accum.set(key, a); }
+        a[0] += normAttr.getX(i);
+        a[1] += normAttr.getY(i);
+        a[2] += normAttr.getZ(i);
+      }
+      const outNrm = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) {
+        const key = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+        const a = accum.get(key);
+        const len = Math.hypot(a[0], a[1], a[2]) || 1;
+        outNrm[i * 3] = a[0] / len;
+        outNrm[i * 3 + 1] = a[1] / len;
+        outNrm[i * 3 + 2] = a[2] / len;
+      }
+      geo.setAttribute('normal', new THREE.BufferAttribute(outNrm, 3));
+      return geo;
+    }
+
+    // Espeja una geometría en X preservando winding FrontSide correcto (sin invertir normales ni desaparecer!)
+    function mirrorGeometryX(srcGeo) {
+      const geo = srcGeo.clone();
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) pos.setX(i, -pos.getX(i));
+      pos.needsUpdate = true;
+      if (geo.index) {
+        const idx = geo.index.array;
+        for (let i = 0; i < idx.length; i += 3) {
+          const tmp = idx[i + 1];
+          idx[i + 1] = idx[i + 2];
+          idx[i + 2] = tmp;
+        }
+        geo.index.needsUpdate = true;
+      } else {
+        for (let i = 0; i < pos.count; i += 3) {
+          const x1 = pos.getX(i + 1), y1 = pos.getY(i + 1), z1 = pos.getZ(i + 1);
+          pos.setXYZ(i + 1, pos.getX(i + 2), pos.getY(i + 2), pos.getZ(i + 2));
+          pos.setXYZ(i + 2, x1, y1, z1);
+        }
+        pos.needsUpdate = true;
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function addSmoothOutline(mesh, mult = 1.0, useAveragedNormals = false, stencilRef = 0) {
+      mesh.renderOrder = 10;
+      const m = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          uColor: outlineUniforms.uColor,
+          uThickness: { value: state.outlineWidth * mult },
+          uWiggleStep: sharedWiggleStep,
+          uWiggleAmp: sharedWiggleAmp,
+        },
+        vertexShader: outlineMat.vertexShader,
+        fragmentShader: outlineMat.fragmentShader,
+      });
+      if (stencilRef > 0) {
+        // Stencil test SOLO LECTURA: jamás pinta rayas negras encima de la propia malla (cero rayas en dedos/pies!)
+        m.stencilWrite = true;
+        m.stencilWriteMask = 0x00;
+        m.stencilRef = stencilRef;
+        m.stencilFunc = THREE.NotEqualStencilFunc;
+        m.stencilFuncMask = 0xff;
+      }
+      const outGeo = useAveragedNormals ? buildSmoothOutlineGeo(mesh.geometry) : mesh.geometry;
+      const out = new THREE.Mesh(outGeo, m);
+      out.renderOrder = 20;
+      out.userData.outMult = mult;
+      mesh.add(out);
+      return out;
+    }
+
+    // ---------- GEOMETRIAS ORGANICAS SUAVES ----------
+    function makeOrganicSquircle(rx, ry, rz, power = 3.2, quirk = 0.035, segs = 36) {
+      const geo = new THREE.SphereGeometry(1, segs, Math.round(segs * 0.75));
+      const pos = geo.attributes.position;
+      const v = new THREE.Vector3();
+      const sgnPow = (val, p) => Math.sign(val) * Math.pow(Math.abs(val), p);
+
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        const exp = 2.0 / power;
+        let x = sgnPow(v.x, exp) * rx;
+        let y = sgnPow(v.y, exp) * ry;
+        let z = sgnPow(v.z, exp) * rz;
+
+        x *= 1.0 - y * 0.08;
+        const wob =
+          Math.sin(v.x * 3.1 + 0.4) * Math.cos(v.y * 2.7 - 0.3) * quirk +
+          Math.sin(v.z * 2.5 + v.y * 1.9) * (quirk * 0.6);
+        x += wob * rx;
+        y += Math.cos(v.x * 2.4 + 0.8) * (quirk * 0.5) * ry;
+        z += Math.sin(v.y * 2.9 - 0.5) * (quirk * 0.4) * rz;
+        pos.setXYZ(i, x, y, z);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function makeOrganicLensLoop(w, h, tiltZ = 0, tubeR = 0.025) {
+      const pts = [];
+      const hw = w / 2, hh = h / 2;
+      const corners = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+      for (let s = 0; s < 4; s++) {
+        const a = corners[s], b = corners[(s + 1) % 4];
+        for (let k = 0; k < 6; k++) {
+          const u = k / 6;
+          let x = a[0] + (b[0] - a[0]) * u;
+          let y = a[1] + (b[1] - a[1]) * u;
+          const bulge = Math.sin(u * Math.PI) * 0.02;
+          if (s === 0) y -= bulge;
+          if (s === 1) x += bulge;
+          if (s === 2) y += bulge;
+          if (s === 3) x -= bulge;
+          pts.push(new THREE.Vector3(x, y, 0));
+        }
+      }
+      const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal', 0.4);
+      const geo = new THREE.TubeGeometry(curve, 64, tubeR, 12, true);
+      geo.rotateZ(tiltZ);
+      return geo;
+    }
+
+    // ---------- ARMADO DEL CHAVALIT@ ----------
+    const root = new THREE.Group();
+    scene.add(root);
+    const bodyPivot = new THREE.Group();
+    root.add(bodyPivot);
+
+    // ---------- CUERPO RECTANGULAR RECTO SIN PIES CON UV ARC-LENGTH UNIFORME (CERO ESTIRAMIENTO!) ----------
+    function makeRectBodyGeo(rx = 0.34, h = 0.86, rz = 0.21, cornerR = 0.105) {
+      // Construir perfil de rectángulo redondeado con muestreo de LONGITUD DE ARCO 100% UNIFORME
+      // Empieza en el costado izquierdo (-rx, 0) y recorre PECHO (+z) -> derecho (+rx, 0) -> ESPALDA (-z) -> cierre
+      const halfW = rx - cornerR;
+      const halfD = rz - cornerR;
+      const rawPts = [];
+      const addArc = (cx, cz, a0, a1, steps) => {
+        for (let i = 0; i <= steps; i++) {
+          const a = a0 + (a1 - a0) * (i / steps);
+          rawPts.push([cx + Math.cos(a) * cornerR, cz + Math.sin(a) * cornerR]);
+        }
+      };
+      // Empezar justo en costado izquierdo (-rx, 0) hacia adelante (+z)
+      rawPts.push([-rx, 0]);
+      addArc(-halfW,  halfD, Math.PI, Math.PI * 0.5, 10);       // esquina izq-frente
+      addArc( halfW,  halfD, Math.PI * 0.5, 0, 10);             // esquina der-frente
+      addArc( halfW, -halfD, 0, -Math.PI * 0.5, 10);            // esquina der-atrás
+      addArc(-halfW, -halfD, -Math.PI * 0.5, -Math.PI, 10);     // esquina izq-atrás
+      rawPts.push([-rx, 0]);
+
+      // Calcular longitud de arco acumulada
+      const cumLen = [0];
+      for (let i = 1; i < rawPts.length; i++) {
+        cumLen.push(cumLen[i - 1] + Math.hypot(rawPts[i][0] - rawPts[i - 1][0], rawPts[i][1] - rawPts[i - 1][1]));
+      }
+      const totalLen = cumLen[cumLen.length - 1];
+
+      // Re-muestrear a N = 64 puntos EQUIDISTANTES (garantiza UV 100% sin deformación en pecho y espalda!)
+      const radialSegs = 64;
+      const ring = [];
+      for (let i = 0; i <= radialSegs; i++) {
+        const target = (i / radialSegs) * totalLen;
+        let idx = 1;
+        while (idx < cumLen.length - 1 && cumLen[idx] < target) idx++;
+        const segLen = Math.max(1e-6, cumLen[idx] - cumLen[idx - 1]);
+        const frac = (target - cumLen[idx - 1]) / segLen;
+        const px = rawPts[idx - 1][0] + (rawPts[idx][0] - rawPts[idx - 1][0]) * frac;
+        const pz = rawPts[idx - 1][1] + (rawPts[idx][1] - rawPts[idx - 1][1]) * frac;
+        ring.push([px, pz]);
+      }
+
+      // Construir malla extruida verticalmente (24 filas) + tapas redondeadas suaves arriba y abajo
+      const heightSegs = 24;
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      // Filas: 0 = centro tapa inferior, 1..heightSegs+1 = pared con chaflán suave, heightSegs+2 = centro tapa superior
+      const rows = [];
+      // Tapa inferior (3 anillos cerrando suavemente hacia el centro para outline limpio)
+      rows.push({ y: 0.015, scale: 0.001, v: 0.0 });
+      rows.push({ y: 0.018, scale: 0.65,  v: 0.0 });
+      rows.push({ y: 0.032, scale: 0.93,  v: 0.02 });
+      for (let j = 0; j <= heightSegs; j++) {
+        const frac = j / heightSegs; // 0..1
+        let sc = 1.0;
+        if (frac < 0.06) sc = 0.96 + 0.04 * (frac / 0.06);
+        else if (frac > 0.94) sc = 0.96 + 0.04 * ((1 - frac) / 0.06);
+        rows.push({ y: 0.045 + frac * (h - 0.075), scale: sc, v: frac });
+      }
+      rows.push({ y: 0.015 + h - 0.012, scale: 0.92,  v: 0.98 });
+      rows.push({ y: 0.015 + h,         scale: 0.65,  v: 1.0 });
+      rows.push({ y: 0.015 + h + 0.004, scale: 0.001, v: 1.0 });
+
+      const stride = radialSegs + 1;
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r];
+        for (let i = 0; i <= radialSegs; i++) {
+          positions.push(ring[i][0] * row.scale, row.y, ring[i][1] * row.scale);
+          // u=0.25 -> centro PECHO (+z), u=0.75 -> centro ESPALDA (-z), 100% proporcional!
+          uvs.push(i / radialSegs, row.v);
+        }
+      }
+      for (let r = 0; r < rows.length - 1; r++) {
+        for (let i = 0; i < radialSegs; i++) {
+          const a = r * stride + i;
+          const b = a + 1;
+          const c = (r + 1) * stride + i;
+          const d = c + 1;
+          // Winding exterior FrontSide (ring recorre -x -> +z -> +x -> -z = antihorario visto desde arriba!)
+          indices.push(a, b, d);
+          indices.push(a, d, c);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // Textura dinámica 1024x512 para Camisetas + Dorsal/Apodo + Stickers pegables
+    const bodyCv = document.createElement('canvas');
+    bodyCv.width = 1024;
+    bodyCv.height = 512;
+    const bctx = bodyCv.getContext('2d');
+    const bodyTex = new THREE.CanvasTexture(bodyCv);
+    bodyTex.colorSpace = THREE.SRGBColorSpace;
+    const bodyTexturedMat = createTexturedCartoonMat(bodyTex, STENCIL.BODY);
+
+    function drawStickerIcon(ctx, kind, size) {
+      const r = size * 0.5;
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      // Borde blanco tipo sticker troquelado + contorno tinta!
+      const drawBadge = (bg) => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = Math.max(4, size * 0.08);
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (bg) {
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.80, 0, Math.PI * 2); ctx.fill();
+        }
+      };
+
+      if (kind === 'hammer') {
+        drawBadge('#FFD000');
+        ctx.rotate(-0.55);
+        ctx.fillStyle = '#8F5729'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.06;
+        ctx.fillRect(-r * 0.12, -r * 0.05, r * 0.24, r * 0.68);
+        ctx.strokeRect(-r * 0.12, -r * 0.05, r * 0.24, r * 0.68);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(-r * 0.45, -r * 0.44, r * 0.90, r * 0.34);
+        ctx.strokeRect(-r * 0.45, -r * 0.44, r * 0.90, r * 0.34);
+      } else if (kind === 'mate') {
+        drawBadge('#FFF8EE');
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.06;
+        ctx.beginPath(); ctx.moveTo(0, -r * 0.15); ctx.lineTo(r * 0.28, -r * 0.65); ctx.stroke();
+        ctx.fillStyle = '#8F5729';
+        ctx.beginPath(); ctx.ellipse(0, r * 0.18, r * 0.42, r * 0.38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#D1D5DB';
+        ctx.fillRect(-r * 0.32, -r * 0.20, r * 0.64, r * 0.16);
+        ctx.strokeRect(-r * 0.32, -r * 0.20, r * 0.64, r * 0.16);
+      } else if (kind === 'chile') {
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.07;
+        ctx.fillRect(-r * 0.92, -r * 0.62, r * 1.84, r * 1.24);
+        ctx.fillStyle = '#DC2626'; ctx.fillRect(-r * 0.82, 0, r * 1.64, r * 0.54);
+        ctx.fillStyle = '#1D4ED8'; ctx.fillRect(-r * 0.82, -r * 0.54, r * 0.66, r * 0.54);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + i * Math.PI / 5;
+          const rad = i % 2 === 0 ? r * 0.20 : r * 0.085;
+          const px = -r * 0.49 + Math.cos(a) * rad, py = -r * 0.27 + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.strokeRect(-r * 0.92, -r * 0.62, r * 1.84, r * 1.24);
+      } else if (kind === 'star') {
+        ctx.fillStyle = '#FFD000'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.08;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const a = -Math.PI / 2 + i * Math.PI / 5;
+          const rad = i % 2 === 0 ? r * 0.92 : r * 0.42;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (kind === 'bolt') {
+        drawBadge('#1F2536');
+        ctx.fillStyle = '#FFD000'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.05;
+        ctx.beginPath();
+        ctx.moveTo(r * 0.12, -r * 0.68); ctx.lineTo(-r * 0.42, r * 0.05); ctx.lineTo(-r * 0.02, r * 0.05);
+        ctx.lineTo(-r * 0.18, r * 0.68); ctx.lineTo(r * 0.44, -r * 0.08); ctx.lineTo(r * 0.04, -r * 0.08);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (kind === 'fire') {
+        drawBadge('#1F2536');
+        ctx.fillStyle = '#F97316'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.05;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.68);
+        ctx.quadraticCurveTo(r * 0.62, -r * 0.08, r * 0.38, r * 0.48);
+        ctx.quadraticCurveTo(0, r * 0.72, -r * 0.38, r * 0.48);
+        ctx.quadraticCurveTo(-r * 0.62, -r * 0.08, 0, -r * 0.68);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath(); ctx.arc(0, r * 0.22, r * 0.22, 0, Math.PI * 2); ctx.fill();
+      } else if (kind === 'gamepad') {
+        drawBadge('#38BDF8');
+        ctx.fillStyle = '#1F2536'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.05;
+        ctx.beginPath(); ctx.roundRect(-r * 0.62, -r * 0.32, r * 1.24, r * 0.64, r * 0.28); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFD000'; ctx.fillRect(-r * 0.42, -r * 0.06, r * 0.28, r * 0.12); ctx.fillRect(-r * 0.34, -r * 0.14, r * 0.12, r * 0.28);
+        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(r * 0.36, -r * 0.06, r * 0.09, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#22C55E'; ctx.beginPath(); ctx.arc(r * 0.20, r * 0.10, r * 0.09, 0, Math.PI * 2); ctx.fill();
+      } else if (kind === 'ball') {
+        drawBadge('#FFFFFF');
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+          const px = Math.cos(a) * r * 0.34, py = Math.sin(a) * r * 0.34;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.05;
+        for (let i = 0; i < 5; i++) {
+          const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+          ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.32, Math.sin(a) * r * 0.32);
+          ctx.lineTo(Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78); ctx.stroke();
+        }
+      } else if (kind === 'heart') {
+        ctx.fillStyle = '#EF4444'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.72);
+        ctx.bezierCurveTo(-r * 1.05, r * 0.05, -r * 0.85, -r * 0.82, 0, -r * 0.26);
+        ctx.bezierCurveTo(r * 0.85, -r * 0.82, r * 1.05, r * 0.05, 0, r * 0.72);
+        ctx.fill(); ctx.stroke();
+      } else if (kind === 'smile') {
+        drawBadge('#FFD000');
+        ctx.fillStyle = '#111827'; ctx.strokeStyle = '#111827'; ctx.lineWidth = size * 0.07;
+        ctx.beginPath(); ctx.arc(-r * 0.26, -r * 0.14, r * 0.10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc( r * 0.26, -r * 0.14, r * 0.10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, r * 0.04, r * 0.38, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      } else if (kind === 'drawing' && typeof pad !== 'undefined') {
+        drawBadge('#FFFDF8');
+        ctx.drawImage(pad, -r * 0.65, -r * 0.65, r * 1.30, r * 1.30);
+      }
+      ctx.restore();
+    }
+
+    // ---------- CATALOGO COMPLETO DE 35 EQUIPOS (FUTBOL CHILE, NBA, ESPORTS LATAM & MUNDO) + OBRA ----------
+    const JERSEY_DB = [
+      { id: 'none', name: 'Liso (color de cuerpo)', cat: 'obra' },
+      // Fútbol Chile (10)
+      { id: 'colocolo', name: 'Colo-Colo', cat: 'futbol', bg: '#FFFFFF', sec: '#111827', acc: '#D4AF37', pat: 'classic_trim', vNeck: true, tag: 'CC', numCol: '#111827', numStr: '#FFFFFF' },
+      { id: 'uchile', name: 'Universidad de Chile', cat: 'futbol', bg: '#1D4ED8', sec: '#DC2626', acc: '#FFFFFF', pat: 'classic_trim', vNeck: false, tag: 'U', numCol: '#FFFFFF', numStr: '#0F172A' },
+      { id: 'ucatolica', name: 'Universidad Católica', cat: 'futbol', bg: '#FFFFFF', sec: '#1D4ED8', acc: '#1D4ED8', pat: 'hoop', vNeck: true, tag: 'UC', numCol: '#1D4ED8', numStr: '#FFFFFF' },
+      { id: 'wanderers', name: 'Santiago Wanderers', cat: 'futbol', bg: '#15803D', sec: '#FFFFFF', acc: '#FACC15', pat: 'classic_trim', vNeck: false, tag: 'SW', numCol: '#FFFFFF', numStr: '#052E16' },
+      { id: 'cobreloa', name: 'Cobreloa', cat: 'futbol', bg: '#F97316', sec: '#FFFFFF', acc: '#111827', pat: 'classic_trim', vNeck: true, tag: 'CL', numCol: '#111827', numStr: '#FFFFFF' },
+      { id: 'concepcion', name: 'Deportes Concepción', cat: 'futbol', bg: '#7E22CE', sec: '#FFFFFF', acc: '#C084FC', pat: 'classic_trim', vNeck: false, tag: 'DC', numCol: '#FFFFFF', numStr: '#3B0764' },
+      { id: 'everton', name: 'Everton', cat: 'futbol', bg: '#1E3A8A', sec: '#FACC15', acc: '#FACC15', pat: 'hoop', vNeck: true, tag: 'EV', numCol: '#FACC15', numStr: '#0F172A' },
+      { id: 'coquimbo', name: 'Coquimbo Unido', cat: 'futbol', bg: '#FACC15', sec: '#111827', acc: '#111827', pat: 'sash', vNeck: true, tag: 'CQ', numCol: '#111827', numStr: '#FFFFFF' },
+      { id: 'ohiggins', name: "O'Higgins", cat: 'futbol', bg: '#38BDF8', sec: '#FFFFFF', acc: '#0284C7', pat: 'classic_trim', vNeck: false, tag: 'OH', numCol: '#FFFFFF', numStr: '#0C4A6E' },
+      { id: 'unionespanola', name: 'Unión Española', cat: 'futbol', bg: '#B91C1C', sec: '#FACC15', acc: '#FACC15', pat: 'classic_trim', vNeck: true, tag: 'UE', numCol: '#FACC15', numStr: '#450A0A' },
+      // NBA (5)
+      { id: 'lakers', name: 'Los Angeles Lakers', cat: 'nba', bg: '#FDB927', sec: '#552583', acc: '#FFFFFF', pat: 'nba', tag: 'LAL', numCol: '#552583', numStr: '#FFFFFF' },
+      { id: 'warriors', name: 'Golden State Warriors', cat: 'nba', bg: '#1D428A', sec: '#FFC72C', acc: '#FFFFFF', pat: 'nba_ring', tag: 'GSW', numCol: '#FFC72C', numStr: '#0F172A' },
+      { id: 'bulls', name: 'Chicago Bulls', cat: 'nba', bg: '#CE1141', sec: '#111827', acc: '#FFFFFF', pat: 'nba', tag: 'CHI', numCol: '#111827', numStr: '#FFFFFF' },
+      { id: 'celtics', name: 'Boston Celtics', cat: 'nba', bg: '#007A33', sec: '#FFFFFF', acc: '#BA9653', pat: 'nba', tag: 'BOS', numCol: '#FFFFFF', numStr: '#052E16' },
+      { id: 'spurs', name: 'San Antonio Spurs', cat: 'nba', bg: '#111827', sec: '#C4CED4', acc: '#FFFFFF', pat: 'nba_band', tag: 'SAS', numCol: '#FFFFFF', numStr: '#475569' },
+      // Esports LATAM (6)
+      { id: 'leviatan', name: 'Leviatán', cat: 'esports_latam', bg: '#0A192F', sec: '#38BDF8', acc: '#FFFFFF', pat: 'esports_v', tag: 'LEV', numCol: '#38BDF8', numStr: '#0A192F' },
+      { id: 'kru', name: 'KRÜ Esports', cat: 'esports_latam', bg: '#0F1115', sec: '#EC4899', acc: '#F472B6', pat: 'esports_diag', tag: 'KRÜ', numCol: '#EC4899', numStr: '#FFFFFF' },
+      { id: 'allknights', name: 'All Knights', cat: 'esports_latam', bg: '#111827', sec: '#EAB308', acc: '#FFFFFF', pat: 'esports_v', tag: 'AK', numCol: '#FACC15', numStr: '#111827' },
+      { id: 'klg', name: 'Kaos Latin Gamers', cat: 'esports_latam', bg: '#991B1B', sec: '#111827', acc: '#FFFFFF', pat: 'esports_v', tag: 'KLG', numCol: '#FFFFFF', numStr: '#111827' },
+      { id: 'rebirth', name: 'Rebirth Esports', cat: 'esports_latam', bg: '#111827', sec: '#EF4444', acc: '#3B82F6', pat: 'esports_diag', tag: 'RBT', numCol: '#FFFFFF', numStr: '#111827' },
+      { id: 'optix', name: 'Movistar Optix', cat: 'esports_latam', bg: '#0B1D3A', sec: '#06B6D4', acc: '#84CC16', pat: 'esports_diag', tag: 'OPX', numCol: '#FFFFFF', numStr: '#0B1D3A' },
+      // Esports Mundo (14)
+      { id: 't1', name: 'T1', cat: 'esports_world', bg: '#111111', sec: '#E4002B', acc: '#D4AF37', pat: 'esports_v', tag: 'T1', numCol: '#FFFFFF', numStr: '#E4002B' },
+      { id: 'furia', name: 'FURIA', cat: 'esports_world', bg: '#0E0E10', sec: '#FFFFFF', acc: '#6B7280', pat: 'esports_slash', tag: 'FUR', numCol: '#FFFFFF', numStr: '#0E0E10' },
+      { id: 'spirit', name: 'Team Spirit', cat: 'esports_world', bg: '#111827', sec: '#F8FAFC', acc: '#22C55E', pat: 'esports_v', tag: 'TS', numCol: '#FFFFFF', numStr: '#111827' },
+      { id: 'geng', name: 'Gen.G', cat: 'esports_world', bg: '#111111', sec: '#AA8A00', acc: '#FDE047', pat: 'esports_slash', tag: 'GEN', numCol: '#FDE047', numStr: '#111111' },
+      { id: 'falcons', name: 'Team Falcons', cat: 'esports_world', bg: '#064E3B', sec: '#D4AF37', acc: '#FFFFFF', pat: 'esports_v', tag: 'FLC', numCol: '#FDE047', numStr: '#064E3B' },
+      { id: 'navi', name: 'Natus Vincere (NAVI)', cat: 'esports_world', bg: '#FFF200', sec: '#111111', acc: '#111111', pat: 'sash', vNeck: true, tag: 'NAVI', numCol: '#111111', numStr: '#FFF200' },
+      { id: 'vitality', name: 'Team Vitality', cat: 'esports_world', bg: '#111111', sec: '#FACC15', acc: '#FFFFFF', pat: 'esports_diag', tag: 'VIT', numCol: '#FACC15', numStr: '#111111' },
+      { id: 'g2', name: 'G2 Esports', cat: 'esports_world', bg: '#111111', sec: '#DC2626', acc: '#FFFFFF', pat: 'esports_slash', tag: 'G2', numCol: '#FFFFFF', numStr: '#DC2626' },
+      { id: 'fnatic', name: 'Fnatic', cat: 'esports_world', bg: '#141414', sec: '#FF5900', acc: '#FFFFFF', pat: 'esports_v', tag: 'FNC', numCol: '#FF5900', numStr: '#141414' },
+      { id: 'sentinels', name: 'Sentinels', cat: 'esports_world', bg: '#CE0037', sec: '#111111', acc: '#FFFFFF', pat: 'esports_v', tag: 'SEN', numCol: '#FFFFFF', numStr: '#111111' },
+      { id: 'loud', name: 'LOUD', cat: 'esports_world', bg: '#0B0F0C', sec: '#00FF3B', acc: '#FFFFFF', pat: 'esports_diag', tag: 'LOUD', numCol: '#00FF3B', numStr: '#0B0F0C' },
+      { id: 'liquid', name: 'Team Liquid', cat: 'esports_world', bg: '#0C2340', sec: '#FFFFFF', acc: '#38BDF8', pat: 'esports_v', tag: 'TL', numCol: '#FFFFFF', numStr: '#0C2340' },
+      { id: 'cloud9', name: 'Cloud9', cat: 'esports_world', bg: '#FFFFFF', sec: '#00AEEF', acc: '#0369A1', pat: 'esports_diag', tag: 'C9', numCol: '#00AEEF', numStr: '#0C4A6E' },
+      { id: 'faze', name: 'FaZe Clan', cat: 'esports_world', bg: '#E43D30', sec: '#111111', acc: '#FACC15', pat: 'esports_slash', tag: 'FAZE', numCol: '#FFFFFF', numStr: '#111111' },
+      // Obra Pa'l Maestro (2)
+      { id: 'vest', name: 'Chaleco Reflectante Obra', cat: 'obra', pat: 'vest', numCol: '#1F2536', numStr: '#FFFFFF' },
+      { id: 'overalls', name: 'Overol de Maestro', cat: 'obra', pat: 'overalls', numCol: '#FFFFFF', numStr: '#1E3A8A' },
+    ];
+    const JERSEY_MAP = Object.fromEntries(JERSEY_DB.map((x) => [x.id, x]));
+
+    function populateJerseySelect(catFilter = 'all') {
+      const sel = $('selJersey');
+      const prev = state.jersey;
+      sel.innerHTML = '';
+      const catNames = {
+        futbol: 'Fútbol Chile',
+        nba: 'NBA Básquetbol',
+        esports_latam: 'Esports LATAM',
+        esports_world: 'Esports Mundo',
+        obra: "Obra Pa'l Maestro",
+      };
+      // Siempre mostrar Liso arriba
+      const optNone = document.createElement('option');
+      optNone.value = 'none'; optNone.textContent = 'Liso (color de cuerpo)';
+      sel.appendChild(optNone);
+
+      const cats = catFilter === 'all' ? ['futbol', 'nba', 'esports_latam', 'esports_world', 'obra'] : [catFilter];
+      cats.forEach((c) => {
+        const items = JERSEY_DB.filter((it) => it.cat === c && it.id !== 'none');
+        if (!items.length) return;
+        const grp = document.createElement('optgroup');
+        grp.label = catNames[c] || c;
+        items.forEach((it) => {
+          const o = document.createElement('option');
+          o.value = it.id; o.textContent = it.name;
+          grp.appendChild(o);
+        });
+        sel.appendChild(grp);
+      });
+      if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      else { sel.value = 'none'; state.jersey = 'none'; renderBodyTexture(); }
+    }
+
+    function renderBodyTexture() {
+      const W = bodyCv.width, H = bodyCv.height;
+      const cfg = JERSEY_MAP[state.jersey] || JERSEY_MAP.none;
+      bctx.clearRect(0, 0, W, H);
+      bctx.fillStyle = state.body;
+      bctx.fillRect(0, 0, W, H);
+
+      const frontX = W * 0.25;
+      const backX = W * 0.75;
+      let numColor = cfg.numCol || '#111827';
+      let numStroke = cfg.numStr || '#FFFFFF';
+      let showFrontNum = false;
+
+      const drawCollar = (col, vNeck = false, trimCol = null) => {
+        bctx.lineCap = 'round';
+        bctx.lineJoin = 'round';
+        if (trimCol) {
+          bctx.strokeStyle = trimCol; bctx.lineWidth = 30;
+          bctx.beginPath();
+          if (vNeck) { bctx.moveTo(frontX - 74, 30); bctx.lineTo(frontX, 114); bctx.lineTo(frontX + 74, 30); }
+          else { bctx.arc(frontX, 30, 68, 0.10 * Math.PI, 0.90 * Math.PI); }
+          bctx.stroke();
+        }
+        bctx.strokeStyle = col; bctx.lineWidth = 18;
+        bctx.beginPath();
+        if (vNeck) { bctx.moveTo(frontX - 74, 30); bctx.lineTo(frontX, 114); bctx.lineTo(frontX + 74, 30); }
+        else { bctx.arc(frontX, 30, 68, 0.10 * Math.PI, 0.90 * Math.PI); }
+        bctx.stroke();
+      };
+
+      const drawTagBadge = (text, bgCol, txtCol, x = frontX + 76, y = 160) => {
+        if (!text) return;
+        bctx.save();
+        bctx.translate(x, y);
+        bctx.scale(0.88, 1.0);
+        bctx.fillStyle = bgCol;
+        bctx.strokeStyle = '#111827';
+        bctx.lineWidth = 5;
+        bctx.beginPath(); bctx.roundRect(-34, -22, 68, 44, 12); bctx.fill(); bctx.stroke();
+        bctx.fillStyle = txtCol;
+        bctx.font = text.length >= 4 ? '900 18px "Arial Black", sans-serif' : '900 22px "Arial Black", sans-serif';
+        bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+        bctx.fillText(text, 0, 1);
+        bctx.restore();
+      };
+
+      if (cfg.id !== 'none') {
+        if (cfg.pat === 'vest') {
+          bctx.fillStyle = '#BEF264'; bctx.fillRect(0, 0, W, H);
+          bctx.fillStyle = '#E2E8F0';
+          bctx.fillRect(0, 265, W, 44);
+          bctx.fillRect(0, 355, W, 44);
+          bctx.fillRect(frontX - 115, 0, 38, 280);
+          bctx.fillRect(frontX + 77, 0, 38, 280);
+          bctx.fillRect(backX - 115, 0, 38, 280);
+          bctx.fillRect(backX + 77, 0, 38, 280);
+          bctx.fillStyle = '#1F2536'; bctx.fillRect(frontX - 6, 40, 12, H - 40);
+        } else if (cfg.pat === 'overalls') {
+          bctx.fillStyle = '#FFFFFF'; bctx.fillRect(0, 0, W, H);
+          bctx.fillStyle = '#2563EB';
+          bctx.fillRect(0, 220, W, H - 220);
+          bctx.fillRect(frontX - 135, 110, 270, 130);
+          bctx.fillRect(frontX - 118, 0, 44, 130);
+          bctx.fillRect(frontX + 74, 0, 44, 130);
+          bctx.fillRect(backX - 118, 0, 44, 240);
+          bctx.fillRect(backX + 74, 0, 44, 240);
+          bctx.fillStyle = '#FFD000';
+          bctx.beginPath(); bctx.arc(frontX - 96, 132, 14, 0, Math.PI * 2); bctx.fill();
+          bctx.beginPath(); bctx.arc(frontX + 96, 132, 14, 0, Math.PI * 2); bctx.fill();
+          bctx.strokeStyle = '#1E3A8A'; bctx.lineWidth = 8;
+          bctx.strokeRect(frontX - 68, 152, 136, 78);
+        } else {
+          // Base color
+          bctx.fillStyle = cfg.bg;
+          bctx.fillRect(0, 0, W, H);
+
+          if (cfg.pat === 'classic_trim') {
+            bctx.fillStyle = cfg.sec; bctx.fillRect(0, H - 34, W, 34);
+            bctx.fillStyle = cfg.acc; bctx.fillRect(0, H - 44, W, 10);
+            // Costados sutiles en u=0 y u=0.5
+            bctx.fillStyle = cfg.sec;
+            bctx.fillRect(0, 0, 26, H); bctx.fillRect(W - 26, 0, 26, H); bctx.fillRect(W * 0.5 - 24, 0, 48, H);
+            drawCollar(cfg.sec, cfg.vNeck, cfg.acc);
+            drawTagBadge(cfg.tag, cfg.sec, cfg.bg === '#FFFFFF' ? '#FFFFFF' : (cfg.sec === '#FFFFFF' ? '#111827' : '#FFFFFF'));
+          } else if (cfg.pat === 'hoop') {
+            // Franja horizontal icónica (UC / Everton)
+            bctx.fillStyle = cfg.sec; bctx.fillRect(0, 178, W, 114);
+            bctx.fillStyle = cfg.sec; bctx.fillRect(0, H - 28, W, 28);
+            drawCollar(cfg.sec, cfg.vNeck);
+            drawTagBadge(cfg.tag, cfg.bg, cfg.sec, frontX, 235);
+          } else if (cfg.pat === 'sash') {
+            // Banda diagonal limpia (Coquimbo / NAVI)
+            bctx.fillStyle = cfg.sec;
+            bctx.beginPath();
+            bctx.moveTo(frontX - 165, 0); bctx.lineTo(frontX - 65, 0);
+            bctx.lineTo(frontX + 165, H); bctx.lineTo(frontX + 65, H);
+            bctx.closePath(); bctx.fill();
+            bctx.fillRect(0, H - 28, W, 28);
+            drawCollar(cfg.sec, true);
+            drawTagBadge(cfg.tag, cfg.sec, cfg.bg);
+          } else if (cfg.pat === 'nba' || cfg.pat === 'nba_ring' || cfg.pat === 'nba_band') {
+            showFrontNum = true;
+            // Ribetes laterales NBA
+            bctx.fillStyle = cfg.sec;
+            bctx.fillRect(0, 0, 32, H); bctx.fillRect(W - 32, 0, 32, H); bctx.fillRect(W * 0.5 - 30, 0, 60, H);
+            bctx.fillRect(0, H - 30, W, 30);
+            bctx.fillStyle = cfg.acc; bctx.fillRect(0, H - 38, W, 8);
+            drawCollar(cfg.sec, false, cfg.acc);
+            if (cfg.pat === 'nba_ring') {
+              bctx.strokeStyle = cfg.sec; bctx.lineWidth = 14;
+              bctx.beginPath(); bctx.ellipse(frontX, 260, 108, 108, 0, 0, Math.PI * 2); bctx.stroke();
+            } else if (cfg.pat === 'nba_band') {
+              bctx.fillStyle = cfg.sec; bctx.fillRect(0, 185, W, 130);
+              bctx.fillStyle = cfg.acc; bctx.fillRect(0, 177, W, 8); bctx.fillRect(0, 315, W, 8);
+            }
+            // Nombre corto arriba del número frontal
+            bctx.save();
+            bctx.translate(frontX, 152); bctx.scale(0.88, 1.0);
+            bctx.font = '900 42px "Arial Black", sans-serif';
+            bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+            bctx.lineWidth = 8; bctx.strokeStyle = numStroke; bctx.fillStyle = numColor;
+            bctx.strokeText(cfg.tag, 0, 0); bctx.fillText(cfg.tag, 0, 0);
+            bctx.restore();
+          } else if (cfg.pat === 'esports_v') {
+            // Jersey Esports con chevron V frontal pro + detalles en hombros
+            bctx.fillStyle = cfg.sec;
+            bctx.beginPath();
+            bctx.moveTo(frontX - 180, 145); bctx.lineTo(frontX, 265); bctx.lineTo(frontX + 180, 145);
+            bctx.lineTo(frontX + 180, 200); bctx.lineTo(frontX, 320); bctx.lineTo(frontX - 180, 200);
+            bctx.closePath(); bctx.fill();
+            bctx.fillStyle = cfg.acc;
+            bctx.beginPath();
+            bctx.moveTo(frontX - 180, 208); bctx.lineTo(frontX, 328); bctx.lineTo(frontX + 180, 208);
+            bctx.lineTo(frontX + 180, 224); bctx.lineTo(frontX, 344); bctx.lineTo(frontX - 180, 224);
+            bctx.closePath(); bctx.fill();
+            bctx.fillStyle = cfg.sec; bctx.fillRect(0, H - 28, W, 28);
+            drawCollar(cfg.sec, true, cfg.acc);
+            drawTagBadge(cfg.tag, cfg.sec, cfg.bg === '#FFFFFF' ? '#FFFFFF' : (cfg.sec === '#FFFFFF' || cfg.sec === '#F8FAFC' || cfg.sec === '#EAB308' || cfg.sec === '#D4AF37' || cfg.sec === '#38BDF8' ? '#111827' : '#FFFFFF'), frontX, 178);
+          } else if (cfg.pat === 'esports_diag') {
+            // Diagonales gamer neón envolventes
+            bctx.fillStyle = cfg.sec;
+            bctx.beginPath(); bctx.moveTo(0, 325); bctx.lineTo(W, 205); bctx.lineTo(W, 255); bctx.lineTo(0, 375); bctx.fill();
+            bctx.fillStyle = cfg.acc;
+            bctx.beginPath(); bctx.moveTo(0, 385); bctx.lineTo(W, 265); bctx.lineTo(W, 290); bctx.lineTo(0, 410); bctx.fill();
+            drawCollar(cfg.sec, true);
+            drawTagBadge(cfg.tag, cfg.sec, (cfg.sec === '#00FF3B' || cfg.sec === '#FACC15' || cfg.sec === '#06B6D4' || cfg.sec === '#00AEEF') ? '#111827' : '#FFFFFF', frontX, 185);
+          } else if (cfg.pat === 'esports_slash') {
+            // Zarpazos / rayas diagonales de alto contraste (FURIA / Gen.G / G2 / FaZe)
+            bctx.fillStyle = cfg.sec;
+            for (let k = 0; k < 3; k++) {
+              const ox = frontX - 140 + k * 95;
+              bctx.beginPath();
+              bctx.moveTo(ox, 150); bctx.lineTo(ox + 42, 150);
+              bctx.lineTo(ox - 28, 390); bctx.lineTo(ox - 70, 390);
+              bctx.closePath(); bctx.fill();
+            }
+            bctx.fillStyle = cfg.acc; bctx.fillRect(0, H - 24, W, 24);
+            drawCollar(cfg.sec, true, cfg.acc);
+            drawTagBadge(cfg.tag, cfg.bg, cfg.sec, frontX, 185);
+          }
+        }
+      }
+
+      // Dorsal y Apodo en la espalda (y al frente en NBA!)
+      if (cfg.id !== 'none') {
+        const num = (state.jerseyNum || '').trim();
+        const nom = (state.jerseyName || '').trim().toUpperCase();
+        bctx.textAlign = 'center';
+        bctx.textBaseline = 'middle';
+        if (nom) {
+          bctx.save();
+          bctx.translate(backX, 134);
+          bctx.scale(0.88, 1.0);
+          bctx.font = '900 42px "Arial Black", sans-serif';
+          bctx.lineWidth = 9; bctx.strokeStyle = numStroke; bctx.fillStyle = numColor;
+          bctx.strokeText(nom, 0, 0);
+          bctx.fillText(nom, 0, 0);
+          bctx.restore();
+        }
+        if (num) {
+          bctx.save();
+          bctx.translate(backX, 290);
+          bctx.scale(0.88, 1.0);
+          bctx.font = '900 154px "Arial Black", sans-serif';
+          bctx.lineWidth = 13; bctx.strokeStyle = numStroke; bctx.fillStyle = numColor;
+          bctx.strokeText(num, 0, 0);
+          bctx.fillText(num, 0, 0);
+          bctx.restore();
+          if (showFrontNum) {
+            bctx.save();
+            bctx.translate(frontX, 286);
+            bctx.scale(0.88, 1.0);
+            bctx.font = '900 128px "Arial Black", sans-serif';
+            bctx.lineWidth = 12; bctx.strokeStyle = numStroke; bctx.fillStyle = numColor;
+            bctx.strokeText(num, 0, 0);
+            bctx.fillText(num, 0, 0);
+            bctx.restore();
+          }
+        }
+      }
+
+      // Stickers pegados por el usuario (con UV arc-length -> círculos 100% redondos!)
+      state.stickers.forEach((st) => {
+        const cx = (st.side === 'back' ? backX : frontX) + (st.x / 100) * 145;
+        const cy = 265 - (st.y / 100) * 185;
+        const sz = 108 * (st.scale / 100);
+        bctx.save();
+        bctx.translate(cx, cy);
+        bctx.scale(0.88, 1.0);
+        drawStickerIcon(bctx, st.kind, sz);
+        bctx.restore();
+      });
+
+      bodyTex.needsUpdate = true;
+    }
+
+    const bodyMesh = new THREE.Mesh(makeRectBodyGeo(0.34, 0.86, 0.22), bodyTexturedMat);
+    addSmoothOutline(bodyMesh, 0.96, true, STENCIL.BODY);
+    bodyPivot.add(bodyMesh);
+    renderBodyTexture();
+
+    // Cabeza con pivote en el cuello (y = 0.84) para que gire e incline de forma 100% natural!
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0.84, 0);
+    bodyPivot.add(headPivot);
+
+    const headCenterOffset = 0.56; // centro de la cabeza respecto al pivote del cuello
+    const headMesh = new THREE.Mesh(makeOrganicSquircle(0.82, 0.64, 0.56, 3.3, 0.038, 42), headSkinMat);
+    headMesh.position.set(0, headCenterOffset, 0);
+    addSmoothOutline(headMesh, 1.0, false, STENCIL.HEAD);
+    headPivot.add(headMesh);
+
+    const customHeadSlot = new THREE.Group();
+    customHeadSlot.position.set(0, headCenterOffset + 0.61, 0);
+    headPivot.add(customHeadSlot);
+
+    // Ancla en el centro exacto de la cabeza para pelos, gorros, audífonos y lápiz de Sculta!
+    const headAccessoryAnchor = new THREE.Group();
+    headAccessoryAnchor.position.set(0, headCenterOffset, 0);
+    headPivot.add(headAccessoryAnchor);
+
+    // Cara Canvas pegada a la frente + ancla exacta de la boquita para la bombilla del mate
+    const faceCv = document.createElement('canvas');
+    faceCv.width = 512;
+    faceCv.height = 400;
+    const fctx = faceCv.getContext('2d');
+    const faceTex = new THREE.CanvasTexture(faceCv);
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    const facePlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.36, 1.06),
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false })
+    );
+    facePlane.position.set(0, headCenterOffset - 0.02, 0.576);
+    facePlane.renderOrder = 30;
+    headPivot.add(facePlane);
+
+    // Ancla exacta de la boca (my=282 en canvas 400px sobre plano 1.06m -> y = 0.54 - 0.217 = 0.323)
+    const mouthAnchor = new THREE.Object3D();
+    mouthAnchor.position.set(0, headCenterOffset - 0.237, 0.588);
+    headPivot.add(mouthAnchor);
+
+    // ---------- 5 ESTILOS DE LENTES CARTOON ----------
+    const glassesGroup = new THREE.Group();
+    glassesGroup.position.set(0, headCenterOffset + 0.08, 0.598);
+    headPivot.add(glassesGroup);
+
+    function makeRoundLensLoop(r, tubeR = 0.024) {
+      const pts = [];
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const wob = 1 + Math.sin(a * 3 + 0.4) * 0.025;
+        pts.push(new THREE.Vector3(Math.cos(a) * r * wob, Math.sin(a) * r * wob, 0));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal', 0.4);
+      return new THREE.TubeGeometry(curve, 56, tubeR, 12, true);
+    }
+
+    function makeBridge(x1, x2, y0, archY, tubeR = 0.021) {
+      const c = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(x1, y0, 0),
+        new THREE.Vector3((x1 + x2) * 0.5, archY, 0.012),
+        new THREE.Vector3(x2, y0 + 0.004, 0)
+      );
+      const m = new THREE.Mesh(new THREE.TubeGeometry(c, 16, tubeR, 8, false), glassesMat);
+      m.renderOrder = 25;
+      return m;
+    }
+
+    const glassesVariants = {};
+
+    // 1) Cuadrados (boceto original)
+    {
+      const g = new THREE.Group();
+      const lL = new THREE.Mesh(makeOrganicLensLoop(0.54, 0.45, 0.025, 0.025), glassesMat);
+      lL.position.set(-0.35, -0.005, 0); lL.renderOrder = 25;
+      const lR = new THREE.Mesh(makeOrganicLensLoop(0.58, 0.49, -0.02, 0.025), glassesMat);
+      lR.position.set(0.35, 0.015, 0.006); lR.renderOrder = 25;
+      g.add(lL, lR, makeBridge(-0.072, 0.055, 0.05, 0.125));
+      glassesVariants.square = g;
+      glassesGroup.add(g);
+    }
+
+    // 2) Redondos (arquitecto / creativo)
+    {
+      const g = new THREE.Group();
+      const lL = new THREE.Mesh(makeRoundLensLoop(0.255, 0.024), glassesMat);
+      lL.position.set(-0.34, 0.0, 0); lL.renderOrder = 25;
+      const lR = new THREE.Mesh(makeRoundLensLoop(0.265, 0.024), glassesMat);
+      lR.position.set(0.34, 0.008, 0.004); lR.renderOrder = 25;
+      g.add(lL, lR, makeBridge(-0.088, 0.078, 0.03, 0.10));
+      glassesVariants.round = g;
+      glassesGroup.add(g);
+    }
+
+    // 3) Rectangulares finos
+    {
+      const g = new THREE.Group();
+      const lL = new THREE.Mesh(makeOrganicLensLoop(0.52, 0.27, 0.015, 0.021), glassesMat);
+      lL.position.set(-0.35, 0.0, 0); lL.renderOrder = 25;
+      const lR = new THREE.Mesh(makeOrganicLensLoop(0.52, 0.27, -0.015, 0.021), glassesMat);
+      lR.position.set(0.35, 0.0, 0.004); lR.renderOrder = 25;
+      g.add(lL, lR, makeBridge(-0.085, 0.085, 0.02, 0.075, 0.019));
+      glassesVariants.rect = g;
+      glassesGroup.add(g);
+    }
+
+    // 4) Lentes de Sol (cristales oscuros + brillito diagonal cartoon!)
+    {
+      const g = new THREE.Group();
+      const tintMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.90 });
+      const glareMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
+      const addSide = (sx, w, h, tilt) => {
+        const frame = new THREE.Mesh(makeOrganicLensLoop(w, h, tilt, 0.029), glassesMat);
+        frame.position.set(sx, 0, 0.008); frame.renderOrder = 27;
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.02, h - 0.02), tintMat);
+        pane.position.set(sx, 0, -0.002); pane.rotation.z = tilt; pane.renderOrder = 26;
+        const glint1 = new THREE.Mesh(new THREE.PlaneGeometry(0.055, h * 0.65), glareMat);
+        glint1.position.set(sx - 0.08, 0.01, 0.005); glint1.rotation.z = -0.42; glint1.renderOrder = 27;
+        const glint2 = new THREE.Mesh(new THREE.PlaneGeometry(0.024, h * 0.55), glareMat);
+        glint2.position.set(sx + 0.01, -0.01, 0.005); glint2.rotation.z = -0.42; glint2.renderOrder = 27;
+        g.add(frame, pane, glint1, glint2);
+      };
+      addSide(-0.35, 0.55, 0.38, 0.03);
+      addSide( 0.35, 0.55, 0.38, -0.03);
+      const topBar = makeBridge(-0.56, 0.56, 0.18, 0.21, 0.025);
+      topBar.renderOrder = 28;
+      g.add(topBar);
+      glassesVariants.shades = g;
+      glassesGroup.add(g);
+    }
+
+    // 5) Antiparras de Obra Pa'l Maestro (visor amplio transparente celeste/amarillo + cinta)
+    {
+      const g = new THREE.Group();
+      const visorFrame = new THREE.Mesh(makeOrganicLensLoop(1.24, 0.46, 0.0, 0.032), glassesMat);
+      visorFrame.position.set(0, 0.01, 0.016); visorFrame.renderOrder = 27;
+      const visorGlass = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.18, 0.41),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, depthWrite: false })
+      );
+      visorGlass.position.set(0, 0.01, 0.006); visorGlass.renderOrder = 26;
+      const glare = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.09, 0.32),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.52, depthWrite: false })
+      );
+      glare.position.set(-0.36, 0.01, 0.012); glare.rotation.z = -0.35; glare.renderOrder = 27;
+      g.add(visorFrame, visorGlass, glare);
+      glassesVariants.goggles = g;
+      glassesGroup.add(g);
+    }
+
+    function syncGlassesStyle() {
+      glassesGroup.visible = state.glassesStyle !== 'none';
+      Object.keys(glassesVariants).forEach((k) => {
+        glassesVariants[k].visible = (k === state.glassesStyle);
+      });
+    }
+    syncGlassesStyle();
+
+    // Manitos flotantes con 5 poses Sculta en malla continua + stencil propio (cero rayas internas!)
+    function makeFallbackHand(sign) {
+      const mat = sign < 0 ? handLSkinMat : handRSkinMat;
+      const ref = sign < 0 ? STENCIL.HAND_L : STENCIL.HAND_R;
+      const g = new THREE.Group();
+      const palm = new THREE.Mesh(makeOrganicSquircle(0.138, 0.132, 0.092, 2.7, 0.03, 22), mat);
+      addSmoothOutline(palm, 0.85, false, ref);
+      const thumb = new THREE.Mesh(makeOrganicSquircle(0.056, 0.072, 0.06, 2.4, 0.02, 16), mat);
+      thumb.position.set(sign * -0.078, 0.105, 0.02);
+      thumb.rotation.z = sign * 0.25;
+      addSmoothOutline(thumb, 0.8, false, ref);
+      g.add(palm, thumb);
+      return g;
+    }
+
+    const handLPivot = new THREE.Group();
+    handLPivot.position.set(-0.56, 0.44, 0.14);
+    const handLFallback = makeFallbackHand(-1);
+    handLPivot.add(handLFallback);
+    bodyPivot.add(handLPivot);
+
+    const handRPivot = new THREE.Group();
+    handRPivot.position.set(0.56, 0.44, 0.14);
+    const handRFallback = makeFallbackHand(1);
+    handRPivot.add(handRFallback);
+    bodyPivot.add(handRPivot);
+
+    const handMeshesL = {};
+    const handMeshesR = {};
+    const HAND_POSES = ['relaxed', 'grip', 'point', 'open', 'thumbsup'];
+
+    function setHandVisual(side, poseName) {
+      const map = side === 'L' ? handMeshesL : handMeshesR;
+      const fb = side === 'L' ? handLFallback : handRFallback;
+      const targetKey = map[poseName] ? poseName : (map.relaxed ? 'relaxed' : null);
+      if (targetKey) {
+        fb.visible = false;
+        Object.keys(map).forEach((k) => { map[k].visible = (k === targetKey); });
+      }
+    }
+
+    // Slots de agarre calibrados DENTRO de los dedos curvados de hand_grip!
+    const customHandLSlot = new THREE.Group();
+    customHandLSlot.position.set(0.015, -0.02, 0.11);
+    customHandLSlot.rotation.z = 0.18;
+    handLPivot.add(customHandLSlot);
+
+    const customHandRSlot = new THREE.Group();
+    customHandRSlot.position.set(-0.015, -0.02, 0.11);
+    customHandRSlot.rotation.z = -0.18;
+    handRPivot.add(customHandRSlot);
+
+    // Montaje dedicado del Mate Pa'l Maestro + boquilla ancla + vaporcito animado
+    // Encajado exactamente dentro del hueco en C de hand_grip
+    const mateHolderL = new THREE.Group();
+    mateHolderL.position.set(0.012, -0.108, 0.112);
+    handLPivot.add(mateHolderL);
+
+    const mateHolderR = new THREE.Group();
+    mateHolderR.position.set(-0.012, -0.108, 0.112);
+    handRPivot.add(mateHolderR);
+
+    const mateGroup = new THREE.Group();
+    // Punta exacta de la bombilla en coordenadas locales de mateGroup (glTF Y-up)
+    const bombillaTip = new THREE.Object3D();
+    bombillaTip.position.set(0.030, 0.405, 0.125);
+    mateGroup.add(bombillaTip);
+
+    let matePorongoMat = null;
+    const steamPuffs = [];
+    {
+      const steamGeo = new THREE.SphereGeometry(0.022, 10, 8);
+      for (let i = 0; i < 3; i++) {
+        const sm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false });
+        const puff = new THREE.Mesh(steamGeo, sm);
+        puff.renderOrder = 35;
+        puff.userData.phase = i * 0.33;
+        mateGroup.add(puff);
+        steamPuffs.push(puff);
+      }
+    }
+
+    function syncMateMount() {
+      mateGroup.visible = state.mateEnabled;
+      if (mateGroup.parent) mateGroup.parent.remove(mateGroup);
+      if (state.mateHand === 'left') {
+        mateHolderL.add(mateGroup);
+        // Rotado +138° en Y: la bombilla apunta HACIA ADENTRO (+X) y HACIA LA CARA (-Z)!
+        mateGroup.rotation.set(0.05, 2.40, -0.05);
+      } else {
+        mateHolderR.add(mateGroup);
+        // Rotado -138° en Y: la bombilla apunta HACIA ADENTRO (-X) y HACIA LA CARA (-Z)!
+        mateGroup.rotation.set(0.05, -2.40, 0.05);
+      }
+    }
+    syncMateMount();
+
+    // Cargar mallas Sculta (.glb) vía GLTFLoader
+    const gltfLoader = new GLTFLoader();
+
+    // 1) Plumón 3D Pa'l Maestro (montado en mano derecha solo durante animación de firma!)
+    const markerHolderR = new THREE.Group();
+    markerHolderR.position.set(-0.01, -0.02, 0.14);
+    markerHolderR.rotation.set(0.18, 0.0, 0.0);
+    markerHolderR.visible = false;
+    handRPivot.add(markerHolderR);
+
+    gltfLoader.load('./assets/acc_marker.glb', (gltf) => {
+      gltf.scene.traverse((child) => {
+        if (child.isMesh) {
+          const n = (child.name || child.material?.name || '').toLowerCase();
+          let col = '#FFD000';
+          if (n.includes('tapa') || n.includes('cono')) col = '#1F2536';
+          else if (n.includes('punta')) col = '#C92325';
+          const mat = createCartoonMat(col, STENCIL.MARKER);
+          const geo = child.geometry.clone();
+          geo.computeVertexNormals();
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.copy(child.position);
+          mesh.rotation.copy(child.rotation);
+          mesh.scale.copy(child.scale);
+          addSmoothOutline(mesh, 0.50, true, STENCIL.MARKER);
+          markerHolderR.add(mesh);
+        }
+      });
+    });
+
+    // Tablero flotante 3D de firma (aparece frente al Chavalit@ mientras firma!)
+    const sig3DCv = document.createElement('canvas');
+    sig3DCv.width = 512;
+    sig3DCv.height = 192;
+    const sig3DCtx = sig3DCv.getContext('2d');
+    const sig3DTex = new THREE.CanvasTexture(sig3DCv);
+    sig3DTex.colorSpace = THREE.SRGBColorSpace;
+    const sigBoard3D = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.42, 0.54),
+      new THREE.MeshBasicMaterial({ map: sig3DTex, transparent: true, depthWrite: false })
+    );
+    sigBoard3D.position.set(0.0, 0.72, 0.96);
+    sigBoard3D.renderOrder = 40;
+    sigBoard3D.visible = false;
+    scene.add(sigBoard3D);
+
+    // 2) 5 poses de manos cartoon continuas (con STENCIL propio por mano -> cero rayas en dedos!)
+    HAND_POSES.forEach((poseKey) => {
+      gltfLoader.load(`./assets/hand_${poseKey}.glb`, (gltf) => {
+        const gR = new THREE.Group();
+        const gL = new THREE.Group();
+        gltf.scene.traverse((child) => {
+          if (child.isMesh) {
+            const geoR = child.geometry.clone();
+            geoR.computeVertexNormals();
+            const mR = new THREE.Mesh(geoR, handRSkinMat);
+            addSmoothOutline(mR, 0.80, true, STENCIL.HAND_R);
+            gR.add(mR);
+
+            const geoL = mirrorGeometryX(geoR);
+            const mL = new THREE.Mesh(geoL, handLSkinMat);
+            addSmoothOutline(mL, 0.80, true, STENCIL.HAND_L);
+            gL.add(mL);
+          }
+        });
+        gR.visible = false;
+        gL.visible = false;
+        handRPivot.add(gR);
+        handLPivot.add(gL);
+        handMeshesR[poseKey] = gR;
+        handMeshesL[poseKey] = gL;
+        if (poseKey === 'relaxed') {
+          setHandVisual('R', 'relaxed');
+          setHandVisual('L', 'relaxed');
+        }
+      });
+    });
+
+    // 3) Mate Pa'l Maestro (cada pieza con su STENCIL propio -> bordes súper limpios!)
+    gltfLoader.load('./assets/mate_palmaestro.glb', (gltf) => {
+      const partColors = {
+        porongo: state.mateColor,
+        virola: '#D8DDE6',
+        yerba: '#558B2F',
+        bombilla: '#E5E9F0',
+      };
+      gltf.scene.traverse((child) => {
+        if (child.isMesh) {
+          const n = (child.name || child.material?.name || '').toLowerCase();
+          let col = '#8F5729';
+          let outMult = 0.65;
+          let stRef = STENCIL.MATE_PORONGO;
+          if (n.includes('virola')) { col = partColors.virola; outMult = 0.50; stRef = STENCIL.MATE_VIROLA; }
+          else if (n.includes('yerba')) { col = partColors.yerba; outMult = 0.42; stRef = STENCIL.MATE_YERBA; }
+          else if (n.includes('bombilla')) { col = partColors.bombilla; outMult = 0.38; stRef = STENCIL.MATE_BOMBILLA; }
+          else { col = partColors.porongo; outMult = 0.68; stRef = STENCIL.MATE_PORONGO; }
+
+          const mat = createCartoonMat(col, stRef);
+          if (stRef === STENCIL.MATE_PORONGO) {
+            matePorongoMat = mat;
+          }
+          const geo = child.geometry.clone();
+          geo.computeVertexNormals();
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.copy(child.position);
+          mesh.rotation.copy(child.rotation);
+          mesh.scale.copy(child.scale);
+          addSmoothOutline(mesh, outMult, true, stRef);
+          mateGroup.add(mesh);
+        }
+      });
+    });
+
+    // 4) CATALOGO 3D SCULTA DE ESTILO: PELOS, GORROS, AUDIFONOS + MIC Y LAPIZ (carga lazy con cache!)
+    const hairGroups = {};
+    const hatGroups = {};
+    const extraGroups = {};
+    let headphonesMicBoom = null;
+
+    function loadSingleMeshPart(url, mat, stRef, outMult, parentMap, key, onDone) {
+      if (parentMap[key]) { onDone?.(parentMap[key]); return; }
+      const holder = new THREE.Group();
+      holder.visible = false;
+      headAccessoryAnchor.add(holder);
+      parentMap[key] = holder;
+      gltfLoader.load(url, (gltf) => {
+        gltf.scene.traverse((child) => {
+          if (child.isMesh) {
+            const n = (child.name || child.material?.name || '').toLowerCase();
+            let useMat = mat;
+            let useRef = stRef;
+            let useOut = outMult;
+
+            if (stRef === STENCIL.HAIR) {
+              if (n.includes('frente') || n.includes('front')) {
+                useMat = hairFrontMat; useRef = STENCIL.HAIR_FRONT; useOut = outMult * 0.78;
+              }
+            } else if (stRef === STENCIL.HAT) {
+              // Diferenciar cada pieza del gorro/casco con su propio color y stencil!
+              if (n.includes('visera') || n.includes('borde') || n.includes('boton') || n.includes('broche') || n.includes('doblez') || n.includes('cinta')) {
+                useMat = hatSecMat; useRef = STENCIL.HAT_SEC; useOut = outMult * 0.72;
+              } else if (n.includes('parche') || n.includes('placa') || n.includes('etiqueta') || n.includes('pompon')) {
+                useMat = hatAccMat; useRef = STENCIL.HAT_ACC; useOut = outMult * 0.62;
+              } else if (n.includes('banda')) {
+                useMat = hatTrimMat; useRef = STENCIL.HAT_TRIM; useOut = outMult * 0.55;
+              } else if (n.includes('cresta') || n.includes('ala')) {
+                useMat = hatMat; useRef = STENCIL.HAT_SEC; useOut = outMult * 0.75;
+              }
+            }
+
+            const geo = child.geometry.clone();
+            geo.computeVertexNormals();
+            const mesh = new THREE.Mesh(geo, useMat);
+            mesh.position.copy(child.position);
+            mesh.rotation.copy(child.rotation);
+            mesh.scale.copy(child.scale);
+            addSmoothOutline(mesh, useOut, true, useRef);
+            holder.add(mesh);
+          }
+        });
+        onDone?.(holder);
+      });
+    }
+
+    function syncHairStyle() {
+      const k = state.hairStyle;
+      // Si hay gorro/casco puesto, ocultar mechones muy altos (tuft/bun) y comprimir un poco el resto para que asome bonito debajo sin atravesar el techo!
+      const hasHat = ['helmet', 'beanie', 'bucket', 'cap', 'cap_back'].includes(state.hatStyle);
+      const effective = (hasHat && (k === 'tuft' || k === 'bun')) ? 'none' : k;
+
+      Object.keys(hairGroups).forEach((name) => { hairGroups[name].visible = false; });
+      if (effective === 'none') return;
+      if (hairGroups[effective]) {
+        const grp = hairGroups[effective];
+        grp.visible = true;
+        if (effective === 'custom') {
+          applyCustomHairTransform();
+        } else if (hasHat) {
+          grp.scale.set(0.96, 0.74, 0.94);
+          grp.position.set(0, -0.06, 0);
+        } else {
+          grp.scale.set(1, 1, 1);
+          grp.position.set(0, 0, 0);
+        }
+      } else if (effective !== 'custom') {
+        loadSingleMeshPart(`./assets/hair_${effective}.glb`, hairMat, STENCIL.HAIR, 0.90, hairGroups, effective, () => {
+          syncHairStyle();
+        });
+      }
+    }
+
+    function syncHatStyle() {
+      const k = state.hatStyle;
+      Object.keys(hatGroups).forEach((name) => { hatGroups[name].visible = false; });
+      syncHairStyle();
+      if (k === 'none') return;
+
+      const fileKey = k === 'cap_back' ? 'cap' : k;
+      const applyHat = (grp) => {
+        grp.visible = true;
+        grp.rotation.y = (k === 'cap_back') ? Math.PI : 0;
+        grp.position.set(0, 0, 0);
+      };
+      if (hatGroups[fileKey]) {
+        applyHat(hatGroups[fileKey]);
+      } else {
+        loadSingleMeshPart(`./assets/hat_${fileKey}.glb`, hatMat, STENCIL.HAT, 0.90, hatGroups, fileKey, () => {
+          syncHatStyle();
+        });
+      }
+    }
+
+    function syncExtraStyle() {
+      const k = state.extraStyle;
+      Object.keys(extraGroups).forEach((name) => { extraGroups[name].visible = false; });
+      if (k === 'none') return;
+
+      if (k === 'headphones' || k === 'headphones_mic') {
+        if (extraGroups.headphones) {
+          extraGroups.headphones.visible = true;
+          if (headphonesMicBoom) headphonesMicBoom.visible = (k === 'headphones_mic');
+        } else {
+          const holder = new THREE.Group();
+          holder.visible = false;
+          headAccessoryAnchor.add(holder);
+          extraGroups.headphones = holder;
+
+          // Bracito de micrófono gamer saliendo de la copa izquierda hacia la boca
+          const micGroup = new THREE.Group();
+          const boomCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.88, -0.05, 0.08),
+            new THREE.Vector3(-0.74, -0.22, 0.42),
+            new THREE.Vector3(-0.34, -0.26, 0.68),
+          ]);
+          const boomMesh = new THREE.Mesh(new THREE.TubeGeometry(boomCurve, 18, 0.024, 10, false), hpBandMat);
+          addSmoothOutline(boomMesh, 0.45, false, STENCIL.MIC);
+          const micTip = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 10), hpPadMat);
+          micTip.scale.set(1.25, 0.9, 0.9);
+          micTip.position.set(-0.32, -0.26, 0.69);
+          addSmoothOutline(micTip, 0.50, false, STENCIL.MIC);
+          micGroup.add(boomMesh, micTip);
+          micGroup.visible = (k === 'headphones_mic');
+          headphonesMicBoom = micGroup;
+          holder.add(micGroup);
+
+          gltfLoader.load('./assets/acc_headphones.glb', (gltf) => {
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const n = (child.name || child.material?.name || '').toLowerCase();
+                let mat = hpBandMat;
+                let stRef = STENCIL.HP_BAND;
+                let outM = 0.78;
+                if (n.includes('pad')) { mat = hpPadMat; stRef = STENCIL.HP_PADS; outM = 0.62; }
+                else if (n.includes('anillo') || n.includes('ring')) { mat = hpRingsMat; stRef = STENCIL.HP_RINGS; outM = 0.48; }
+                else if (n.includes('cojin')) { mat = hpCojinMat; stRef = STENCIL.HP_COJIN; outM = 0.55; }
+                else if (n.includes('brazo') || n.includes('metal')) { mat = hpMetalMat; stRef = STENCIL.HP_METAL; outM = 0.48; }
+                else if (n.includes('copa')) { mat = hpBandMat; stRef = STENCIL.HP_BAND; outM = 0.76; }
+                const geo = child.geometry.clone();
+                geo.computeVertexNormals();
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.copy(child.position);
+                mesh.rotation.copy(child.rotation);
+                mesh.scale.copy(child.scale);
+                addSmoothOutline(mesh, outM, true, stRef);
+                holder.add(mesh);
+              }
+            });
+            syncExtraStyle();
+          });
+        }
+      } else if (k === 'pencil') {
+        if (extraGroups.pencil) {
+          extraGroups.pencil.visible = true;
+        } else {
+          const holder = new THREE.Group();
+          holder.visible = false;
+          headAccessoryAnchor.add(holder);
+          extraGroups.pencil = holder;
+          gltfLoader.load('./assets/acc_pencil.glb', (gltf) => {
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const n = (child.name || child.material?.name || '').toLowerCase();
+                let col = '#FFD000';
+                if (n.includes('goma')) col = '#F472B6';
+                else if (n.includes('punta')) col = '#E6B98A';
+                const mat = createCartoonMat(col, STENCIL.PENCIL);
+                const geo = child.geometry.clone();
+                geo.computeVertexNormals();
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.copy(child.position);
+                mesh.rotation.copy(child.rotation);
+                mesh.scale.copy(child.scale);
+                addSmoothOutline(mesh, 0.55, true, STENCIL.PENCIL);
+                holder.add(mesh);
+              }
+            });
+            syncExtraStyle();
+          });
+        }
+      }
+    }
+
+    const shadowMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.62, 32),
+      new THREE.MeshBasicMaterial({ color: 0x1f2536, transparent: true, opacity: 0.11 })
+    );
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.y = 0.004;
+    scene.add(shadowMesh);
+
+    // ---------- MUECAS ELABORADAS CON CEJAS, PUPILAS QUE SIGUEN EL MOUSE Y DETALLES ----------
+    function drawFace(blink, mouthOpen, lookX, lookY, t, sipMode = 0) {
+      fctx.clearRect(0, 0, 512, 400);
+      const m = state.mood;
+      const ox = lookX * 16;
+      const oy = -lookY * 12;
+
+      // Mejillas (automáticas en feliz/estrellado/pícaro/tomando mate o si checkbox activo)
+      if (state.blush || m === 'happy' || m === 'starry' || m === 'silly' || sipMode > 0) {
+        fctx.fillStyle = 'rgba(255, 125, 150, 0.44)';
+        fctx.beginPath(); fctx.ellipse(106, 232, 34, 17, 0, 0, Math.PI * 2); fctx.fill();
+        fctx.beginPath(); fctx.ellipse(406, 232, 34, 17, 0, 0, Math.PI * 2); fctx.fill();
+      }
+
+      // Gotita de sudor animada si está nervioso
+      if (m === 'nervous') {
+        const sy = 96 + (t * 18) % 24;
+        fctx.fillStyle = '#38BDF8';
+        fctx.strokeStyle = state.ink;
+        fctx.lineWidth = 6;
+        fctx.beginPath();
+        fctx.moveTo(432, sy - 20);
+        fctx.quadraticCurveTo(450, sy + 6, 432, sy + 18);
+        fctx.quadraticCurveTo(414, sy + 6, 432, sy - 20);
+        fctx.fill(); fctx.stroke();
+      }
+
+      fctx.strokeStyle = state.ink;
+      fctx.fillStyle = state.ink;
+      fctx.lineCap = 'round';
+      fctx.lineJoin = 'round';
+
+      const lx = 142, rx = 370, ey = 166;
+
+      // CEJAS expresivas según mueca
+      fctx.lineWidth = 10;
+      if (m === 'angry') {
+        fctx.beginPath(); fctx.moveTo(lx - 26, ey - 52); fctx.lineTo(lx + 30, ey - 32); fctx.stroke();
+        fctx.beginPath(); fctx.moveTo(rx + 26, ey - 52); fctx.lineTo(rx - 30, ey - 32); fctx.stroke();
+      } else if (m === 'skeptic') {
+        fctx.beginPath(); fctx.moveTo(lx - 26, ey - 38); fctx.lineTo(lx + 26, ey - 38); fctx.stroke();
+        fctx.beginPath(); fctx.moveTo(rx - 26, ey - 54); fctx.quadraticCurveTo(rx, ey - 70, rx + 26, ey - 52); fctx.stroke();
+      } else if (m === 'shock') {
+        fctx.beginPath(); fctx.arc(lx, ey - 42, 26, Math.PI * 1.15, Math.PI * 1.85); fctx.stroke();
+        fctx.beginPath(); fctx.arc(rx, ey - 42, 26, Math.PI * 1.15, Math.PI * 1.85); fctx.stroke();
+      } else if (m === 'nervous') {
+        fctx.beginPath(); fctx.moveTo(lx - 26, ey - 36); fctx.lineTo(lx + 24, ey - 52); fctx.stroke();
+        fctx.beginPath(); fctx.moveTo(rx + 26, ey - 36); fctx.lineTo(rx - 24, ey - 52); fctx.stroke();
+      } else if (m === 'cool') {
+        fctx.beginPath(); fctx.moveTo(lx - 26, ey - 44); fctx.lineTo(lx + 26, ey - 38); fctx.stroke();
+        fctx.beginPath(); fctx.moveTo(rx - 26, ey - 52); fctx.lineTo(rx + 26, ey - 48); fctx.stroke();
+      }
+
+      // OJOS
+      const drawEye = (ex, side) => {
+        if (sipMode === 1 || sipMode === 2) {
+          // Ojitos cerrados disfrutando el mate!
+          fctx.lineWidth = 11;
+          fctx.beginPath();
+          fctx.arc(ex, ey + 12, 24, Math.PI * 1.15, Math.PI * 1.85);
+          fctx.stroke();
+          return;
+        }
+        if (blink && m !== 'shock' && m !== 'happy' && m !== 'sleepy') {
+          fctx.lineWidth = 10;
+          fctx.beginPath();
+          fctx.moveTo(ex - 20, ey);
+          fctx.quadraticCurveTo(ex, ey - 10, ex + 20, ey);
+          fctx.stroke();
+          return;
+        }
+        if (m === 'happy') {
+          fctx.lineWidth = 12;
+          fctx.beginPath();
+          fctx.arc(ex, ey + 14, 26, Math.PI * 1.12, Math.PI * 1.88);
+          fctx.stroke();
+        } else if (m === 'silly' && side === 1) {
+          fctx.lineWidth = 12;
+          fctx.beginPath();
+          fctx.moveTo(ex - 22, ey - 12); fctx.lineTo(ex + 16, ey); fctx.lineTo(ex - 22, ey + 12);
+          fctx.stroke();
+        } else if (m === 'shock') {
+          fctx.lineWidth = 10;
+          fctx.fillStyle = '#FFFFFF';
+          fctx.beginPath(); fctx.arc(ex, ey, 30, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = state.ink;
+          fctx.beginPath(); fctx.arc(ex + ox * 0.5, ey + oy * 0.5, 10, 0, Math.PI * 2); fctx.fill();
+        } else if (m === 'sleepy') {
+          fctx.lineWidth = 11;
+          fctx.beginPath(); fctx.moveTo(ex - 24, ey - 4); fctx.lineTo(ex + 24, ey - 4); fctx.stroke();
+          fctx.beginPath(); fctx.arc(ex + ox * 0.3, ey + 6, 10, 0, Math.PI); fctx.fill();
+        } else if (m === 'starry') {
+          fctx.fillStyle = '#FFD000';
+          fctx.lineWidth = 7;
+          fctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const a = -Math.PI / 2 + (i * Math.PI) / 5 + Math.sin(t * 5) * 0.1;
+            const r = i % 2 === 0 ? 32 : 14;
+            const px = ex + ox * 0.4 + Math.cos(a) * r, py = ey + oy * 0.4 + Math.sin(a) * r;
+            if (i === 0) fctx.moveTo(px, py); else fctx.lineTo(px, py);
+          }
+          fctx.closePath(); fctx.fill(); fctx.stroke();
+        } else if (m === 'skeptic' && side === 0) {
+          fctx.lineWidth = 11;
+          fctx.beginPath(); fctx.moveTo(ex - 22, ey - 6); fctx.lineTo(ex + 22, ey - 6); fctx.stroke();
+          fctx.beginPath(); fctx.arc(ex + ox * 0.4, ey + 6, 11, 0, Math.PI * 2); fctx.fill();
+        } else if (m === 'nervous') {
+          fctx.lineWidth = 9;
+          fctx.fillStyle = '#FFFFFF';
+          fctx.beginPath(); fctx.arc(ex, ey, 24, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = state.ink;
+          fctx.beginPath(); fctx.arc(ex + ox * 0.5, ey + oy * 0.5, 8, 0, Math.PI * 2); fctx.fill();
+        } else {
+          // Ojo clásico vertical del boceto (sigue ligeramente el mouse!)
+          fctx.fillStyle = state.ink;
+          fctx.beginPath();
+          fctx.ellipse(ex + ox, ey + oy, 11, 31, side === 0 ? 0.04 : -0.04, 0, Math.PI * 2);
+          fctx.fill();
+        }
+      };
+      drawEye(lx, 0);
+      drawEye(rx, 1);
+
+      // BOCA
+      const mx = 256, my = 282;
+      fctx.strokeStyle = state.ink;
+      fctx.fillStyle = state.ink;
+      fctx.lineWidth = 11;
+
+      if (sipMode === 1) {
+        // Boquita en "o" sorbiendo la bombilla del mate
+        const pulse = Math.sin(t * 10) * 2.5;
+        fctx.beginPath();
+        fctx.ellipse(mx, my + 2, 11 + pulse * 0.4, 12 + pulse * 0.4, 0, 0, Math.PI * 2);
+        fctx.fillStyle = '#EF3B39';
+        fctx.fill(); fctx.stroke();
+      } else if (sipMode === 2) {
+        // Sonrisa satisfecha "ahhh qué rico mate"
+        fctx.beginPath();
+        fctx.arc(mx, my - 12, 28, 0.14 * Math.PI, 0.86 * Math.PI);
+        fctx.stroke();
+      } else if (mouthOpen > 0.14) {
+        const h = 16 + mouthOpen * 44;
+        fctx.beginPath();
+        fctx.ellipse(mx, my + h * 0.2, 24 + mouthOpen * 12, h * 0.55, 0, 0, Math.PI * 2);
+        fctx.fillStyle = '#EF3B39';
+        fctx.fill(); fctx.stroke();
+      } else if (m === 'normal') {
+        fctx.beginPath(); fctx.arc(mx, my - 10, 22, 0.18 * Math.PI, 0.82 * Math.PI); fctx.stroke();
+      } else if (m === 'happy' || m === 'starry') {
+        fctx.beginPath();
+        fctx.arc(mx, my - 14, 38, 0.08 * Math.PI, 0.92 * Math.PI);
+        fctx.closePath();
+        fctx.fillStyle = '#EF3B39'; fctx.fill(); fctx.stroke();
+      } else if (m === 'skeptic') {
+        fctx.beginPath(); fctx.moveTo(mx - 24, my + 4); fctx.quadraticCurveTo(mx, my - 6, mx + 26, my - 2); fctx.stroke();
+      } else if (m === 'shock') {
+        fctx.beginPath(); fctx.ellipse(mx, my + 6, 20, 28, 0, 0, Math.PI * 2);
+        fctx.fillStyle = '#EF3B39'; fctx.fill(); fctx.stroke();
+      } else if (m === 'angry') {
+        fctx.beginPath(); fctx.arc(mx, my + 24, 24, Math.PI * 1.18, Math.PI * 1.82); fctx.stroke();
+      } else if (m === 'silly') {
+        fctx.beginPath(); fctx.arc(mx, my - 12, 32, 0.12 * Math.PI, 0.88 * Math.PI); fctx.stroke();
+        // Lengua rosada afuera!
+        fctx.fillStyle = '#FB7185';
+        fctx.beginPath(); fctx.ellipse(mx + 12, my + 20, 14, 18, 0.2, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+      } else if (m === 'sleepy') {
+        const yw = 10 + Math.sin(t * 2) * 5;
+        fctx.beginPath(); fctx.ellipse(mx, my + 6, 16, yw, 0, 0, Math.PI * 2); fctx.stroke();
+      } else if (m === 'nervous') {
+        // Boca ondulada apretada
+        fctx.beginPath();
+        fctx.moveTo(mx - 34, my + 4);
+        fctx.quadraticCurveTo(mx - 18, my - 8, mx, my + 4);
+        fctx.quadraticCurveTo(mx + 18, my + 16, mx + 34, my + 4);
+        fctx.stroke();
+      } else if (m === 'cool') {
+        fctx.beginPath();
+        fctx.moveTo(mx - 24, my + 4);
+        fctx.quadraticCurveTo(mx + 4, my + 12, mx + 28, my - 8);
+        fctx.stroke();
+      }
+
+      // BIGOTE / BARBA (usa el color del pelo con contorno del trazo!)
+      if (state.beardStyle !== 'none') {
+        fctx.fillStyle = state.hairColor;
+        fctx.strokeStyle = state.ink;
+        fctx.lineWidth = 7;
+        if (state.beardStyle === 'mustache') {
+          fctx.beginPath();
+          fctx.moveTo(mx, my - 22);
+          fctx.bezierCurveTo(mx - 22, my - 38, mx - 56, my - 24, mx - 62, my - 6);
+          fctx.quadraticCurveTo(mx - 32, my - 2, mx, my - 12);
+          fctx.quadraticCurveTo(mx + 32, my - 2, mx + 62, my - 6);
+          fctx.bezierCurveTo(mx + 56, my - 24, mx + 22, my - 38, mx, my - 22);
+          fctx.closePath();
+          fctx.fill(); fctx.stroke();
+        } else if (state.beardStyle === 'goatee') {
+          fctx.beginPath();
+          fctx.moveTo(mx - 28, my + 24);
+          fctx.quadraticCurveTo(mx, my + 58, mx + 28, my + 24);
+          fctx.quadraticCurveTo(mx, my + 32, mx - 28, my + 24);
+          fctx.closePath();
+          fctx.fill(); fctx.stroke();
+        } else if (state.beardStyle === 'beard') {
+          // Barba corta cartoon rodeando la quijada (deja libre la boca)
+          fctx.beginPath();
+          fctx.arc(mx, my + 6, 86, 0.12 * Math.PI, 0.88 * Math.PI);
+          fctx.quadraticCurveTo(mx, my + 66, mx + 78, my + 36);
+          fctx.closePath();
+          fctx.fill(); fctx.stroke();
+          // Bigote suave encima
+          fctx.beginPath();
+          fctx.moveTo(mx - 44, my - 16);
+          fctx.quadraticCurveTo(mx, my - 34, mx + 44, my - 16);
+          fctx.quadraticCurveTo(mx, my - 12, mx - 44, my - 16);
+          fctx.closePath();
+          fctx.fill(); fctx.stroke();
+        }
+      }
+
+      faceTex.needsUpdate = true;
+    }
+
+    // ---------- PIZARRA DE ACCESORIOS 3D (CONTORNO LIMPIO SIN RAYITAS!) ----------
+    const pad = $('drawPad');
+    const pctx = pad.getContext('2d');
+    let drawing = false, strokes = [], curStroke = [];
+
+    function redrawPad() {
+      pctx.clearRect(0, 0, pad.width, pad.height);
+      pctx.strokeStyle = '#111827';
+      pctx.lineWidth = 6; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+      strokes.forEach((st) => {
+        if (st.length < 2) return;
+        pctx.beginPath();
+        st.forEach((pt, i) => (i === 0 ? pctx.moveTo(pt.x, pt.y) : pctx.lineTo(pt.x, pt.y)));
+        pctx.stroke();
+      });
+    }
+    function padPt(e) {
+      const r = pad.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: ((cx - r.left) / r.width) * pad.width, y: ((cy - r.top) / r.height) * pad.height };
+    }
+    pad.addEventListener('mousedown', (e) => { drawing = true; curStroke = [padPt(e)]; strokes.push(curStroke); });
+    window.addEventListener('mousemove', (e) => { if (!drawing) return; curStroke.push(padPt(e)); redrawPad(); });
+    window.addEventListener('mouseup', () => { drawing = false; });
+    pad.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; curStroke = [padPt(e)]; strokes.push(curStroke); }, { passive: false });
+    pad.addEventListener('touchmove', (e) => { if (!drawing) return; e.preventDefault(); curStroke.push(padPt(e)); redrawPad(); }, { passive: false });
+    pad.addEventListener('touchend', () => { drawing = false; });
+
+    $('btnClearDraw').onclick = () => {
+      strokes = []; redrawPad();
+      customHeadSlot.clear(); customHandLSlot.clear(); customHandRSlot.clear();
+      state.hasHandRAcc = false; state.hasHandLAcc = false;
+    };
+
+    $('btnApplyDraw').onclick = () => {
+      const slotVal = $('selSlot').value;
+      const target = slotVal === 'head' ? customHeadSlot : (slotVal === 'hand_l' ? customHandLSlot : customHandRSlot);
+      target.clear();
+      const valid = strokes.filter((s) => s.length >= 3);
+      if (!valid.length) return;
+
+      let minX = 9999, maxX = -9999, minY = 9999, maxY = -9999;
+      valid.forEach((st) => st.forEach((pt) => {
+        if (pt.x < minX) minX = pt.x; if (pt.x > maxX) maxX = pt.x;
+        if (pt.y < minY) minY = pt.y; if (pt.y > maxY) maxY = pt.y;
+      }));
+      const cx = (minX + maxX) / 2;
+      const maxSpan = Math.max(40, maxX - minX, maxY - minY);
+      const targetSize = slotVal === 'head' ? 0.92 : 0.50;
+      const sc = targetSize / maxSpan;
+
+      const accMat = createCartoonMat($('colAcc').value);
+      const outSolidMat = new THREE.MeshBasicMaterial({ color: state.ink, side: THREE.BackSide });
+      const group = new THREE.Group();
+
+      valid.forEach((pts) => {
+        const shape = new THREE.Shape();
+        pts.forEach((pt, i) => {
+          const x = (pt.x - cx) * sc;
+          const y = (maxY - pt.y) * sc;
+          if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+        });
+        shape.closePath();
+
+        // Malla principal
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.09, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 3
+        });
+        geo.translate(0, 0, -0.045);
+        geo.computeVertexNormals();
+        const mesh = new THREE.Mesh(geo, accMat);
+        group.add(mesh);
+
+        // Contorno 100% continuo SIN grietas: misma forma extruida con bevel más grande!
+        const outGeo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.11, bevelEnabled: true, bevelThickness: 0.036, bevelSize: 0.036, bevelSegments: 3
+        });
+        outGeo.translate(0, 0, -0.055);
+        const outMesh = new THREE.Mesh(outGeo, outSolidMat);
+        outMesh.userData.isAccOutline = true;
+        group.add(outMesh);
+      });
+
+      target.add(group);
+      if (slotVal === 'hand_r') state.hasHandRAcc = true;
+      if (slotVal === 'hand_l') state.hasHandLAcc = true;
+    };
+
+    // ---------- MICROFONO ----------
+    let micAnalyser = null, micData = null;
+    $('btnMic').onclick = async () => {
+      if (micAnalyser) { micAnalyser = null; $('btnMic').textContent = '🎤 Activar Micrófono (Habla en vivo)'; return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ac = new AudioContext();
+        const src = ac.createMediaStreamSource(stream);
+        micAnalyser = ac.createAnalyser();
+        micAnalyser.fftSize = 256;
+        src.connect(micAnalyser);
+        micData = new Uint8Array(micAnalyser.frequencyBinCount);
+        $('btnMic').textContent = '🔴 Micrófono Activo (¡Habla!) — Clic para apagar';
+      } catch (err) {
+        alert('No se pudo activar el micrófono: ' + err.message);
+      }
+    };
+
+    // ---------- PAD DE FIRMA A MANO ALZADA + HASH UNICO #PM-XXXX ----------
+    const sigPad = $('sigPad');
+    const sctx = sigPad.getContext('2d');
+    let sigDrawing = false, sigStrokes = [], curSigStroke = [];
+
+    // Firma cursiva de demostración ("P.M.") por si el usuario aprieta firmar antes de dibujar
+    function makeDemoSigStrokes() {
+      const s1 = [], s2 = [];
+      for (let i = 0; i <= 28; i++) {
+        const u = i / 28;
+        s1.push({ x: 52 + u * 85 + Math.sin(u * Math.PI * 3) * 16, y: 78 - Math.sin(u * Math.PI * 2) * 34 - u * 12 });
+      }
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24;
+        s2.push({ x: 145 + u * 122, y: 66 + Math.sin(u * Math.PI * 4) * 20 - Math.sin(u * Math.PI) * 14 });
+      }
+      return [s1, s2];
+    }
+
+    function computeSigCode(stList) {
+      if (!stList.length) return '#PM-DEMO';
+      let h = 2166136261;
+      stList.forEach((st) => st.forEach((p) => {
+        h ^= Math.round(p.x * 3) & 0xff; h = Math.imul(h, 16777619);
+        h ^= Math.round(p.y * 3) & 0xff; h = Math.imul(h, 16777619);
+      }));
+      return '#PM-' + ((h >>> 0).toString(36).toUpperCase().slice(0, 4).padStart(4, '0'));
+    }
+
+    function redrawSigPad() {
+      sctx.clearRect(0, 0, sigPad.width, sigPad.height);
+      // Línea base guía de firma
+      sctx.strokeStyle = '#d6cfc2';
+      sctx.lineWidth = 2;
+      sctx.setLineDash([6, 5]);
+      sctx.beginPath(); sctx.moveTo(16, sigPad.height - 22); sctx.lineTo(sigPad.width - 16, sigPad.height - 22); sctx.stroke();
+      sctx.setLineDash([]);
+      if (!sigStrokes.length) {
+        sctx.fillStyle = '#94a3b8';
+        sctx.font = '700 13px sans-serif';
+        sctx.fillText('Escribe tu firma aquí...', 18, sigPad.height - 30);
+      }
+      sctx.strokeStyle = '#111827';
+      sctx.lineWidth = 4; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+      sigStrokes.forEach((st) => {
+        if (st.length < 2) return;
+        sctx.beginPath();
+        st.forEach((pt, i) => (i === 0 ? sctx.moveTo(pt.x, pt.y) : sctx.lineTo(pt.x, pt.y)));
+        sctx.stroke();
+      });
+      $('sigCodeBadge').textContent = computeSigCode(sigStrokes);
+    }
+    redrawSigPad();
+
+    function sigPt(e) {
+      const r = sigPad.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: ((cx - r.left) / r.width) * sigPad.width, y: ((cy - r.top) / r.height) * sigPad.height };
+    }
+    sigPad.addEventListener('mousedown', (e) => { sigDrawing = true; curSigStroke = [sigPt(e)]; sigStrokes.push(curSigStroke); redrawSigPad(); });
+    window.addEventListener('mousemove', (e) => { if (!sigDrawing) return; curSigStroke.push(sigPt(e)); redrawSigPad(); });
+    window.addEventListener('mouseup', () => { sigDrawing = false; });
+    sigPad.addEventListener('touchstart', (e) => { e.preventDefault(); sigDrawing = true; curSigStroke = [sigPt(e)]; sigStrokes.push(curSigStroke); redrawSigPad(); }, { passive: false });
+    sigPad.addEventListener('touchmove', (e) => { if (!sigDrawing) return; e.preventDefault(); curSigStroke.push(sigPt(e)); redrawSigPad(); }, { passive: false });
+    sigPad.addEventListener('touchend', () => { sigDrawing = false; });
+    $('btnClearSign').onclick = () => { sigStrokes = []; redrawSigPad(); };
+
+    // Motor de animación de firma en 3D
+    let signAnim = null; // { pts: [{x,y,newStroke}], start, drawDur, holdDur, code }
+    function drawSigBoardFrame(pts, upToIdx, code) {
+      const W = sig3DCv.width, H = sig3DCv.height;
+      sig3DCtx.clearRect(0, 0, W, H);
+      // Tarjeta papel crema traslúcida estilo Carnet Pa'l Maestro
+      sig3DCtx.fillStyle = 'rgba(255, 253, 248, 0.92)';
+      sig3DCtx.strokeStyle = '#111827';
+      sig3DCtx.lineWidth = 8;
+      sig3DCtx.beginPath(); sig3DCtx.roundRect(8, 8, W - 16, H - 16, 22); sig3DCtx.fill(); sig3DCtx.stroke();
+      // Línea base + etiqueta código
+      sig3DCtx.strokeStyle = '#cbd5e1'; sig3DCtx.lineWidth = 3;
+      sig3DCtx.beginPath(); sig3DCtx.moveTo(28, H - 42); sig3DCtx.lineTo(W - 28, H - 42); sig3DCtx.stroke();
+      sig3DCtx.fillStyle = '#1F2536'; sig3DCtx.font = '900 18px sans-serif';
+      sig3DCtx.fillText('FIRMA CARNET · ' + code, 28, H - 18);
+      // Trazos dibujados hasta upToIdx
+      sig3DCtx.strokeStyle = '#C92325';
+      sig3DCtx.lineWidth = 7; sig3DCtx.lineCap = 'round'; sig3DCtx.lineJoin = 'round';
+      sig3DCtx.beginPath();
+      for (let i = 0; i <= upToIdx && i < pts.length; i++) {
+        const p = pts[i];
+        const px = 28 + p.nx * (W - 56);
+        const py = 24 + p.ny * (H - 74);
+        if (p.newStroke || i === 0) sig3DCtx.moveTo(px, py);
+        else sig3DCtx.lineTo(px, py);
+      }
+      sig3DCtx.stroke();
+      sig3DTex.needsUpdate = true;
+    }
+
+    $('btnPlaySign').onclick = () => {
+      const src = sigStrokes.filter((s) => s.length >= 2);
+      const useStrokes = src.length ? src : makeDemoSigStrokes();
+      const flat = [];
+      useStrokes.forEach((st) => {
+        st.forEach((pt, idx) => {
+          flat.push({
+            nx: Math.max(0, Math.min(1, pt.x / sigPad.width)),
+            ny: Math.max(0, Math.min(1, pt.y / sigPad.height)),
+            newStroke: idx === 0,
+          });
+        });
+      });
+      if (flat.length < 2) return;
+      const now = clock.getElapsedTime();
+      signAnim = {
+        pts: flat,
+        start: now,
+        drawDur: Math.max(1.8, Math.min(3.8, flat.length * 0.032)),
+        holdDur: 1.6,
+        code: computeSigCode(src),
+      };
+      // Asegurar vista de frente para ver la firma claramente
+      camera.position.set(0.22, 1.32, 5.15);
+      controls.target.set(0, 1.12, 0);
+      controls.update();
+    };
+
+    // ---------- CONTROLES UI ----------
+    document.querySelectorAll('[data-mood]').forEach((b) => {
+      b.onclick = () => {
+        state.mood = b.dataset.mood;
+        document.querySelectorAll('[data-mood]').forEach((x) => x.classList.toggle('active', x === b));
+      };
+    });
+    document.querySelectorAll('[data-pose]').forEach((b) => {
+      b.onclick = () => {
+        state.pose = b.dataset.pose;
+        document.querySelectorAll('[data-pose]').forEach((x) => x.classList.toggle('active', x === b));
+      };
+    });
+
+    $('chkBlush').onchange = (e) => { state.blush = e.target.checked; };
+    $('chkFollow').onchange = (e) => { state.followMouse = e.target.checked; };
+    $('chkSpont').onchange = (e) => { state.spontaneous = e.target.checked; };
+    $('selHair').onchange = (e) => {
+      state.hairStyle = e.target.value;
+      $('customHairAdjust').style.display = (state.hairStyle === 'custom') ? 'flex' : 'none';
+      syncHairStyle();
+    };
+    $('colHair').oninput = (e) => { state.hairColor = e.target.value; sharedHairColor.value.set(state.hairColor); };
+
+    // Importador instantáneo de cabellos .glb externos (Roblox / Sketchfab / VRoid / Itch.io)
+    let customHairBaseScale = 1;
+    let customHairBaseY = 0;
+    function applyCustomHairTransform() {
+      const grp = hairGroups.custom;
+      if (!grp) return;
+      const sc = (parseInt($('rngHairSc').value, 10) / 100) * customHairBaseScale;
+      const dy = (parseInt($('rngHairY').value, 10) / 100);
+      grp.scale.setScalar(sc);
+      grp.position.set(0, customHairBaseY + dy, 0);
+    }
+    $('rngHairSc').oninput = (e) => { $('vHairSc').textContent = e.target.value + '%'; applyCustomHairTransform(); };
+    $('rngHairY').oninput = (e) => { $('vHairY').textContent = e.target.value; applyCustomHairTransform(); };
+    $('btnImportHair').onclick = () => $('fileHairGlb').click();
+    $('fileHairGlb').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        gltfLoader.parse(ev.target.result, '', (gltf) => {
+          if (hairGroups.custom) { headAccessoryAnchor.remove(hairGroups.custom); delete hairGroups.custom; }
+          const wrapper = new THREE.Group();
+          const inner = new THREE.Group();
+          gltf.scene.updateMatrixWorld(true);
+          gltf.scene.traverse((child) => {
+            if (child.isMesh) {
+              const geo = child.geometry.clone();
+              geo.applyMatrix4(child.matrixWorld);
+              geo.computeVertexNormals();
+              const mesh = new THREE.Mesh(geo, hairMat);
+              addSmoothOutline(mesh, 0.80, true, STENCIL.HAIR);
+              inner.add(mesh);
+            }
+          });
+          // Auto-escalar y centrar el cabello al ancho de la cabeza del Chavalit@ (~1.92m)!
+          const box = new THREE.Box3().setFromObject(inner);
+          const sz = new THREE.Vector3(); box.getSize(sz);
+          const ctr = new THREE.Vector3(); box.getCenter(ctr);
+          const maxHoriz = Math.max(0.001, sz.x, sz.z);
+          const autoSc = 1.92 / maxHoriz;
+          inner.position.set(-ctr.x, -ctr.y, -ctr.z);
+          wrapper.add(inner);
+          customHairBaseScale = autoSc;
+          customHairBaseY = 0.24;
+          headAccessoryAnchor.add(wrapper);
+          hairGroups.custom = wrapper;
+
+          // Agregar/seleccionar opción "custom" en el select
+          let opt = [...$('selHair').options].find((o) => o.value === 'custom');
+          if (!opt) {
+            opt = document.createElement('option');
+            opt.value = 'custom';
+            $('selHair').appendChild(opt);
+          }
+          opt.textContent = 'Importado: ' + file.name.replace(/\.(glb|gltf)$/i, '').slice(0, 18);
+          state.hairStyle = 'custom';
+          $('selHair').value = 'custom';
+          $('rngHairSc').value = '100'; $('vHairSc').textContent = '100%';
+          $('rngHairY').value = '0'; $('vHairY').textContent = '0';
+          $('customHairAdjust').style.display = 'flex';
+          syncHairStyle();
+          applyCustomHairTransform();
+        }, (err) => alert('No se pudo cargar ese archivo .glb: ' + err.message));
+      };
+      reader.readAsArrayBuffer(file);
+    };
+
+    $('selHat').onchange = (e) => {
+      state.hatStyle = e.target.value;
+      // Combinación de colores (base + detalle + acento) icónica por tipo de gorro
+      const presets = {
+        cap:      { base: '#C92325', sec: '#1F2536', acc: '#FFD000' },
+        cap_back: { base: '#1C2754', sec: '#C92325', acc: '#FFD000' },
+        helmet:   { base: '#FFD000', sec: '#EAB308', acc: '#C92325' },
+        beanie:   { base: '#2563EB', sec: '#1E3A8A', acc: '#FFFFFF' },
+        bucket:   { base: '#16A34A', sec: '#1F2536', acc: '#FFD000' },
+      };
+      const pr = presets[state.hatStyle];
+      if (pr) {
+        state.hatColor = pr.base; $('colHat').value = pr.base; sharedHatColor.value.set(pr.base);
+        state.hatSecColor = pr.sec; $('colHatSec').value = pr.sec; sharedHatSecColor.value.set(pr.sec);
+        sharedHatAccColor.value.set(pr.acc);
+      }
+      syncHatStyle();
+    };
+    $('colHat').oninput = (e) => { state.hatColor = e.target.value; sharedHatColor.value.set(state.hatColor); };
+    $('colHatSec').oninput = (e) => { state.hatSecColor = e.target.value; sharedHatSecColor.value.set(state.hatSecColor); };
+    $('selGlasses').onchange = (e) => { state.glassesStyle = e.target.value; syncGlassesStyle(); };
+    $('selBeard').onchange = (e) => { state.beardStyle = e.target.value; };
+    $('selExtra').onchange = (e) => { state.extraStyle = e.target.value; syncExtraStyle(); };
+    $('colHpBand').oninput = (e) => { state.hpBandColor = e.target.value; sharedHpBandColor.value.set(state.hpBandColor); };
+    $('colHpPad').oninput = (e) => { state.hpPadColor = e.target.value; sharedHpPadColor.value.set(state.hpPadColor); };
+
+    $('btnRandomStyle').onclick = () => {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      state.hairStyle = pick(['none', 'curtains', 'tuft', 'messy', 'bob', 'curly', 'bun']);
+      state.hairColor = pick(['#2B211E', '#5C3A21', '#D97706', '#1F2536', '#B91C1C', '#6D28D9']);
+      state.hatStyle = pick(['none', 'none', 'cap', 'cap_back', 'helmet', 'beanie', 'bucket']);
+      state.hatColor = pick(['#C92325', '#FFD000', '#1C2754', '#2563EB', '#16A34A', '#EA580C']);
+      state.glassesStyle = pick(['square', 'round', 'rect', 'shades', 'goggles', 'none']);
+      state.beardStyle = pick(['none', 'none', 'mustache', 'goatee', 'beard']);
+      state.extraStyle = pick(['none', 'headphones', 'headphones_mic', 'pencil']);
+      state.jersey = pick(JERSEY_DB).id;
+      $('selHair').value = state.hairStyle; $('colHair').value = state.hairColor;
+      $('selHat').value = state.hatStyle; $('colHat').value = state.hatColor;
+      $('selGlasses').value = state.glassesStyle; $('selBeard').value = state.beardStyle;
+      $('selExtra').value = state.extraStyle;
+      $('selJerseyCat').value = 'all';
+      populateJerseySelect('all');
+      $('selJersey').value = state.jersey;
+      sharedHairColor.value.set(state.hairColor);
+      sharedHatColor.value.set(state.hatColor);
+      syncGlassesStyle();
+      syncHatStyle();
+      syncExtraStyle();
+      renderBodyTexture();
+    };
+
+    // Camisetas (35 equipos + obra) y Stickers del cuerpo
+    populateJerseySelect('all');
+    $('selJerseyCat').onchange = (e) => { populateJerseySelect(e.target.value); };
+    $('selJersey').onchange = (e) => { state.jersey = e.target.value; renderBodyTexture(); };
+    $('txtJerseyNum').oninput = (e) => { state.jerseyNum = e.target.value; renderBodyTexture(); };
+    $('txtJerseyName').oninput = (e) => { state.jerseyName = e.target.value; renderBodyTexture(); };
+    let showingBack = false;
+    $('btnFlipView').onclick = () => {
+      showingBack = !showingBack;
+      camera.position.set(showingBack ? -0.25 : 0.28, 1.32, showingBack ? -5.15 : 5.15);
+      controls.target.set(0, 1.12, 0);
+      controls.update();
+      $('btnFlipView').textContent = showingBack ? 'Ver frente' : 'Girar espalda';
+    };
+    $('rngStX').oninput = (e) => { $('vStX').textContent = e.target.value + '%'; };
+    $('rngStY').oninput = (e) => { $('vStY').textContent = e.target.value + '%'; };
+    $('rngStS').oninput = (e) => { $('vStS').textContent = e.target.value + '%'; };
+    $('btnAddSticker').onclick = () => {
+      state.stickers.push({
+        kind: $('selSticker').value,
+        side: $('selStickerSide').value,
+        x: parseInt($('rngStX').value, 10),
+        y: parseInt($('rngStY').value, 10),
+        scale: parseInt($('rngStS').value, 10),
+      });
+      renderBodyTexture();
+    };
+    $('btnUndoSticker').onclick = () => { state.stickers.pop(); renderBodyTexture(); };
+    $('btnClearStickers').onclick = () => { state.stickers = []; renderBodyTexture(); };
+    $('selHandL').onchange = (e) => { state.handLMode = e.target.value; };
+    $('selHandR').onchange = (e) => { state.handRMode = e.target.value; };
+    $('chkMate').onchange = (e) => { state.mateEnabled = e.target.checked; syncMateMount(); };
+    $('chkMateAuto').onchange = (e) => { state.mateAuto = e.target.checked; };
+    $('selMateHand').onchange = (e) => { state.mateHand = e.target.value; syncMateMount(); };
+    $('colMate').oninput = (e) => {
+      state.mateColor = e.target.value;
+      if (matePorongoMat) matePorongoMat.uniforms.uColor.value.set(state.mateColor);
+    };
+    $('rngMateEvery').oninput = (e) => {
+      state.mateEvery = parseInt(e.target.value, 10);
+      $('vMateEvery').textContent = state.mateEvery + 's';
+    };
+    $('colSkin').oninput = (e) => { state.skin = e.target.value; sharedSkinColor.value.set(state.skin); };
+    $('colBody').oninput = (e) => { state.body = e.target.value; sharedBodyColor.value.set(state.body); renderBodyTexture(); };
+    $('colGlasses').oninput = (e) => { state.glassesCol = e.target.value; glassesMat.color.set(state.glassesCol); };
+    $('colInk').oninput = (e) => {
+      state.ink = e.target.value;
+      outlineUniforms.uColor.value.set(state.ink);
+      root.traverse((o) => { if (o.userData.isAccOutline) o.material.color.set(state.ink); });
+    };
+    $('selBg').onchange = (e) => { scene.background = new THREE.Color(e.target.value); };
+
+    $('rngHeadY').oninput = (e) => { state.headYawDeg = parseInt(e.target.value, 10); $('vHeadY').textContent = state.headYawDeg + '°'; };
+    $('rngHeadZ').oninput = (e) => { state.headTiltDeg = parseInt(e.target.value, 10); $('vHeadZ').textContent = state.headTiltDeg + '°'; };
+
+    $('rngOut').oninput = (e) => {
+      const v = parseFloat(e.target.value); $('vOut').textContent = v.toFixed(1);
+      state.outlineWidth = v * 0.01;
+      outlineUniforms.uThickness.value = state.outlineWidth;
+      root.traverse((o) => {
+        if (o.userData.outMult && o.material?.uniforms?.uThickness) {
+          o.material.uniforms.uThickness.value = state.outlineWidth * o.userData.outMult;
+        }
+      });
+    };
+    $('rngWig').oninput = (e) => {
+      const v = parseFloat(e.target.value); $('vWig').textContent = v.toFixed(1);
+      state.wiggleScale = v;
+      sharedWiggleAmp.value = v * 0.0022;
+    };
+    $('rngFps').oninput = (e) => {
+      state.wiggleFps = parseInt(e.target.value, 10); $('vFps').textContent = state.wiggleFps + ' FPS';
+    };
+
+    $('btnSnap').onclick = () => {
+      renderer.render(scene, camera);
+      const a = document.createElement('a');
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.download = 'mi_chavalito_toon.png';
+      a.click();
+    };
+
+    // ---------- MOTOR DE GESTOS ESPONTANEOS, ANTI-COLISION Y MATE ----------
+    const clock = new THREE.Clock();
+    let lastWigStep = -1;
+    let nextGestureAt = 3.2;
+    let activeGesture = null; // { kind, start, dur }
+
+    // Ciclo automático/manual de tomar mate (~3.5s)
+    let nextMateSipAt = 4.5; // Primer sorbo a los 4.5s para que se vea en acción pronto!
+    let mateSipStart = -999;
+    const MATE_SIP_DUR = 3.5;
+
+    function triggerMateSip(now) {
+      if (!state.mateEnabled) {
+        state.mateEnabled = true;
+        $('chkMate').checked = true;
+        syncMateMount();
+      }
+      mateSipStart = now;
+      nextMateSipAt = now + MATE_SIP_DUR + state.mateEvery;
+    }
+    $('btnSipMate').onclick = () => triggerMateSip(clock.getElapsedTime());
+
+    // Regla anti-colisión: empuja suavemente cualquier mano (palma Y punta de dedos/pulgar arriba!)
+    // fuera del volumen de la cabeza y torso para que NUNCA se metan adentro ni pierdan contorno!
+    function enforceHandClearance(x, y, z, sideSign) {
+      // Probar tanto el centro de la palma como la punta superior (+0.24 en Y, donde llega el pulgar arriba!)
+      for (const yOff of [0, 0.24]) {
+        const py = y + yOff;
+        const hdx = x / 0.96;
+        const hdy = (py - 1.40) / 0.76;
+        const hdz = z / 0.72;
+        const hd = Math.hypot(hdx, hdy, hdz);
+        if (hd < 1.0) {
+          if (z >= 0.14) {
+            const reqZ = Math.sqrt(Math.max(0, 1.0 - hdx * hdx - hdy * hdy)) * 0.72 + 0.05;
+            if (z < reqZ) z = reqZ;
+          } else {
+            const push = (1.03 - hd) * 0.96;
+            x += sideSign * push;
+          }
+        }
+      }
+      // 2) Elipsoide torso: centro (0, 0.48, 0), radios seguros (0.44, 0.44, 0.36)
+      const tdx = x / 0.44;
+      const tdy = (y - 0.48) / 0.44;
+      const tdz = z / 0.36;
+      const td = Math.hypot(tdx, tdy, tdz);
+      if (td < 1.0) {
+        if (z >= 0.12) {
+          const reqZ = Math.sqrt(Math.max(0, 1.0 - tdx * tdx - tdy * tdy)) * 0.36 + 0.03;
+          if (z < reqZ) z = reqZ;
+        } else {
+          x += sideSign * (1.02 - td) * 0.44;
+        }
+      }
+      return [x, y, z];
+    }
+
+    // Estados suavizados para transiciones súper orgánicas
+    const cur = {
+      hx: 0, hy: 0, hz: 0,
+      lx: -0.58, ly: 0.44, lz: 0.14, lrx: 0, lry: 0, lrz: 0.08,
+      rx: 0.58,  ry: 0.44, rz: 0.14, rrx: 0, rry: 0, rrz: -0.08,
+      by: 0, brz: 0, bsx: 1, bsy: 1, bsz: 1,
+    };
+    const lerp = (a, b, f) => a + (b - a) * f;
+    const smoothstep = (e0, e1, x) => {
+      const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+      return u * u * (3 - 2 * u);
+    };
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (state.wiggleFps > 0 && state.wiggleScale > 0) {
+        const step = Math.floor(t * state.wiggleFps);
+        if (step !== lastWigStep) {
+          lastWigStep = step;
+          sharedWiggleStep.value = step % 48;
+        }
+      }
+
+      // Animar vaporcito del mate
+      if (state.mateEnabled) {
+        steamPuffs.forEach((p, idx) => {
+          const cyc = ((t * 0.55 + p.userData.phase) % 1);
+          p.position.set(
+            Math.sin(t * 2.2 + idx * 2.1) * 0.025,
+            0.27 + cyc * 0.22,
+            Math.cos(t * 1.8 + idx) * 0.015
+          );
+          const sc = 0.55 + Math.sin(cyc * Math.PI) * 0.85;
+          p.scale.setScalar(sc);
+          p.material.opacity = Math.sin(cyc * Math.PI) * 0.48;
+        });
+      }
+
+      // Voz
+      let talk = 0;
+      if (micAnalyser && micData) {
+        micAnalyser.getByteTimeDomainData(micData);
+        let sum = 0;
+        for (let i = 0; i < micData.length; i++) sum += Math.abs(micData[i] - 128);
+        talk = Math.min(1, (sum / micData.length) / 18);
+      } else if (state.pose === 'talk') {
+        talk = Math.max(0, Math.sin(t * 14) * 0.5 + Math.sin(t * 23) * 0.35 + 0.25);
+      }
+
+      // Control automático de sorbo de mate
+      if (state.mateEnabled && state.mateAuto && talk < 0.15) {
+        if (t >= nextMateSipAt && (t - mateSipStart) > MATE_SIP_DUR) {
+          mateSipStart = t;
+          nextMateSipAt = t + MATE_SIP_DUR + state.mateEvery + Math.random() * 2.5;
+        }
+      }
+      const sipElapsed = t - mateSipStart;
+      const isSipping = state.mateEnabled && sipElapsed >= 0 && sipElapsed < MATE_SIP_DUR;
+
+      // Disparar gestos espontáneos en modo natural (idle) si no está tomando mate
+      if (state.spontaneous && state.pose === 'idle' && talk < 0.1 && !isSipping) {
+        if (!activeGesture && t >= nextGestureAt) {
+          const kinds = ['nod', 'look_around', 'lift_r', 'lift_l', 'shrug'];
+          activeGesture = { kind: kinds[Math.floor(Math.random() * kinds.length)], start: t, dur: 1.4 };
+        }
+        if (activeGesture && t > activeGesture.start + activeGesture.dur) {
+          activeGesture = null;
+          nextGestureAt = t + 2.8 + Math.random() * 3.5;
+        }
+      } else {
+        activeGesture = null;
+      }
+
+      const holdLeft = state.hasHandLAcc || (state.mateEnabled && state.mateHand === 'left');
+      const holdRight = state.hasHandRAcc || (state.mateEnabled && state.mateHand === 'right');
+
+      // Objetivos base: manos siempre bien separadas del cuerpo (+Z=0.15) para contorno 100% visible
+      const baseLX = holdLeft ? -0.62 : -0.56;
+      const baseRX = holdRight ? 0.62 : 0.56;
+
+      let tx = (state.followMouse ? -state.mouseY * 0.16 : 0) + Math.sin(t * 1.6) * 0.025;
+      let ty = (state.headYawDeg * Math.PI) / 180 + (state.followMouse ? state.mouseX * 0.28 : 0) + Math.sin(t * 0.9) * 0.03;
+      let tz = (state.headTiltDeg * Math.PI) / 180 + Math.sin(t * 1.3) * 0.025;
+      let tby = Math.sin(t * 2.2) * 0.02;
+      let tbrz = 0, tbsx = 1, tbsy = 1, tbsz = 1;
+
+      let tlx = baseLX, tly = (holdLeft ? 0.50 : 0.44) + Math.sin(t * 2.3) * 0.025, tlz = holdLeft ? 0.26 : 0.14;
+      let tlrx = 0, tlry = holdLeft ? 0.18 : 0.05, tlrz = holdLeft ? 0.04 : 0.10;
+
+      let trx = baseRX, try_ = (holdRight ? 0.50 : 0.44) + Math.cos(t * 2.3) * 0.025, trz = holdRight ? 0.26 : 0.14;
+      let trrx = 0, trry = holdRight ? -0.18 : -0.05, trrz = holdRight ? -0.04 : -0.10;
+
+      // Formas automáticas de cada mano según contexto
+      let autoHandL = holdLeft ? 'grip' : 'relaxed';
+      let autoHandR = holdRight ? 'grip' : 'relaxed';
+
+      // Micro-gestos espontáneos (respeta la mano que lleva mate para no volcarlo!)
+      if (activeGesture) {
+        const u = Math.sin(((t - activeGesture.start) / activeGesture.dur) * Math.PI);
+        if (activeGesture.kind === 'nod') tx += Math.sin(u * Math.PI * 2) * 0.18;
+        else if (activeGesture.kind === 'look_around') ty += Math.sin(u * Math.PI) * 0.32;
+        else if (activeGesture.kind === 'lift_r' && !holdRight) { try_ += u * 0.34; trx += u * 0.14; trz += u * 0.12; trrz -= u * 0.35; }
+        else if (activeGesture.kind === 'lift_l' && !holdLeft) { tly += u * 0.34; tlx -= u * 0.14; tlz += u * 0.12; tlrz += u * 0.35; }
+        else if (activeGesture.kind === 'shrug') {
+          if (!holdLeft) tly += u * 0.18;
+          if (!holdRight) try_ += u * 0.18;
+          tz += u * 0.12;
+        }
+      }
+
+      // Modificadores por mueca
+      if (state.mood === 'angry') { tz += Math.sin(t * 28) * 0.018; tx += 0.10; }
+      if (state.mood === 'shock') {
+        if (!holdLeft) { tly += 0.35; tlx -= 0.16; tlz += 0.16; autoHandL = 'open'; }
+        if (!holdRight) { try_ += 0.35; trx += 0.16; trz += 0.16; autoHandR = 'open'; }
+      }
+      if (state.mood === 'silly') { tz += 0.14; }
+
+      // Modificadores por pose
+      if (state.pose === 'hop') {
+        // Caminar a saltitos alegres con squash & stretch y bamboleo!
+        const hopFreq = 2.6;
+        const cyc = (t * hopFreq) % 1.0;
+        const arc = Math.sin(cyc * Math.PI); // 0 en piso -> 1 en el aire
+        tby = arc * 0.30;
+        tbrz = Math.sin(t * hopFreq * Math.PI) * 0.12;
+        if (cyc < 0.15 || cyc > 0.85) {
+          tbsy = 0.89; tbsx = 1.07; tbsz = 1.07; // squash al aterrizar!
+        } else {
+          tbsy = 1.0 + arc * 0.08; tbsx = 1.0 - arc * 0.045; tbsz = 1.0 - arc * 0.045; // stretch en el aire!
+        }
+        tx += 0.06 - arc * 0.08;
+        tz += tbrz * 0.65;
+        if (!holdLeft) { tly = 0.46 + arc * 0.22; tlz = 0.22; tlrz = 0.25 + arc * 0.3; }
+        if (!holdRight) { try_ = 0.46 + arc * 0.22; trz = 0.22; trrz = -0.25 - arc * 0.3; }
+      } else if (state.pose === 'wave') {
+        if (!holdRight) {
+          trx = 0.96; try_ = 1.04 + Math.sin(t * 9) * 0.07; trz = 0.36;
+          trrz = Math.sin(t * 10) * 0.38 - 0.22;
+          autoHandR = 'open';
+        } else {
+          tlx = -0.96; tly = 1.04 + Math.sin(t * 9) * 0.07; tlz = 0.36;
+          tlrz = Math.sin(t * 10) * 0.38 + 0.22;
+          autoHandL = 'open';
+        }
+        tz += 0.08;
+      } else if (state.pose === 'point') {
+        // Apuntar expresivo hacia adelante siguiendo suavemente el mouse!
+        const aimX = state.followMouse ? state.mouseX : 0.15;
+        const aimY = state.followMouse ? state.mouseY : 0.10;
+        if (!holdRight) {
+          trx = 0.56 + aimX * 0.14;
+          try_ = 0.66 + aimY * 0.16 + Math.sin(t * 3.5) * 0.025;
+          trz = 0.48;
+          trrx = -aimY * 0.35;
+          trry = aimX * 0.45 - 0.12;
+          trrz = -0.05;
+          autoHandR = 'point';
+        } else {
+          tlx = -0.56 + aimX * 0.14;
+          tly = 0.66 + aimY * 0.16 + Math.sin(t * 3.5) * 0.025;
+          tlz = 0.48;
+          tlrx = -aimY * 0.35;
+          tlry = aimX * 0.45 + 0.12;
+          tlrz = 0.05;
+          autoHandL = 'point';
+        }
+      } else if (state.pose === 'thumbsup') {
+        // Bien afuera y delante (x=0.78, y=0.62, z=0.62) para que la punta del pulgar jamás toque la mejilla!
+        if (!holdRight) {
+          trx = 0.78; try_ = 0.62 + Math.sin(t * 4) * 0.025; trz = 0.62;
+          trry = -0.22; trrz = -0.10;
+          autoHandR = 'thumbsup';
+        } else {
+          tlx = -0.78; tly = 0.62 + Math.sin(t * 4) * 0.025; tlz = 0.62;
+          tlry = 0.22; tlrz = 0.10;
+          autoHandL = 'thumbsup';
+        }
+        tz -= 0.05;
+      } else if (state.pose === 'talk' || talk > 0.12) {
+        const amp = Math.max(0.35, talk);
+        tx -= amp * 0.09; tz += Math.sin(t * 7) * 0.07 * amp;
+        if (!holdLeft) { tlx = baseLX - 0.10; tly = 0.56 + Math.sin(t * 8) * 0.12 * amp; tlz = 0.34; autoHandL = 'open'; }
+        if (!holdRight) { trx = baseRX + 0.10; try_ = 0.56 + Math.cos(t * 8.5) * 0.12 * amp; trz = 0.34; autoHandR = 'open'; }
+      } else if (state.pose === 'cheer') {
+        tby = Math.abs(Math.sin(t * 6.5)) * 0.20;
+        if (!holdLeft) { tlx = -0.96; tly = 1.14 + Math.sin(t * 12) * 0.06; tlz = 0.34; autoHandL = 'open'; }
+        if (!holdRight) { trx = 0.96; try_ = 1.14 + Math.cos(t * 12) * 0.06; trz = 0.34; autoHandR = 'open'; }
+        tz += Math.sin(t * 6.5) * 0.09;
+      } else if (state.pose === 'think') {
+        // Mano DELANTE del mentón (z=0.72) para que NUNCA se meta en la cabeza ni pierda el trazo!
+        tx += 0.08; ty -= 0.14; tz += 0.11;
+        if (!holdRight) {
+          trx = 0.26; try_ = 0.78; trz = 0.72;
+          trrx = 0.22; trry = -0.35; trrz = 0.32;
+          autoHandR = 'point';
+        } else {
+          tlx = -0.26; tly = 0.78; tlz = 0.72;
+          tlrx = 0.22; tlry = 0.35; tlrz = -0.32;
+          autoHandL = 'point';
+        }
+      }
+
+      // Animación de tomar mate: lleva la boquilla de la bombilla EXACTAMENTE a mouthAnchor!
+      let sipMode = 0;
+      if (isSipping) {
+        const up = smoothstep(0.0, 0.55, sipElapsed);
+        const down = 1.0 - smoothstep(2.55, MATE_SIP_DUR, sipElapsed);
+        const lift = up * down;
+        const sipWave = Math.sin(sipElapsed * 10) * 0.010;
+
+        if (sipElapsed >= 0.55 && sipElapsed < 2.20) sipMode = 1; // sorbiendo
+        else if (sipElapsed >= 2.20 && sipElapsed < 3.00) sipMode = 2; // "ahhh"
+
+        // Cabeza baja suave hacia la bombilla y luego asiente satisfecha
+        tx = lerp(tx, 0.06 + (sipMode === 2 ? Math.sin((sipElapsed - 2.20) * 8) * 0.06 : 0), lift);
+        ty = lerp(ty, 0.0, lift);
+        tz = lerp(tz, state.mateHand === 'left' ? 0.04 : -0.04, lift);
+
+        // Calcular dónde está la boquita en coordenadas de bodyPivot
+        bodyPivot.updateMatrixWorld(true);
+        const mouthWorld = new THREE.Vector3();
+        mouthAnchor.getWorldPosition(mouthWorld);
+        const mouthLocal = bodyPivot.worldToLocal(mouthWorld.clone());
+
+        // Calcular vector real actual desde handPivot hasta la boquilla de la bombilla
+        const activePivot = state.mateHand === 'left' ? handLPivot : handRPivot;
+        const tipWorld = new THREE.Vector3();
+        bombillaTip.getWorldPosition(tipWorld);
+        const pivotWorld = new THREE.Vector3();
+        activePivot.getWorldPosition(pivotWorld);
+        const tipOffset = tipWorld.sub(pivotWorld);
+
+        // Posición exacta de la mano para que bombillaTip toque la boquita "o"!
+        const sipHandX = mouthLocal.x - tipOffset.x;
+        const sipHandY = mouthLocal.y - tipOffset.y - 0.006 + sipWave;
+        const sipHandZ = Math.max(0.68, mouthLocal.z - tipOffset.z + 0.018);
+
+        if (state.mateHand === 'left') {
+          tlx = lerp(tlx, sipHandX, lift);
+          tly = lerp(tly, sipHandY, lift);
+          tlz = lerp(tlz, sipHandZ, lift);
+          tlrx = lerp(tlrx, 0.06, lift);
+          tlry = lerp(tlry, 0.16, lift);
+          tlrz = lerp(tlrz, -0.08, lift);
+          autoHandL = 'grip';
+        } else {
+          trx = lerp(trx, sipHandX, lift);
+          try_ = lerp(try_, sipHandY, lift);
+          trz = lerp(trz, sipHandZ, lift);
+          trrx = lerp(trrx, 0.06, lift);
+          trry = lerp(trry, -0.16, lift);
+          trrz = lerp(trrz, 0.08, lift);
+          autoHandR = 'grip';
+        }
+      }
+
+      // Animación del Chavalit@ escribiendo tu firma única con el plumón 3D!
+      let isSigning = false;
+      let signLookX = 0, signLookY = 0;
+      if (signAnim) {
+        const sElap = t - signAnim.start;
+        const totalDur = signAnim.drawDur + signAnim.holdDur;
+        if (sElap < totalDur) {
+          isSigning = true;
+          sigBoard3D.visible = true;
+          markerHolderR.visible = true;
+          const prog = Math.min(1, sElap / signAnim.drawDur);
+          const idx = Math.min(signAnim.pts.length - 1, Math.floor(prog * signAnim.pts.length));
+          drawSigBoardFrame(signAnim.pts, idx, signAnim.code);
+
+          const pt = signAnim.pts[idx];
+          // Mapear punto de la firma (0..1) al plano 3D sigBoard3D (centrado en y=0.72, z=0.96)
+          const wx = (pt.nx - 0.5) * 1.24;
+          const wy = 0.90 - pt.ny * 0.34;
+          if (prog < 1) {
+            trx = wx + 0.04;
+            try_ = wy - 0.02;
+            trz = 0.78;
+            trrx = 0.14; trry = -0.10; trrz = -0.06;
+            autoHandR = 'grip';
+            tx = 0.16; ty = wx * 0.32; tz = -wx * 0.08;
+            signLookX = wx * 0.85; signLookY = -0.45;
+          } else {
+            // Al terminar de firmar: levanta el plumón orgulloso y sonríe!
+            trx = 0.78; try_ = 0.78; trz = 0.62;
+            trrx = -0.15; trry = -0.25; trrz = -0.22;
+            autoHandR = 'grip';
+            tx = -0.02; ty = 0.0; tz = 0.05;
+            signLookX = 0; signLookY = 0;
+            sipMode = 2; // sonrisita orgullosa!
+          }
+        } else {
+          signAnim = null;
+          sigBoard3D.visible = false;
+          markerHolderR.visible = false;
+        }
+      } else {
+        sigBoard3D.visible = false;
+        markerHolderR.visible = false;
+      }
+
+      // Aplicar forma final de mano (manual si el usuario eligió una, o automática)
+      setHandVisual('L', state.handLMode === 'auto' ? autoHandL : state.handLMode);
+      setHandVisual('R', isSigning ? 'grip' : (state.handRMode === 'auto' ? autoHandR : state.handRMode));
+
+      // Aplicar anti-colisión antes de interpolar (las manos jamás atraviesan cabeza ni cuerpo!)
+      if (!(isSipping && state.mateHand === 'left')) {
+        [tlx, tly, tlz] = enforceHandClearance(tlx, tly, tlz, -1);
+      }
+      if (!(isSipping && state.mateHand === 'right') && !isSigning) {
+        [trx, try_, trz] = enforceHandClearance(trx, try_, trz, 1);
+      }
+
+      // Interpolar suavemente (movimiento 100% orgánico!)
+      const sm = isSigning ? 0.38 : 0.14;
+      cur.hx = lerp(cur.hx, tx, 0.15); cur.hy = lerp(cur.hy, ty, 0.15); cur.hz = lerp(cur.hz, tz, 0.15);
+      cur.by = lerp(cur.by, tby, 0.24);
+      cur.brz = lerp(cur.brz, tbrz, 0.22);
+      cur.bsx = lerp(cur.bsx, tbsx, 0.28);
+      cur.bsy = lerp(cur.bsy, tbsy, 0.28);
+      cur.bsz = lerp(cur.bsz, tbsz, 0.28);
+
+      cur.lx = lerp(cur.lx, tlx, 0.14); cur.ly = lerp(cur.ly, tly, 0.14); cur.lz = lerp(cur.lz, tlz, 0.14);
+      cur.lrx = lerp(cur.lrx, tlrx, 0.14); cur.lry = lerp(cur.lry, tlry, 0.14); cur.lrz = lerp(cur.lrz, tlrz, 0.14);
+
+      cur.rx = lerp(cur.rx, trx, sm); cur.ry = lerp(cur.ry, try_, sm); cur.rz = lerp(cur.rz, trz, sm);
+      cur.rrx = lerp(cur.rrx, trrx, sm); cur.rry = lerp(cur.rry, trry, sm); cur.rrz = lerp(cur.rrz, trrz, sm);
+
+      bodyPivot.position.y = cur.by;
+      bodyPivot.rotation.z = cur.brz;
+      bodyPivot.scale.set(cur.bsx, cur.bsy, cur.bsz);
+      // Sombra del piso reacciona a los saltitos!
+      const shScale = Math.max(0.55, 1.0 - Math.max(0, cur.by) * 1.1);
+      shadowMesh.scale.setScalar(shScale);
+      shadowMesh.material.opacity = 0.11 * shScale;
+
+      headPivot.rotation.set(cur.hx, cur.hy, cur.hz);
+      handLPivot.position.set(cur.lx, cur.ly, cur.lz);
+      handLPivot.rotation.set(cur.lrx, cur.lry, cur.lrz);
+      handRPivot.position.set(cur.rx, cur.ry, cur.rz);
+      handRPivot.rotation.set(cur.rrx, cur.rry, cur.rrz);
+
+      const blink = (t % 3.8) > 3.66;
+      const lookX = isSigning ? signLookX : (isSipping ? (state.mateHand === 'left' ? -0.3 : 0.3) : (state.followMouse ? state.mouseX : 0));
+      const lookY = isSigning ? signLookY : (isSipping ? -0.45 : (state.followMouse ? state.mouseY : 0));
+      drawFace(blink, talk, lookX, lookY, t, sipMode);
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
+  </script>
+</body>
+</html>

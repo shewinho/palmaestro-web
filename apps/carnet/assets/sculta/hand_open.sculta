@@ -1,0 +1,29 @@
+# Mano derecha cartoon — Abierta / Saludando (4 deditos redonditos separados + pulgar)
+_palma = sphere(0.112, segs=24, rings=16) | scale(1.08, 0.60, 0.96)
+
+# 4 dedos en abanico con puntas redondas (bien separados para outline limpio)
+_d1 = tube([(-0.078, 0.0, 0.052), (-0.114, -0.01, 0.165)], r=0.029)
+_d1t = sphere(0.029, segs=12, rings=8) | move(-0.114, -0.01, 0.165)
+
+_d2 = tube([(-0.022, 0.0, 0.068), (-0.028, -0.01, 0.198)], r=0.030)
+_d2t = sphere(0.030, segs=12, rings=8) | move(-0.028, -0.01, 0.198)
+
+_d3 = tube([( 0.032, 0.0, 0.064), ( 0.046, -0.01, 0.184)], r=0.029)
+_d3t = sphere(0.029, segs=12, rings=8) | move(0.046, -0.01, 0.184)
+
+_d4 = tube([( 0.080, 0.0, 0.040), ( 0.114, -0.01, 0.138)], r=0.027)
+_d4t = sphere(0.027, segs=12, rings=8) | move(0.114, -0.01, 0.138)
+
+# Pulgar abierto al costado con punta redonda
+_pulgar = tube([(-0.088, -0.01, -0.010), (-0.162, -0.018, 0.052)], r=0.036)
+_pulgart = sphere(0.036, segs=12, rings=8) | move(-0.162, -0.018, 0.052)
+
+hand_open = _palma
+  | add(_d1) | add(_d1t)
+  | add(_d2) | add(_d2t)
+  | add(_d3) | add(_d3t)
+  | add(_d4) | add(_d4t)
+  | add(_pulgar) | add(_pulgart)
+  | remesh(voxel_size=0.010)
+  | mat("skin", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=60)

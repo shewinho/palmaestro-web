@@ -1,0 +1,45 @@
+<!-- Pegar en Blogger → Páginas → /p/carnet.html (Vista HTML) -->
+<style>
+  .pm-iframe-carnet {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid #1F2536;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFF8EE;
+    box-shadow: 6px 6px 0 #1F2536;
+  }
+  .pm-iframe-carnet iframe {
+    width: 100%;
+    min-height: 1140px;
+    border: 0;
+    display: block;
+  }
+</style>
+<div class="pm-iframe-carnet">
+  <iframe id="pmCarnetFrame" src="https://shewinho.github.io/palmaestro-web/apps/carnet/?v=20261221" title="Cuenta y Carnet Pa´l Maestro 3D · Comunidad Chile" allow="clipboard-write" loading="lazy"></iframe>
+</div>
+<script>
+  window.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.type !== 'pm-carnet-height') return;
+    var f = document.getElementById('pmCarnetFrame');
+    if (f && ev.data.height) f.style.height = Math.max(960, Math.ceil(ev.data.height) + 20) + 'px';
+  });
+</script>
+
+<section class="pm-seo-guide" aria-label="Información de la Cuenta y Carnet Pa´l Maestro">
+  <h2>Cuenta y Carnet Pa´l Maestro: crea tu Chavalit@ 3D, saca tu foto de perfil, registra tu firma y colecciona insignias</h2>
+  <p>Crea tu <strong>Cuenta Pa´l Maestro</strong> gratis con tu <code>@usuario</code> único, arma tu personaje <strong>Chavalit@ 3D</strong> con pelo, gorros, lentes, audífonos, mate y camisetas de 35 equipos (Fútbol Chile, NBA y Esports), tómale su foto de perfil y registra tu firma a mano alzada.</p>
+  <ul>
+    <li><strong>Personaje 3D 100% portable:</strong> tu avatar, foto de perfil, firma e insignias quedan guardados en tu cuenta para usarlos en futuras herramientas y juegos de Pa´l Maestro.</li>
+    <li><strong>Carnet Oficial PNG e Historia 9:16:</strong> incluye tu foto 3D, tu <code>@usuario</code>, tu equipo favorito y tu firma única verificada.</li>
+    <li><strong>Recursos exclusivos y concursos en 1 clic:</strong> accede a planillas pro, guías descargables y sorteos de la comunidad sin spam.</li>
+  </ul>
+  <div class="pm-seo-links">
+    <a href="https://www.palmaestro.xyz/p/cubicacion.html">Cubicación Maestra 7-en-1</a>
+    <a href="https://www.palmaestro.xyz/p/tarifario.html">Tarifario Maestro 2027</a>
+    <a href="https://www.palmaestro.xyz/p/dimensionador.html">Dimensionador 2D</a>
+    <a href="https://www.palmaestro.xyz/p/cachaiono.html">¿Cachai o no?</a>
+  </div>
+</section>

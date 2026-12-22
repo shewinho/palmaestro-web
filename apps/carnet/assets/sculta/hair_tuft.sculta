@@ -1,0 +1,29 @@
+# Pelo 1: Mechón / Copete cartoon arriba de la cabeza
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+_m1 = tube([
+  (-0.04, -0.08, 0.56),
+  (-0.08, -0.18, 0.78),
+  ( 0.06, -0.32, 0.92),
+  ( 0.22, -0.36, 0.86)
+], r=0.115)
+_m1t = sphere(0.085, segs=14, rings=10) | move(0.22, -0.36, 0.86)
+
+_m2 = tube([
+  (-0.14,  0.02, 0.56),
+  (-0.24, -0.08, 0.75),
+  (-0.12, -0.16, 0.86)
+], r=0.095)
+_m2t = sphere(0.070, segs=14, rings=10) | move(-0.12, -0.16, 0.86)
+
+_m3 = tube([
+  ( 0.08,  0.04, 0.57),
+  ( 0.20, -0.02, 0.74),
+  ( 0.30, -0.08, 0.77)
+], r=0.085)
+_m3t = sphere(0.065, segs=14, rings=10) | move(0.30, -0.08, 0.77)
+
+hair_tuft = _m1 | add(_m1t) | add(_m2) | add(_m2t) | add(_m3) | add(_m3t)
+  | remesh(voxel_size=0.024)
+  | mat("hair", color=(0.18, 0.14, 0.12), roughness=0.65)
+  | smooth(angle=65)

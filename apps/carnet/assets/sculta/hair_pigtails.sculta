@@ -1,0 +1,61 @@
+# Pelo femenino 3: Dos colitas simétricas con casco squircle completo (CERO huecos 360°!)
+# Cabeza squircle: rx=0.82, ry=0.56, rz=0.64
+
+_casco = box(1.80, 0.96, 1.06)
+  | bevel("all", 0.28, segs=4)
+  | move(0, 0.22, 0.24)
+
+_corona = sphere(1.0, segs=28, rings=18)
+  | scale(0.94, 0.68, 0.46)
+  | move(0, 0.04, 0.38)
+
+_nuca = box(1.70, 0.58, 0.56)
+  | bevel("all", 0.22, segs=4)
+  | move(0, 0.36, -0.24)
+
+# Chasquilla redondita clásica
+_bangs = sphere(1.0, segs=22, rings=14)
+  | scale(0.78, 0.25, 0.23)
+  | move(0, -0.45, 0.55)
+
+# Colita izquierda
+_tailL1 = sphere(0.25, segs=20, rings=14)
+  | scale(1.10, 0.96, 1.06)
+  | move(-0.96, 0.08, 0.34)
+
+_tailL2 = sphere(0.28, segs=20, rings=14)
+  | scale(0.96, 0.92, 1.48)
+  | rot(0, -14, 0)
+  | move(-1.12, 0.08, -0.06)
+
+_tailL3 = sphere(0.20, segs=18, rings=12)
+  | scale(0.95, 0.90, 1.25)
+  | move(-1.10, 0.08, -0.44)
+
+# Colita derecha
+_tailR1 = sphere(0.25, segs=20, rings=14)
+  | scale(1.10, 0.96, 1.06)
+  | move( 0.96, 0.08, 0.34)
+
+_tailR2 = sphere(0.28, segs=20, rings=14)
+  | scale(0.96, 0.92, 1.48)
+  | rot(0, 14, 0)
+  | move( 1.12, 0.08, -0.06)
+
+_tailR3 = sphere(0.20, segs=18, rings=12)
+  | scale(0.95, 0.90, 1.25)
+  | move( 1.10, 0.08, -0.44)
+
+hair_pigtails = _casco
+  | add(_corona)
+  | add(_nuca)
+  | add(_bangs)
+  | add(_tailL1)
+  | add(_tailL2)
+  | add(_tailL3)
+  | add(_tailR1)
+  | add(_tailR2)
+  | add(_tailR3)
+  | remesh(voxel_size=0.038)
+  | mat("hair", color=(0.24, 0.14, 0.10), roughness=0.65)
+  | smooth(angle=65)

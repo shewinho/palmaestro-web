@@ -1,0 +1,36 @@
+# Mano derecha cartoon — Sujetando / Empuñando (dedos redondeados en C para abrazar mate/herramientas)
+_palma = sphere(0.115, segs=24, rings=16) | scale(0.95, 0.75, 1.05)
+
+# Dedos superiores curvados en C + punta esférica
+_d_sup = tube([
+  (0.068, -0.010,  0.048),
+  (0.105, -0.085,  0.040),
+  (0.065, -0.150,  0.032),
+  (0.000, -0.155,  0.028)
+], r=0.042)
+_d_sup_tip = sphere(0.042, segs=14, rings=10) | move(0.000, -0.155, 0.028)
+
+# Dedos inferiores curvados en C + punta esférica
+_d_inf = tube([
+  (0.065, -0.010, -0.044),
+  (0.100, -0.082, -0.048),
+  (0.060, -0.142, -0.050),
+  (-0.002, -0.146, -0.048)
+], r=0.040)
+_d_inf_tip = sphere(0.040, segs=14, rings=10) | move(-0.002, -0.146, -0.048)
+
+# Pulgar oponiéndose arriba hacia adelante con punta redonda (dejando hueco limpio al frente!)
+_pulgar = tube([
+  (-0.068, -0.010,  0.042),
+  (-0.102, -0.072,  0.082),
+  (-0.078, -0.132,  0.092)
+], r=0.040)
+_pulgar_tip = sphere(0.040, segs=14, rings=10) | move(-0.078, -0.132, 0.092)
+
+hand_grip = _palma
+  | add(_d_sup) | add(_d_sup_tip)
+  | add(_d_inf) | add(_d_inf_tip)
+  | add(_pulgar) | add(_pulgar_tip)
+  | remesh(voxel_size=0.011)
+  | mat("skin", color=(1.0, 1.0, 1.0), roughness=0.6)
+  | smooth(angle=60)

@@ -1,0 +1,34 @@
+# Gorro 4 v2: SOMBRERO BUCKET / PESCADOR MULTI-PARTE (--scene)
+# Partes diferenciadas: copa + cinta + ala
+# Origen = centro de cabeza (squircle rx=0.82, ry_frente=-0.56, rz_arriba=+0.64)
+
+copa = revolve([
+  (0.0,  0.46),
+  (0.85, 0.46),
+  (0.82, 0.70),
+  (0.70, 0.90),
+  (0.54, 0.96),
+  (0.0,  0.97)
+], segs=32)
+  | scale(1.04, 0.78, 1.0)
+  | mat("copa", color=(0.12, 0.56, 0.36), roughness=0.7)
+  | smooth(angle=55)
+
+# Cinta perimetral de contraste alrededor de la base de la copa
+cinta = torus(0.82, 0.055, segs=32, rings=12)
+  | scale(1.06, 0.80, 1.15)
+  | move(0, 0, 0.55)
+  | mat("cinta", color=(0.12, 0.15, 0.22), roughness=0.6)
+  | smooth(angle=55)
+
+# Ala caída separada con borde redondeado
+ala = revolve([
+  (0.74, 0.47),
+  (1.13, 0.34),
+  (1.16, 0.40),
+  (0.78, 0.54),
+  (0.74, 0.47)
+], segs=32)
+  | scale(1.04, 0.82, 1.0)
+  | mat("ala", color=(0.12, 0.56, 0.36), roughness=0.7)
+  | smooth(angle=55)

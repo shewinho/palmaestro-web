@@ -499,27 +499,56 @@
       });
     }
 
-    // Inyecta botón "Mi Carnet" solo cuando carnetReady esté activado en config.json (evita 404 previo al lanzamiento)
+    // Inyecta botón de Cuenta / Iniciar sesión en la portada cuando carnetReady esté activado en config.json
+    function readCarnetBadge() {
+      try {
+        const v2 = JSON.parse(localStorage.getItem('pm_carnet_badge_v2') || 'null');
+        if (v2 && (v2.username || v2.nickname)) return v2;
+        const v1 = JSON.parse(localStorage.getItem('pm_carnet_badge_v1') || 'null');
+        if (v1 && (v1.nickname || v1.memberNumber)) return v1;
+      } catch (_) {}
+      return null;
+    }
+
+    function paintCarnetHeaderBtn(btn, badge) {
+      if (!btn) return;
+      if (badge && (badge.username || badge.nickname)) {
+        const handle = badge.username ? `@${String(badge.username).slice(0, 16)}` : String(badge.nickname).slice(0, 16);
+        const safePhoto = badge.avatarPhoto && /^data:image\/(webp|png|jpeg);base64,/i.test(badge.avatarPhoto) ? badge.avatarPhoto : '';
+        const avatarHtml = safePhoto
+          ? `<img src="${safePhoto}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.8px solid #1F2536;background:#fff;flex-shrink:0;" />`
+          : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+        btn.innerHTML = `${avatarHtml}<span>${escapeHtml(handle)}</span>`;
+        btn.title = 'Abrir mi Cuenta y Carnet Pa´l Maestro';
+      } else {
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Iniciar sesión</span>`;
+        btn.title = 'Iniciar sesión o crear Cuenta Pa´l Maestro';
+      }
+    }
+
     if (nav && cfg && cfg.carnetReady && !document.getElementById('pm-nav-carnet-btn')) {
       const carnetUrl = (cfg && cfg.carnetUrl) || 'https://www.palmaestro.xyz/p/carnet.html';
-      let label = 'Mi Carnet 3D';
-      try {
-        const saved = JSON.parse(localStorage.getItem('pm_carnet_badge_v1') || 'null');
-        if (saved && saved.memberNumber) {
-          label = `Carnet N° ${String(saved.memberNumber).padStart(4, '0')}`;
-        } else if (saved && saved.nickname) {
-          label = `Carnet · ${String(saved.nickname).slice(0, 18)}`;
-        }
-      } catch (_) {}
       const btn = document.createElement('a');
       btn.id = 'pm-nav-carnet-btn';
       btn.className = 'pm-btn pm-tool-link';
       btn.href = carnetUrl;
-      btn.style.cssText = 'background:#FFD000;color:#1F2536;padding:7px 13px;font-size:12.5px;white-space:nowrap;';
-      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 17c.6-2 1.8-3 3-3s2.4 1 3 3"/><line x1="14" y1="9.5" x2="19" y2="9.5"/><line x1="14" y1="13.5" x2="18" y2="13.5"/></svg><span>${escapeHtml(label)}</span>`;
+      btn.style.cssText = 'background:#FFD000;color:#1F2536;padding:6px 13px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;';
+      paintCarnetHeaderBtn(btn, readCarnetBadge());
       const searchForm = nav.querySelector('.pm-search-form');
       if (searchForm) nav.insertBefore(btn, searchForm);
       else nav.appendChild(btn);
+
+      if (!window.__pmCarnetBadgeBound) {
+        window.__pmCarnetBadgeBound = true;
+        window.addEventListener('message', (ev) => {
+          if (!ev || !ev.data || ev.data.type !== 'pm-auth-badge') return;
+          try {
+            if (ev.data.badge) localStorage.setItem('pm_carnet_badge_v2', JSON.stringify(ev.data.badge));
+            else localStorage.removeItem('pm_carnet_badge_v2');
+          } catch (_) {}
+          paintCarnetHeaderBtn(document.getElementById('pm-nav-carnet-btn'), ev.data.badge || null);
+        });
+      }
     }
 
     document.addEventListener('click', (e) => {
