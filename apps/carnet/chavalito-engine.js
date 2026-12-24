@@ -118,6 +118,7 @@ export const HAIR_OPTIONS = [
 
 export const HAT_OPTIONS = [
   { id: 'none', label: 'Sin gorro' },
+  { id: 'santa', label: 'Gorro Viejito Pascuero' },
   { id: 'cap', label: 'Gorra clásica' },
   { id: 'cap_back', label: 'Gorra hacia atrás' },
   { id: 'helmet', label: 'Casco de obra' },
@@ -126,6 +127,7 @@ export const HAT_OPTIONS = [
 ];
 
 export const HAT_PRESETS = {
+  santa: { base: '#C92325', sec: '#FFFFFF', acc: '#FFFFFF' },
   cap: { base: '#C92325', sec: '#1F2536', acc: '#FFD000' },
   cap_back: { base: '#1C2754', sec: '#C92325', acc: '#FFD000' },
   helmet: { base: '#FFD000', sec: '#EAB308', acc: '#C92325' },
@@ -1446,7 +1448,7 @@ export class ChavalitoEngine {
   _syncHair() {
     const rawK = this.state.hairStyle || 'none';
     const k = rawK === 'curtains' ? 'none' : rawK;
-    const hasHat = ['helmet', 'beanie', 'bucket', 'cap', 'cap_back'].includes(this.state.hatStyle);
+    const hasHat = ['santa', 'helmet', 'beanie', 'bucket', 'cap', 'cap_back'].includes(this.state.hatStyle);
     const effective = hasHat && (k === 'tuft' || k === 'bun') ? 'none' : k;
 
     Object.keys(this.hairGroups).forEach((name) => {

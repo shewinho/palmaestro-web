@@ -1,0 +1,12 @@
+# Baqueta de Batería Cartoon (origen en el agarre, punta hacia -Y / +Z en glTF)
+
+palo = cyl(0.020, 0.44, segs=14, axis=y)
+  | move(0, -0.14, 0)
+  | mat("palo", color=(0.88, 0.72, 0.46), roughness=0.55)
+  | smooth(angle=45)
+
+punta = sphere(0.032, segs=14, rings=10)
+  | scale(0.95, 1.25, 0.95)
+  | move(0, -0.37, 0)
+  | mat("punta", color=(0.98, 0.95, 0.88), roughness=0.5)
+  | smooth(angle=55)

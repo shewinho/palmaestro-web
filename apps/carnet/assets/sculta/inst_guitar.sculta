@@ -1,0 +1,31 @@
+# Guitarra Eléctrica Cartoon Pa'l Maestro (multi-parte)
+# Eje horizontal X = a lo largo del mástil (+X clavijero, -X cuerpo), frente hacia -Y (+Z en glTF)
+
+_b_low = sphere(0.30, segs=24, rings=16) | scale(1.18, 0.34, 1.08) | move(-0.34, 0, -0.02)
+_b_up  = sphere(0.23, segs=22, rings=14) | scale(1.10, 0.34, 0.96) | move(-0.08, 0,  0.03)
+_cut1  = sphere(0.11, segs=16, rings=12) | scale(1.2, 0.35, 0.85) | move( 0.08, 0,  0.22)
+_cut2  = sphere(0.10, segs=16, rings=12) | scale(1.1, 0.35, 0.80) | move( 0.06, 0, -0.18)
+
+cuerpo = _b_low | add(_b_up) | add(_cut1) | add(_cut2)
+  | remesh(voxel_size=0.024)
+  | mat("cuerpo", color=(0.85, 0.14, 0.16), roughness=0.45)
+  | smooth(angle=55)
+
+golpeador = cyl(0.17, 0.04, segs=20, axis=y)
+  | scale(1.25, 1.0, 0.88)
+  | move(-0.20, -0.10, 0.02)
+  | mat("golpeador", color=(0.98, 0.96, 0.92), roughness=0.4)
+  | smooth(angle=45)
+
+mastil = box(0.92, 0.075, 0.105)
+  | bevel("all", 0.015, segs=2)
+  | move(0.46, -0.01, 0.02)
+  | mat("mastil", color=(0.68, 0.44, 0.24), roughness=0.55)
+  | smooth(angle=45)
+
+clavijero = box(0.24, 0.065, 0.15)
+  | bevel("all", 0.018, segs=2)
+  | rot(0, -10, 0)
+  | move(0.98, -0.01, 0.05)
+  | mat("clavijero", color=(0.85, 0.14, 0.16), roughness=0.45)
+  | smooth(angle=45)

@@ -266,3 +266,41 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION public.pm_community_stats() TO anon, authenticated;
+
+-- 5. PERMISOS EXPLICITOS DE TABLAS Y SECUENCIAS (REQUERIDO EN PROYECTOS SUPABASE NUEVOS)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.profiles TO authenticated;
+GRANT USAGE, SELECT ON SEQUENCE public.profiles_member_number_seq TO authenticated;
+GRANT SELECT ON TABLE public.exclusive_resources TO authenticated;
+GRANT SELECT ON TABLE public.contests TO anon, authenticated;
+GRANT SELECT, INSERT ON TABLE public.contest_entries TO authenticated;
+
+-- 6. PALCO PAL MAESTRO (SALAS PUBLICAS O CON CONTRASENA COMPARTIDAS CON CUENTA PA'L MAESTRO)
+CREATE TABLE IF NOT EXISTS public.palco_rooms (
+  code text PRIMARY KEY,
+  name text NOT NULL,
+  kind text NOT NULL DEFAULT 'sport' CHECK (kind IN ('sport', 'cinema')),
+  match_id text NOT NULL,
+  match_snapshot jsonb,
+  host_id text NOT NULL,
+  host_nickname text NOT NULL,
+  is_private boolean NOT NULL DEFAULT false,
+  password text DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.palco_rooms ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "palco_rooms_read" ON public.palco_rooms;
+CREATE POLICY "palco_rooms_read"
+  ON public.palco_rooms FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "palco_rooms_insert" ON public.palco_rooms;
+CREATE POLICY "palco_rooms_insert"
+  ON public.palco_rooms FOR INSERT
+  TO anon, authenticated
+  WITH CHECK (true);
+
+GRANT SELECT, INSERT ON TABLE public.palco_rooms TO anon, authenticated;

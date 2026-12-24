@@ -1,0 +1,18 @@
+# Micrófono Retro con Pedestal (multi-parte, origen en el piso Z=0)
+
+base = cyl(0.24, 0.055, segs=24)
+  | move(0, 0, 0.028)
+  | mat("base", color=(0.14, 0.16, 0.22), roughness=0.5)
+  | smooth(angle=45)
+
+tubo = cyl(0.024, 1.04, segs=16)
+  | move(0, 0, 0.56)
+  | mat("tubo", color=(0.76, 0.80, 0.86), roughness=0.35)
+  | smooth(angle=45)
+
+cabeza = sphere(0.105, segs=20, rings=14)
+  | scale(0.92, 0.92, 1.38)
+  | rot(26, 0, 0)
+  | move(0, -0.04, 1.14)
+  | mat("cabeza", color=(0.84, 0.88, 0.93), roughness=0.3)
+  | smooth(angle=55)

@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Banda Chavalitos 3D · Pa´l Maestro (MIDI + PS1/PS2 + Reels)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../theme/palmaestro-ui.css" />
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #12483a;
+      color: var(--ink-strong);
+      font-family: var(--f-allo);
+      overflow-x: hidden;
+    }
+
+    /* Shell principal sobre Cutting Mat PVC */
+    .bd-workbench {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .bd-shell {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .bd-chassis {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cabecera Hardware Compacta */
+    .bd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      flex-wrap: wrap;
+    }
+    .bd-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .bd-logo-bezel {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .bd-logo-disc {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #165747;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bd-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bd-head-actions .matte-well { width: auto; }
+    .bd-head-actions .btn-matte { width: auto; padding: 7px 13px; font-size: 12px; min-height: 38px; }
+
+    /* Layout Maestro 2 Columnas: Consola Física (360px) | Escenario Visor (1fr) */
+    .bd-layout {
+      display: grid;
+      grid-template-columns: 368px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .bd-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Consola Física Izquierda (Material A · Resin 3D Concrete) */
+    .bd-console {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+    @media (max-width: 1040px) {
+      .bd-console { max-height: none; overflow: visible; }
+    }
+    .bd-mod {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bd-mod-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .bd-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .bd-row > * { flex: 1 1 82px; min-width: 0; }
+    .bd-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    /* Switches mecánicos compactos */
+    .bd-sw-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(17, 20, 26, 0.12);
+    }
+    .bd-sw-label {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* LCD Estado Canción */
+    .bd-lcd-bar {
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pm-oled-text);
+      line-height: 1.35;
+    }
+
+    /* Selectores estilo hardware */
+    .bd-select {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #181c24;
+      color: #f8fafc;
+      border: 1.5px solid #2c3340;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+    .bd-field-lbl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--ink-sec);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Tarjetas de Integrantes (Material B · Papel Técnico Algodón) */
+    .bd-member-card {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bd-member-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bd-meter {
+      width: 72px;
+      height: 8px;
+      border-radius: 99px;
+      background: #141820;
+      border: 1px solid #2c3340;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .bd-meter > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8dc42c, #86efac);
+      transition: width 0.05s linear;
+    }
+    .bd-btn-xs {
+      min-height: 32px !important;
+      padding: 5px 9px !important;
+      font-size: 11px !important;
+      border-radius: 8px !important;
+    }
+
+    /* Panel Escenario Derecho (Material A Panel Satin + Material C Visor Oscuro) */
+    .bd-stage-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .bd-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bd-vp-shell {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      min-height: 500px;
+      position: relative;
+      z-index: 2;
+    }
+    .bd-vp {
+      position: relative;
+      background: #0a0f14;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 300px);
+    }
+    .bd-vp.is-reel {
+      width: auto;
+      height: calc(100vh - 290px);
+      min-height: 460px;
+      max-height: 680px;
+      aspect-ratio: 9 / 16;
+    }
+    .bd-vp canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* Pie Técnico del Visor (Material C Footer) */
+    .bd-stage-foot {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(13, 21, 25, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #f8fafc;
+    }
+    .bd-transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bd-seek {
+      flex: 1 1 160px;
+      accent-color: #8dc42c;
+      cursor: pointer;
+    }
+    .bd-oled-time {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pm-oled-text);
+      min-width: 104px;
+      text-align: center;
+    }
+    .bd-cam-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .bd-cam-btn {
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1c2430;
+      color: #e2e8f0;
+      font-family: var(--f-allo);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 140ms ease, color 140ms ease, transform 80ms ease;
+    }
+    .bd-cam-btn:hover { background: #293445; }
+    .bd-cam-btn:active { transform: translateY(1px); }
+    .bd-cam-btn.is-active {
+      background: linear-gradient(180deg, #258ba1 0%, #176678 100%);
+      color: #ffffff;
+      border-color: rgba(134, 239, 172, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .bd-cam-btn.is-active::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #86efac;
+      box-shadow: 0 0 6px #86efac;
+    }
+    .bd-foot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .bd-chk-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bd-chk-dark input { accent-color: #8dc42c; margin: 0; }
+    .bd-rec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      margin-right: 5px;
+      animation: recBlink 0.9s infinite;
+    }
+    @keyframes recBlink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    @media (max-width: 767px) {
+      .bd-shell { padding: 6px; }
+      .bd-chassis { padding: 12px; }
+      .bd-vp-shell { min-height: 360px; padding: 8px; }
+      .bd-vp.is-reel { min-height: 360px; height: 480px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="vp-frame" class="workbench bd-workbench">
+    <canvas id="cutmat-canvas" class="pm-cutmat-canvas"></canvas>
+
+    <!-- MARQUESINA INDUSTRIAL -->
+    <div class="pm-marquee-bar">
+      <div class="pm-marquee-track">
+        <span>• BANDA CHAVALITOS 3D · MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE</span>
+        <span>• MIDI EXACTO POR TECLA DE PIANO Y TAMBOR DE BATERÍA (LYNX SHARE + WEB MIDI)</span>
+        <span>• ESTÉTICA PS1 / PS2 PIXEL JITTER · INVITA A @USUARIOS REALES DE SUPABASE</span>
+        <span>• BANDA CHAVALITOS 3D · MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE</span>
+        <span>• MIDI EXACTO POR TECLA DE PIANO Y TAMBOR DE BATERÍA (LYNX SHARE + WEB MIDI)</span>
+      </div>
+      <div class="pm-hazard"></div>
+    </div>
+
+    <div class="bd-shell">
+      <div class="chassis-alu bd-chassis">
+        <span class="screw-steel tl"></span><span class="screw-steel tr"></span>
+        <span class="screw-steel bl"></span><span class="screw-steel br"></span>
+
+        <!-- CABECERA OFICIAL PA'L MAESTRO v9.4 -->
+        <header class="panel-satin bd-header">
+          <div class="bd-brand">
+            <div id="h-hand" class="bd-logo-bezel enamel-bezel" title="Manito Pa´l Maestro (pasa el mouse)">
+              <div class="bd-logo-disc enamel-disc">
+                <svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true">
+                  <g id="hand3d-root">
+                    <g id="h3-f0"><rect x="23.5" y="29" width="9.5" height="31" rx="4.75" fill="#fff"/></g>
+                    <g id="h3-f1"><rect x="35.2" y="19" width="10" height="41" rx="5" fill="#fff"/></g>
+                    <g id="h3-f2"><rect x="47.3" y="16" width="10" height="44" rx="5" fill="#fff"/></g>
+                    <g id="h3-f3"><rect x="59.4" y="22" width="9.5" height="38" rx="4.75" fill="#fff"/></g>
+                    <path d="M23.5 52C23.5 48 68.9 48 68.9 52V71C68.9 81 62.5 87 53 87H39.5C30 87 23.5 81 23.5 71Z" fill="#fff"/>
+                    <rect x="32.5" y="80" width="27.5" height="36" fill="#fff"/>
+                    <g id="h3-th"><rect x="59" y="42" width="11" height="36" rx="5.5" fill="#fff"/></g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h1 class="title-mix" style="font-size:24px;">
+                  <span class="t-allo-caps">BANDA</span>
+                  <span class="t-serif-ital marker-under">chavalitos</span>
+                  <span class="t-allo-round">3d.</span>
+                </h1>
+                <span class="retazo coral rot-l">MIDI + PS1/PS2</span>
+              </div>
+              <div class="engraved-alu" style="margin-top:4px;">TECLAS REALES · BATERÍA POR TAMBOR · REELS 9:16 · PA´L MAESTRO</div>
+            </div>
+          </div>
+
+          <div class="bd-head-actions">
+            <div class="well-powder" style="display:flex;align-items:center;gap:7px;padding:5px 9px;">
+              <span class="engraved-alu">SFX</span>
+              <button id="sw-sfx" class="sw3d on" aria-label="Sonido mecánico"><span class="sw3d-ball"></span></button>
+            </div>
+            <div class="matte-well"><button class="btn-matte steel" id="btnWebMidi">Web MIDI Vivo</button></div>
+            <div class="matte-well"><a class="btn-matte steel" href="./estudio-video.html">Estudio Video</a></div>
+            <div class="matte-well"><a class="btn-matte dark" href="./index.html">Cuentas @</a></div>
+            <div class="matte-well"><a class="btn-matte steel" href="https://www.palmaestro.xyz/">← Mesón</a></div>
+          </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL: CONSOLA FÍSICA (IZQUIERDA) + VISOR ESCENARIO (DERECHA) -->
+        <div class="bd-layout">
+          <!-- CONSOLA FÍSICA DE CONTROL (MATERIAL A · RESIN 3D CONCRETE) -->
+          <aside id="candy-box" class="resin-3d concrete bd-console">
+            <span class="screw-steel tl"></span><span class="screw-steel tr"></span>
+            <span class="screw-steel bl"></span><span class="screw-steel br"></span>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px;">
+              <span class="engraved-plum" style="font-size:10px;">CONSOLA · BANDA 3D</span>
+              <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#161b24;">
+                <span class="led-3d"></span>
+                <span class="t-mono" style="font-size:9.5px;font-weight:800;color:#fff;letter-spacing:0.08em;">EN VIVO</span>
+              </div>
+            </div>
+
+            <!-- 1. CANCIÓN (LYNX SHARE: MIDI + AUDIO) -->
+            <section class="well-powder bd-mod">
+              <div class="bd-mod-head">
+                <span class="engraved-alu">1. CANCIÓN (LYNX SHARE)</span>
+                <span class="t-hand" style="font-size:15px;color:#9c2a12;">¡sube tu .mid!</span>
+              </div>
+              <div class="bd-row">
+                <div class="matte-well"><button class="btn-matte mustard bd-btn-xs" id="btnLoadDemo">Jingle Bells</button></div>
+                <div class="matte-well"><button class="btn-matte steel bd-btn-xs" id="btnPickMidi">Subir .mid</button></div>
+                <div class="matte-well"><button class="btn-matte steel bd-btn-xs" id="btnPickMaster">Audio WAV</button></div>
+              </div>
+              <input type="file" id="fileMidi" accept=".mid,.midi" hidden />
+              <input type="file" id="fileMaster" accept="audio/*" hidden />
+              <div id="songInfo" class="glass-lcd bd-lcd-bar">Cargado: Jingle Bells · Banda Chavalitos (5 pistas MIDI)</div>
+              <div class="bd-grid-2">
+                <label class="bd-sw-row" style="cursor:pointer;">
+                  <span class="bd-sw-label">Synth MIDI</span>
+                  <input type="checkbox" id="chkSynth" checked hidden />
+                  <button type="button" class="sw3d on" data-sync-chk="chkSynth" aria-label="Audio Synth MIDI"><span class="sw3d-ball"></span></button>
+                </label>
+                <label class="bd-sw-row" style="cursor:pointer;">
+                  <span class="bd-sw-label">Saltitos</span>
+                  <input type="checkbox" id="chkDynamicEnter" checked hidden />
+                  <button type="button" class="sw3d on" data-sync-chk="chkDynamicEnter" aria-label="Entradas saltando"><span class="sw3d-ball"></span></button>
+                </label>
+              </div>
+            </section>
+
+            <!-- 2. ESCENARIO Y ESTÉTICA PS1 / PS2 -->
+            <section class="well-powder bd-mod">
+              <div class="bd-mod-head">
+                <span class="engraved-alu">2. ESCENARIO Y LOOK PS1 / PS2</span>
+                <span class="retazo yellow">V9.4</span>
+              </div>
+              <div class="seg-4 cols-3" id="stageSeg" role="tablist" aria-label="Escenario 3D">
+                <button type="button" class="seg-btn active" data-stage="bar_xmas">Navidad</button>
+                <button type="button" class="seg-btn" data-stage="bar_classic">Bar Clásico</button>
+                <button type="button" class="seg-btn" data-stage="chroma">Chroma</button>
+              </div>
+              <select id="selStage" hidden>
+                <option value="bar_xmas" selected>Bar Navidad</option>
+                <option value="bar_classic">Bar Clásico</option>
+                <option value="chroma">Chroma Verde</option>
+              </select>
+
+              <label class="bd-field-lbl">Resolución PS1 / PS2
+                <select id="selPsRes" class="bd-select">
+                  <option value="0">HD Nítido (Sin pixelar)</option>
+                  <option value="240">PS2 Suave (240px)</option>
+                  <option value="160" selected>PS1/PS2 Retro (160px)</option>
+                  <option value="128">PS1 Crunchy (128px)</option>
+                  <option value="96">PS1 Ultra-Blocky (96px)</option>
+                </select>
+              </label>
+
+              <div class="bd-grid-2">
+                <label class="bd-sw-row" style="cursor:pointer;">
+                  <span class="bd-sw-label">Jitter 8 FPS</span>
+                  <input type="checkbox" id="chkPsJitter" checked hidden />
+                  <button type="button" class="sw3d on" data-sync-chk="chkPsJitter" aria-label="Pixel Jitter 8 FPS"><span class="sw3d-ball"></span></button>
+                </label>
+                <label class="bd-sw-row" style="cursor:pointer;">
+                  <span class="bd-sw-label">12 FPS</span>
+                  <input type="checkbox" id="chkPosterize12" hidden />
+                  <button type="button" class="sw3d" data-sync-chk="chkPosterize12" aria-label="Posterize 12 FPS"><span class="sw3d-ball"></span></button>
+                </label>
+              </div>
+              <div class="bd-grid-2">
+                <label class="bd-sw-row" style="cursor:pointer;">
+                  <span class="bd-sw-label">Pascuero</span>
+                  <input type="checkbox" id="chkSantaAll" checked hidden />
+                  <button type="button" class="sw3d on" data-sync-chk="chkSantaAll" aria-label="Gorros Pascuero"><span class="sw3d-ball"></span></button>
+                </label>
+                <div class="bd-sw-row">
+                  <span class="bd-sw-label">Candy</span>
+                  <button type="button" id="sw-candy" class="sw3d" aria-label="Modo Candy"><span class="sw3d-ball"></span></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACCIÓN PRIMARIA ÚNICA (VERDE LIMA MATE) -->
+            <div class="matte-well dark">
+              <button class="btn-matte lime giant" id="btnRecord">grabar reel .webm.</button>
+            </div>
+
+            <!-- 3. INTEGRANTES DE LA BANDA (@usuarios de Supabase) -->
+            <section class="well-powder bd-mod">
+              <div class="bd-mod-head">
+                <span class="engraved-alu">3. INTEGRANTES (@SUPABASE)</span>
+                <span class="t-mono" style="font-size:9.5px;font-weight:800;color:#114d3d;">5 MÚSICOS</span>
+              </div>
+              <div id="membersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </section>
+
+            <div class="pm-telemetry-bar">
+              <span>MOD · CREADORES</span>
+              <span>TECLAS 1–6 / ESPACIO</span>
+            </div>
+          </aside>
+
+          <!-- ESCENARIO VISOR OSCURO (MATERIAL A + MATERIAL C) -->
+          <main class="panel-satin bd-stage-panel">
+            <div class="bd-stage-top">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="retazo mint">BANDA CHAVALITOS</span>
+                <span class="engraved-alu">ESCENARIO EN VIVO · LOGO PA´L MAESTRO</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="seg-4 cols-2" id="aspectSeg" style="width:236px;" role="tablist" aria-label="Formato de video">
+                  <button type="button" class="seg-btn active" data-aspect="reel">9:16 Reels</button>
+                  <button type="button" class="seg-btn" data-aspect="wide">16:9 Horiz.</button>
+                </div>
+                <button id="btnToggleAspect" hidden>Formato: 9:16 Reels</button>
+              </div>
+            </div>
+
+            <div class="pm-visor-frame">
+              <div class="bd-vp-shell">
+                <div id="bandViewport" class="bd-vp is-reel"></div>
+              </div>
+
+              <!-- PIE TÉCNICO DEL VISOR: TRANSPORTE + DIRECTOR DE CÁMARAS -->
+              <div class="bd-stage-foot">
+                <div class="bd-transport">
+                  <div class="matte-well" style="width:116px;"><button class="btn-matte cyan bd-btn-xs" id="btnPlay">PLAY</button></div>
+                  <div class="matte-well" style="width:94px;"><button class="btn-matte dark bd-btn-xs" id="btnStop">Reiniciar</button></div>
+                  <input type="range" id="rngSeek" class="bd-seek" min="0" max="1000" value="0" aria-label="Posición de la canción" />
+                  <span class="glass-lcd bd-oled-time" id="lblTime">0:00 / 0:18</span>
+                </div>
+
+                <div class="bd-cam-bar" id="camBar">
+                  <label class="bd-chk-dark"><input type="checkbox" id="chkAutoCam" checked /> Auto-Director</label>
+                  <label class="bd-chk-dark"><input type="checkbox" id="chkSoloFocus" checked /> Ocultar resto</label>
+                  <button type="button" class="bd-cam-btn is-active" data-cam="wide">1. Plano Bar</button>
+                  <button type="button" class="bd-cam-btn" data-cam="guitar">2. Guitarra</button>
+                  <button type="button" class="bd-cam-btn" data-cam="keys">3. Teclado</button>
+                  <button type="button" class="bd-cam-btn" data-cam="drums">4. Batería</button>
+                  <button type="button" class="bd-cam-btn" data-cam="vocal_top">5. Cenital Focos</button>
+                  <button type="button" class="bd-cam-btn" data-cam="chorus">6. Coro</button>
+                </div>
+
+                <div class="bd-foot-meta">
+                  <span id="lblCamHint">Teclas 1–6: cambiar plano · Espacio: Play/Pausa · Arrastra el visor para cámara libre</span>
+                  <span id="recIndicator" hidden style="color:#fca5a5;"><span class="bd-rec-dot"></span>Grabando Reel con audio...</span>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import {
+      JERSEY_MAP,
+      HAT_PRESETS,
+      DEFAULT_AVATAR_CONFIG,
+    } from './chavalito-engine.js';
+    import { PalMaestroSDK, normalizeUsername } from './palmaestro-sdk.js';
+    import {
+      parseMidiArrayBuffer,
+      buildChristmasDemoSong,
+      GoofyMidiSynth,
+    } from './midi-band-core.js';
+
+    const $ = (id) => document.getElementById(id);
+    const sdk = new PalMaestroSDK();
+    sdk.init();
+
+    // ==================== CONFIG DE ROLES DE LA BANDA (BIEN SEPARADOS + PASILLO CENTRAL 3.2m ABIERTO A LA BATERIA!) ====================
+    const ROLES = [
+      { id: 'guitar', label: 'Guitarra', pos: [-4.65, 0.16,  0.75], rotY:  0.38, defaultJersey: 'colocolo', defaultHair: 'messy', defaultGlasses: 'shades', defaultColor: '#FFFFFF' },
+      { id: 'vocal',  label: 'Cantante', pos: [-2.35, 0.16,  1.65], rotY:  0.16, defaultJersey: 'uchile', defaultHair: 'long', defaultGlasses: 'none', defaultColor: '#FFFFFF' },
+      { id: 'drums',  label: 'Batería',  pos: [ 0.00, 1.15, -1.15], rotY:  0.00, defaultJersey: 't1', defaultHair: 'tuft', defaultGlasses: 'square', defaultColor: '#FFFFFF' },
+      { id: 'chorus', label: 'Coro',     pos: [ 2.35, 0.16,  1.65], rotY: -0.16, defaultJersey: 'kru', defaultHair: 'pigtails', defaultGlasses: 'rect', defaultColor: '#FFFFFF' },
+      { id: 'keys',   label: 'Teclado',  pos: [ 4.65, 0.16,  0.65], rotY: -0.46, defaultJersey: 'lakers', defaultHair: 'bob', defaultGlasses: 'round', defaultColor: '#FFFDF8' },
+    ];
+
+    // ==================== RENDERER + PIPELINE PS1/PS2 (@mosyenboy) ====================
+    const vp = $('bandViewport');
+    const renderer = new THREE.WebGLRenderer({ antialias: false, stencil: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    vp.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#130D14');
+    scene.fog = new THREE.Fog('#130D14', 11, 24);
+
+    const camera = new THREE.PerspectiveCamera(36, 9 / 16, 0.1, 60);
+    camera.position.set(0.0, 3.15, 17.6);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 1.55, 0.15);
+
+    // Offscreen low-res render target para el efecto PS1/PS2 Pixel Jitter exacto de @mosyenboy!
+    let psRenderTarget = new THREE.WebGLRenderTarget(160, 284, {
+      minFilter: THREE.NearestFilter,
+      magFilter: THREE.NearestFilter,
+      depthBuffer: true,
+      stencilBuffer: true,
+    });
+    const postScene = new THREE.Scene();
+    const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const postMat = new THREE.MeshBasicMaterial({ map: psRenderTarget.texture });
+    const postQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat);
+    postScene.add(postQuad);
+
+    function resizeRenderer() {
+      const w = Math.max(240, vp.clientWidth);
+      const h = Math.max(240, vp.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resizeRenderer);
+    resizeRenderer();
+
+    // ==================== TEXTURAS PIXEL ART PS1/PS2 (NEAREST FILTER) ====================
+    function makePixelTex(w, h, drawFn) {
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    const woodTex = makePixelTex(64, 64, (c, w, h) => {
+      c.fillStyle = '#4B2B1B'; c.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 8) {
+        c.fillStyle = y % 16 === 0 ? '#5C3521' : '#3E2215';
+        c.fillRect(0, y, w, 7);
+        c.fillStyle = '#24130B';
+        c.fillRect(0, y + 7, w, 1);
+        for (let x = 0; x < w; x += 4) {
+          if ((x * 7 + y * 13) % 11 === 0) {
+            c.fillStyle = '#6D422A'; c.fillRect(x, y + 2, 3, 2);
+          }
+        }
+      }
+    });
+    woodTex.repeat.set(6, 4);
+
+    const brickTex = makePixelTex(64, 64, (c, w, h) => {
+      c.fillStyle = '#2B1B1D'; c.fillRect(0, 0, w, h);
+      const cols = ['#6D2A24', '#5A221E', '#7B3429', '#4E1D1A'];
+      for (let row = 0; row < 8; row++) {
+        const y = row * 8;
+        const off = (row % 2) * 8;
+        for (let col = -1; col < 5; col++) {
+          const x = col * 16 + off;
+          c.fillStyle = cols[(row * 3 + col + 8) % cols.length];
+          c.fillRect(x + 1, y + 1, 14, 6);
+        }
+      }
+    });
+    brickTex.repeat.set(5, 3);
+
+    const neonTex = makePixelTex(256, 64, (c, w, h) => {
+      c.fillStyle = '#140E1A'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#E0B434'; c.lineWidth = 4;
+      c.strokeRect(4, 4, w - 8, h - 8);
+      c.strokeStyle = '#1D7286'; c.lineWidth = 2;
+      c.strokeRect(9, 9, w - 18, h - 18);
+      c.fillStyle = '#FFD000';
+      c.font = '900 22px ui-monospace, Consolas, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('BANDA CHAVALITOS', w / 2, h / 2 - 5);
+      c.fillStyle = '#86EFAC';
+      c.font = '900 10px ui-monospace, Consolas, monospace';
+      c.fillText('★ SHOW EN VIVO · CHILE ★', w / 2, h / 2 + 16);
+    });
+
+    // Parche del bombo con el LOGO OFICIAL DE PA'L MAESTRO (círculo Verde Mat + Manito Blanca!)
+    const kickHeadTex = makePixelTex(256, 256, (c, w, h) => {
+      // Fondo cuero crema papel algodón
+      c.fillStyle = '#F7F4EC'; c.fillRect(0, 0, w, h);
+
+      // Aro exterior oscuro + bisel metálico
+      c.strokeStyle = '#141820'; c.lineWidth = 14;
+      c.beginPath(); c.arc(128, 128, 118, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = '#CBD5E1'; c.lineWidth = 6;
+      c.beginPath(); c.arc(128, 128, 108, 0, Math.PI * 2); c.stroke();
+
+      // Insignia circular oficial Verde Mat (#165747)
+      c.fillStyle = '#165747';
+      c.beginPath(); c.arc(128, 112, 74, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#11141A'; c.lineWidth = 5;
+      c.beginPath(); c.arc(128, 112, 74, 0, Math.PI * 2); c.stroke();
+
+      // Manito blanca oficial de Pa'l Maestro (trazo fiel del SVG v9.4!)
+      const rr = (x, y, rw, rh, r) => {
+        c.beginPath();
+        c.moveTo(x + r, y); c.lineTo(x + rw - r, y);
+        c.quadraticCurveTo(x + rw, y, x + rw, y + r);
+        c.lineTo(x + rw, y + rh - r);
+        c.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
+        c.lineTo(x + r, y + rh);
+        c.quadraticCurveTo(x, y + rh, x, y + rh - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+        c.fill();
+      };
+      c.save();
+      c.beginPath(); c.arc(128, 112, 71, 0, Math.PI * 2); c.clip();
+      c.translate(128, 116);
+      c.rotate(-19 * Math.PI / 180);
+      c.scale(1.38, 1.38);
+      c.translate(-48, -56);
+      c.fillStyle = '#FFFFFF';
+      rr(23.5, 29, 9.5, 31, 4.75);
+      rr(35.2, 19, 10.0, 41, 5.0);
+      rr(47.3, 16, 10.0, 44, 5.0);
+      rr(59.4, 22, 9.5, 38, 4.75);
+      c.beginPath();
+      c.moveTo(23.5, 52); c.quadraticCurveTo(23.5, 48, 46.2, 48);
+      c.quadraticCurveTo(68.9, 48, 68.9, 52); c.lineTo(68.9, 71);
+      c.quadraticCurveTo(68.9, 87, 53, 87); c.lineTo(39.5, 87);
+      c.quadraticCurveTo(23.5, 87, 23.5, 71); c.closePath(); c.fill();
+      rr(32.5, 80, 27.5, 34, 4);
+      c.save();
+      c.translate(64.5, 73); c.rotate(42 * Math.PI / 180); c.translate(-64.5, -73);
+      rr(59, 42, 11, 36, 5.5);
+      c.restore();
+      c.restore();
+
+      // Cinta inferior con tipografía PA'L MAESTRO bien legible
+      c.fillStyle = '#141820';
+      c.fillRect(42, 188, 172, 28);
+      c.fillStyle = '#F7F4EC';
+      c.font = '900 18px system-ui, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('PA´L maestro.', 128, 203);
+    });
+
+    // ==================== ESCENARIO "BAR PA´L MAESTRO" 3D ====================
+    const barGroup = new THREE.Group();
+    scene.add(barGroup);
+
+    // Iluminación cálida de bar + focos
+    const ambLight = new THREE.AmbientLight('#FFE6CC', 0.95);
+    scene.add(ambLight);
+    const keyLight = new THREE.DirectionalLight('#FFF3D6', 1.15);
+    keyLight.position.set(2.5, 6.5, 5.5);
+    scene.add(keyLight);
+    const rimLight = new THREE.PointLight('#38BDF8', 1.6, 16);
+    rimLight.position.set(-4.5, 3.8, -1.5);
+    scene.add(rimLight);
+    const warmLight = new THREE.PointLight('#FF7A2F', 2.0, 16);
+    warmLight.position.set(4.2, 3.5, 2.0);
+    scene.add(warmLight);
+
+    // Tarima de madera amplia (14.4m x 6.0m) para que los 5 músicos respiren sin amontonarse!
+    const stageFloor = new THREE.Mesh(
+      new THREE.BoxGeometry(14.4, 0.32, 6.0),
+      new THREE.MeshLambertMaterial({ map: woodTex })
+    );
+    stageFloor.position.set(0, 0, 0.25);
+    barGroup.add(stageFloor);
+
+    // Borde dorado frontal de la tarima
+    const stageTrim = new THREE.Mesh(
+      new THREE.BoxGeometry(14.48, 0.09, 0.09),
+      new THREE.MeshBasicMaterial({ color: '#FFD000' })
+    );
+    stageTrim.position.set(0, 0.14, 3.25);
+    barGroup.add(stageTrim);
+
+    // Tarima trasera elevada central para la batería (y=1.15 en la superficie: 100% despejada y sobre los demás!)
+    const drumRiser = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 0.99, 2.2),
+      new THREE.MeshLambertMaterial({ map: woodTex })
+    );
+    drumRiser.position.set(0.0, 0.655, -1.10);
+    barGroup.add(drumRiser);
+
+    const riserTrim = new THREE.Mesh(
+      new THREE.BoxGeometry(3.26, 0.08, 0.08),
+      new THREE.MeshBasicMaterial({ color: '#FFD000' })
+    );
+    riserTrim.position.set(0.0, 1.13, 0.02);
+    barGroup.add(riserTrim);
+
+    // Piso general del bar
+    const barFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(36, 26),
+      new THREE.MeshLambertMaterial({ color: '#211510' })
+    );
+    barFloor.rotation.x = -Math.PI / 2;
+    barFloor.position.y = -0.16;
+    barGroup.add(barFloor);
+
+    // Pared de ladrillos trasera + zócalo madera
+    const backWall = new THREE.Mesh(
+      new THREE.PlaneGeometry(26, 9.5),
+      new THREE.MeshLambertMaterial({ map: brickTex })
+    );
+    backWall.position.set(0, 4.2, -2.75);
+    barGroup.add(backWall);
+
+    const wainscot = new THREE.Mesh(
+      new THREE.BoxGeometry(26, 1.45, 0.12),
+      new THREE.MeshLambertMaterial({ map: woodTex })
+    );
+    wainscot.position.set(0, 0.65, -2.68);
+    barGroup.add(wainscot);
+
+    // Letrero Neón "BAR PA´L MAESTRO" (bien alto arriba del baterista!)
+    const neonSign = new THREE.Mesh(
+      new THREE.BoxGeometry(4.8, 1.15, 0.14),
+      new THREE.MeshBasicMaterial({ map: neonTex })
+    );
+    neonSign.position.set(0, 4.75, -2.60);
+    barGroup.add(neonSign);
+
+    // Amplificadores de guitarra retro (izquierda y derecha)
+    function makeAmp(x, z, rotY) {
+      const g = new THREE.Group();
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.22, 0.58), new THREE.MeshLambertMaterial({ color: '#1E2433' }));
+      box.position.y = 0.61;
+      const grill = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.84), new THREE.MeshBasicMaterial({ color: '#334155' }));
+      grill.position.set(0, 0.52, 0.295);
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.16), new THREE.MeshBasicMaterial({ color: '#FFD000' }));
+      panel.position.set(0, 1.06, 0.295);
+      g.add(box, grill, panel);
+      g.position.set(x, 0.16, z);
+      g.rotation.y = rotY;
+      barGroup.add(g);
+    }
+    makeAmp(-5.65, -1.35, 0.35);
+    makeAmp( 5.65, -1.35, -0.35);
+
+    // Mesitas de bar al frente
+    function makeBarTable(x, z) {
+      const g = new THREE.Group();
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.08, 12), new THREE.MeshLambertMaterial({ map: woodTex }));
+      top.position.y = 0.72;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.14, 0.72, 10), new THREE.MeshLambertMaterial({ color: '#1F2536' }));
+      leg.position.y = 0.36;
+      g.add(top, leg);
+      g.position.set(x, -0.16, z);
+      barGroup.add(g);
+    }
+    makeBarTable(-5.2, 4.4);
+    makeBarTable( 5.2, 4.3);
+
+    // Focos volumétricos de escenario (haces de luz épicos alineados a los músicos!)
+    const spotBeams = [];
+    const beamConfigs = [
+      { x: -4.65, z:  0.75, col: '#FF5A1F' },
+      { x: -2.35, z:  1.65, col: '#FFD000' },
+      { x:  0.00, z: -1.15, col: '#C92325' },
+      { x:  4.65, z:  0.65, col: '#38BDF8' },
+    ];
+    beamConfigs.forEach((bc) => {
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(1.65, 6.2, 18, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: bc.col,
+          transparent: true,
+          opacity: 0.10,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      cone.position.set(bc.x, 3.15, bc.z);
+      barGroup.add(cone);
+      spotBeams.push(cone);
+    });
+
+    // Decoración Navideña (guirnalda de luces + nieve cayendo + pino)
+    const xmasGroup = new THREE.Group();
+    barGroup.add(xmasGroup);
+
+    const bulbMeshes = [];
+    const bulbCols = ['#EF4444', '#FFD000', '#22C55E', '#38BDF8'];
+    for (let i = 0; i <= 20; i++) {
+      const u = i / 20;
+      const bx = -7.2 + u * 14.4;
+      const by = 5.65 - Math.sin(u * Math.PI) * 0.55;
+      const bMat = new THREE.MeshBasicMaterial({ color: bulbCols[i % bulbCols.length] });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 8, 6), bMat);
+      bulb.position.set(bx, by, -2.48);
+      bulb.userData.baseCol = bulbCols[i % bulbCols.length];
+      xmasGroup.add(bulb);
+      bulbMeshes.push(bulb);
+    }
+
+    // Arbolito navideño pixel-retro en la esquina izquierda
+    {
+      const tree = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.20, 0.60, 8), new THREE.MeshLambertMaterial({ color: '#5C3521' }));
+      trunk.position.y = 0.30;
+      const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.25, 8), new THREE.MeshLambertMaterial({ color: '#15803D' }));
+      c1.position.y = 1.05;
+      const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.66, 1.05, 8), new THREE.MeshLambertMaterial({ color: '#16A34A' }));
+      c2.position.y = 1.72;
+      const c3 = new THREE.Mesh(new THREE.ConeGeometry(0.44, 0.80, 8), new THREE.MeshLambertMaterial({ color: '#22C55E' }));
+      c3.position.y = 2.30;
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.19), new THREE.MeshBasicMaterial({ color: '#FFD000' }));
+      star.position.y = 2.78;
+      tree.add(trunk, c1, c2, c3, star);
+      tree.position.set(-6.15, 0.16, -1.75);
+      xmasGroup.add(tree);
+    }
+
+    // Copos de nieve animados suaves
+    const snowFlakes = [];
+    const snowGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
+    const snowMat = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+    for (let i = 0; i < 70; i++) {
+      const f = new THREE.Mesh(snowGeo, snowMat);
+      f.position.set((Math.random() - 0.5) * 16, Math.random() * 6.5, (Math.random() - 0.5) * 7);
+      f.userData = { vy: 0.45 + Math.random() * 0.55, ph: Math.random() * 6.28 };
+      xmasGroup.add(f);
+      snowFlakes.push(f);
+    }
+
+    // ==================== INSTRUMENTOS 3D ANIMABLES POR NOTA MIDI ====================
+    // 1) TECLADO / PIANO REAL DE 25 TECLAS (ORIENTACION CORRECTA PARA EL TECLADISTA!)
+    // El tecladista mira hacia +Z: frente de las teclas blancas hacia el músico (-Z), teclas negras y carcasa roja hacia el público (+Z)!
+    // Además: C4 (graves) queda a la IZQUIERDA del músico (+X) y C6 (agudos) a la DERECHA (-X)!
+    const keysRig = { group: new THREE.Group(), keyMeshes: new Map(), keyPositions: new Map() };
+    {
+      const standMat = new THREE.MeshLambertMaterial({ color: '#1F2536' });
+      const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.05, 0.08), standMat);
+      leg1.position.set(-0.55, 0.36, 0); leg1.rotation.z = -0.35;
+      const leg2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.05, 0.08), standMat);
+      leg2.position.set( 0.55, 0.36, 0); leg2.rotation.z =  0.35;
+      // Borde rojo + teclado ligeramente inclinado para que las teclas blancas/negras luzcan desde el público!
+      const deckPivot = new THREE.Group();
+      deckPivot.position.set(0, 0.78, 0);
+      deckPivot.rotation.x = 0.24; // inclinación de atril hacia cámara para ver TODAS las teclas!
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.13, 0.58), new THREE.MeshLambertMaterial({ color: '#1E293B' }));
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.07, 0.06), new THREE.MeshBasicMaterial({ color: '#C92325' }));
+      trim.position.set(0, 0.08, 0.27);
+      deckPivot.add(deck, trim);
+      keysRig.group.add(leg1, leg2, deckPivot);
+
+      const isBlack = (m) => [1, 3, 6, 8, 10].includes(m % 12);
+      let whiteIdx = 0;
+      const whiteW = 0.106;
+      const totalWhiteW = 15 * whiteW;
+      // Desde el punto de vista del músico mirando +Z: su IZQUIERDA es +X (graves C4), su DERECHA es -X (agudos C6)!
+      const startX = totalWhiteW / 2 - whiteW / 2;
+
+      for (let midi = 60; midi <= 84; midi++) {
+        if (!isBlack(midi)) {
+          const x = startX - whiteIdx * whiteW;
+          const mat = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+          const km = new THREE.Mesh(new THREE.BoxGeometry(whiteW - 0.012, 0.055, 0.34), mat);
+          km.position.set(x, 0.095, -0.07); // punta blanca hacia el músico (-Z)!
+          km.userData = { restY: 0.095, baseCol: '#FFFFFF', isBlack: false, active: 0 };
+          deckPivot.add(km);
+          keysRig.keyMeshes.set(midi, km);
+          keysRig.keyPositions.set(midi, x);
+          whiteIdx++;
+        } else {
+          const x = startX - (whiteIdx - 0.5) * whiteW;
+          const mat = new THREE.MeshBasicMaterial({ color: '#111827' });
+          const km = new THREE.Mesh(new THREE.BoxGeometry(whiteW * 0.62, 0.068, 0.22), mat);
+          km.position.set(x, 0.138, 0.01); // teclas negras hacia el fondo del teclado (+Z)!
+          km.userData = { restY: 0.138, baseCol: '#111827', isBlack: true, active: 0 };
+          deckPivot.add(km);
+          keysRig.keyMeshes.set(midi, km);
+          keysRig.keyPositions.set(midi, x);
+        }
+      }
+      // Montado justo frente al tecladista (en sus mismas coordenadas locales +z = 0.64!)
+      keysRig.group.position.set(0, 0, 0.64);
+    }
+
+    // 2) BATERÍA 3D COMPLETA (BOMBO + CAJA + 2 TOMS + HI-HAT + CRASH)
+    const drumRig = { group: new THREE.Group(), kick: null, snare: null, tomL: null, tomR: null, hihat: null, crash: null };
+    {
+      const g = drumRig.group;
+      const shellMat = new THREE.MeshLambertMaterial({ color: '#C92325' });
+      const chromeMat = new THREE.MeshLambertMaterial({ color: '#CBD5E1' });
+      const headMat = new THREE.MeshBasicMaterial({ color: '#FFF8EE' });
+      const brassMat = new THREE.MeshLambertMaterial({ color: '#FACC15' });
+
+      // Bombo central
+      const kickG = new THREE.Group();
+      const kickShell = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.46, 20), shellMat);
+      kickShell.rotation.x = Math.PI / 2;
+      const kickFront = new THREE.Mesh(new THREE.CircleGeometry(0.44, 20), new THREE.MeshBasicMaterial({ map: kickHeadTex }));
+      kickFront.position.z = 0.235;
+      kickG.add(kickShell, kickFront);
+      kickG.position.set(0, 0.46, 0.52);
+      g.add(kickG);
+      drumRig.kick = kickG;
+
+      // Caja (Snare) a la izquierda
+      const snareG = new THREE.Group();
+      const snareBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.16, 16), chromeMat);
+      const snareHead = new THREE.Mesh(new THREE.CircleGeometry(0.23, 16), headMat);
+      snareHead.rotation.x = -Math.PI / 2; snareHead.position.y = 0.085;
+      const snareLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 8), chromeMat);
+      snareLeg.position.y = -0.32;
+      snareG.add(snareBody, snareHead, snareLeg);
+      snareG.position.set(-0.56, 0.68, 0.34);
+      g.add(snareG);
+      drumRig.snare = snareG;
+
+      // 2 Toms arriba del bombo
+      const makeTom = (x, r) => {
+        const tg = new THREE.Group();
+        const tb = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.22, 16), shellMat);
+        const th = new THREE.Mesh(new THREE.CircleGeometry(r - 0.01, 16), headMat);
+        th.rotation.x = -Math.PI / 2; th.position.y = 0.115;
+        tg.add(tb, th);
+        tg.position.set(x, 0.96, 0.42);
+        tg.rotation.x = 0.22;
+        g.add(tg);
+        return tg;
+      };
+      drumRig.tomL = makeTom(-0.26, 0.18);
+      drumRig.tomR = makeTom( 0.26, 0.21);
+
+      // Hi-Hat izquierda
+      const hhStand = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.05, 8), chromeMat);
+      hhStand.position.set(-0.88, 0.52, 0.22);
+      g.add(hhStand);
+      const hhTop = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.03, 18), brassMat);
+      hhTop.position.set(-0.88, 1.04, 0.22);
+      g.add(hhTop);
+      drumRig.hihat = hhTop;
+
+      // Crash Cymbal derecha
+      const crStand = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.30, 8), chromeMat);
+      crStand.position.set(0.84, 0.65, 0.26);
+      g.add(crStand);
+      const crash = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.025, 20), brassMat);
+      crash.position.set(0.84, 1.30, 0.26);
+      crash.rotation.x = 0.16;
+      g.add(crash);
+      drumRig.crash = crash;
+
+      // Batería montada justo en el grupo raíz del baterista (así aparece/desaparece junto a él!)
+      g.position.set(0, 0, 0.16);
+      g.scale.setScalar(1.14);
+    }
+
+    // ==================== CARGA DE ASSETS SCULTA COMPARTIDOS ====================
+    const gltfLoader = new GLTFLoader();
+    const sharedAssets = {
+      handRelaxed: null,
+      handGrip: null,
+      handOpen: null,
+      guitar: null,
+      mic: null,
+      drumstick: null,
+      hats: {},
+      hairs: {},
+    };
+
+    function loadGlb(path) {
+      return new Promise((res) => {
+        gltfLoader.load(path, (g) => res(g.scene), undefined, () => res(null));
+      });
+    }
+
+    // ==================== CLASE CHAVALIT@ MUSICO ====================
+    const sharedLightDir = { value: new THREE.Vector3(0.45, 0.78, 0.85).normalize() };
+    function makeToonMat(hex) {
+      return new THREE.ShaderMaterial({
+        uniforms: { uColor: { value: new THREE.Color(hex) }, uLightDir: sharedLightDir },
+        vertexShader: `varying vec3 vN; void main(){ vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `uniform vec3 uColor; uniform vec3 uLightDir; varying vec3 vN; void main(){ float d = dot(normalize(vN), uLightDir); gl_FragColor = vec4(uColor * (d > -0.2 ? 1.0 : 0.88), 1.0); }`,
+      });
+    }
+
+    function addOutline(mesh, thick = 0.032) {
+      const m = new THREE.MeshBasicMaterial({ color: '#111827', side: THREE.BackSide });
+      const out = new THREE.Mesh(mesh.geometry, m);
+      out.scale.setScalar(1.0 + thick * 1.45);
+      mesh.add(out);
+    }
+
+    function makeSquircle(rx, ry, rz, power = 3.2) {
+      const geo = new THREE.SphereGeometry(1, 26, 20);
+      const pos = geo.attributes.position;
+      const v = new THREE.Vector3();
+      const sp = (x, p) => Math.sign(x) * Math.pow(Math.abs(x), p);
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        const e = 2.0 / power;
+        pos.setXYZ(i, sp(v.x, e) * rx, sp(v.y, e) * ry, sp(v.z, e) * rz);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const members = {};
+
+    class BandMember {
+      constructor(roleCfg) {
+        this.role = roleCfg.id;
+        this.cfg = roleCfg;
+        this.avatarCfg = {
+          ...DEFAULT_AVATAR_CONFIG,
+          jersey: roleCfg.defaultJersey,
+          hairStyle: roleCfg.defaultHair,
+          glassesStyle: roleCfg.defaultGlasses,
+          hatStyle: 'santa',
+          hatColor: '#C92325',
+          hatSecColor: '#FFFFFF',
+          hatAccColor: '#FFFFFF',
+          skin: roleCfg.defaultColor,
+        };
+
+        this.root = new THREE.Group();
+        this.root.position.set(...roleCfg.pos);
+        this.root.rotation.y = roleCfg.rotY;
+        scene.add(this.root);
+
+        this.bodyPivot = new THREE.Group();
+        this.root.add(this.bodyPivot);
+
+        // Cuerpo rectangular con color de equipo
+        const jObj = JERSEY_MAP[this.avatarCfg.jersey] || { bg: '#FFFFFF' };
+        this.bodyMat = makeToonMat(jObj.bg || '#FFFFFF');
+        this.bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.84, 20), this.bodyMat);
+        this.bodyMesh.scale.set(1.0, 1.0, 0.65);
+        this.bodyMesh.position.y = 0.44;
+        addOutline(this.bodyMesh, 0.045);
+        this.bodyPivot.add(this.bodyMesh);
+
+        // Franja acento del equipo en el pecho
+        this.stripeMat = new THREE.MeshBasicMaterial({ color: jObj.sec || '#FFD000' });
+        this.stripeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.34, 0.18, 20), this.stripeMat);
+        this.stripeMesh.scale.set(1.0, 1.0, 0.66);
+        this.stripeMesh.position.y = 0.48;
+        this.bodyPivot.add(this.stripeMesh);
+
+        // Cabeza
+        this.headPivot = new THREE.Group();
+        this.headPivot.position.set(0, 0.84, 0);
+        this.bodyPivot.add(this.headPivot);
+
+        this.skinMat = makeToonMat(this.avatarCfg.skin);
+        this.headMesh = new THREE.Mesh(makeSquircle(0.74, 0.58, 0.50, 3.2), this.skinMat);
+        this.headMesh.position.y = 0.52;
+        addOutline(this.headMesh, 0.038);
+        this.headPivot.add(this.headMesh);
+
+        this.hatAnchor = new THREE.Group();
+        this.hatAnchor.position.y = 0.52;
+        this.hatAnchor.scale.setScalar(0.90);
+        this.headPivot.add(this.hatAnchor);
+
+        this.hairAnchor = new THREE.Group();
+        this.hairAnchor.position.y = 0.52;
+        this.hairAnchor.scale.setScalar(0.90);
+        this.headPivot.add(this.hairAnchor);
+
+        // Cara Canvas (ojos dibujados grandes + boca que canta en vivo!)
+        this.faceCv = document.createElement('canvas');
+        this.faceCv.width = 256; this.faceCv.height = 200;
+        this.fctx = this.faceCv.getContext('2d');
+        this.faceTex = new THREE.CanvasTexture(this.faceCv);
+        this.faceTex.colorSpace = THREE.SRGBColorSpace;
+        const facePlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.20, 0.94),
+          new THREE.MeshBasicMaterial({ map: this.faceTex, transparent: true, depthWrite: false })
+        );
+        facePlane.position.set(0, 0.50, 0.515);
+        facePlane.renderOrder = 15;
+        this.headPivot.add(facePlane);
+
+        // Manos
+        this.handL = new THREE.Group();
+        this.handR = new THREE.Group();
+        const mkPalm = () => {
+          const m = new THREE.Mesh(makeSquircle(0.14, 0.13, 0.10, 2.8), this.skinMat);
+          addOutline(m, 0.08);
+          return m;
+        };
+        this.handL.add(mkPalm());
+        this.handR.add(mkPalm());
+        this.handL.position.set(-0.56, 0.50, 0.25);
+        this.handR.position.set( 0.56, 0.50, 0.25);
+        this.bodyPivot.add(this.handL, this.handR);
+
+        // Slots de instrumento
+        this.guitarMount = new THREE.Group();
+        this.guitarMount.position.set(0.02, 0.46, 0.34);
+        this.guitarMount.rotation.set(0.05, 0.08, 0.24);
+        this.bodyPivot.add(this.guitarMount);
+
+        this.micMount = new THREE.Group();
+        this.micMount.position.set(0, 0, 0.56);
+        this.root.add(this.micMount);
+
+        this.stickL = new THREE.Group();
+        this.stickR = new THREE.Group();
+        this.stickL.position.set(0, 0.02, 0.08);
+        this.stickR.position.set(0, 0.02, 0.08);
+        this.handL.add(this.stickL);
+        this.handR.add(this.stickR);
+
+        // Cascabel navideño dorado para el Coro
+        if (this.role === 'chorus') {
+          const bell = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), new THREE.MeshLambertMaterial({ color: '#FFD000' }));
+          bell.position.set(0, 0.06, 0.12);
+          addOutline(bell, 0.08);
+          this.handR.add(bell);
+        }
+
+        // Estado de animación en tiempo real
+        this.activity = 0; // 0..1 energía musical actual
+        this.hasEntered = false;
+        this.enterScale = 1.0;
+        this.activeNotes = new Map(); // midi -> endTime
+        this.lastNoteMidi = 64;
+        this.lastHitTime = -99;
+        this.drumPulse = { kick: 0, snare: 0, tomL: 0, tomR: 0, hihat: 0, crash: 0 };
+        this.usernameLabel = '';
+      }
+
+      attachInstrumentAssets() {
+        const collectMeshes = (obj) => {
+          const list = [];
+          obj.traverse((c) => { if (c.isMesh) list.push(c); });
+          return list;
+        };
+
+        if (this.role === 'guitar' && sharedAssets.guitar) {
+          this.guitarMount.clear();
+          const clone = sharedAssets.guitar.clone(true);
+          clone.scale.setScalar(1.08);
+          collectMeshes(clone).forEach((c) => {
+            const n = (c.name || '').toLowerCase();
+            let col = '#C92325';
+            if (n.includes('golpeador')) col = '#FFF8EE';
+            else if (n.includes('mastil')) col = '#A1622D';
+            c.material = makeToonMat(col);
+            addOutline(c, 0.03);
+          });
+          this.guitarMount.add(clone);
+        }
+        if (this.role === 'vocal' && sharedAssets.mic) {
+          this.micMount.clear();
+          const clone = sharedAssets.mic.clone(true);
+          clone.scale.setScalar(1.0);
+          collectMeshes(clone).forEach((c) => {
+            const n = (c.name || '').toLowerCase();
+            let col = '#CBD5E1';
+            if (n.includes('base')) col = '#1F2536';
+            c.material = makeToonMat(col);
+            addOutline(c, 0.04);
+          });
+          this.micMount.add(clone);
+        }
+        if (this.role === 'drums' && sharedAssets.drumstick) {
+          const mkStick = (parent) => {
+            parent.clear();
+            const cl = sharedAssets.drumstick.clone(true);
+            cl.scale.setScalar(1.1);
+            collectMeshes(cl).forEach((c) => {
+              c.material = makeToonMat('#E6B98A');
+              addOutline(c, 0.06);
+            });
+            parent.add(cl);
+          };
+          mkStick(this.stickL);
+          mkStick(this.stickR);
+        }
+        this.refreshHatAndHair();
+      }
+
+      async refreshHatAndHair() {
+        const collectMeshes = (obj) => {
+          const list = [];
+          obj.traverse((c) => { if (c.isMesh) list.push(c); });
+          return list;
+        };
+
+        // Gorro
+        this.hatAnchor.clear();
+        const wantSanta = $('chkSantaAll').checked;
+        const hatKey = wantSanta ? 'santa' : (this.avatarCfg.hatStyle || 'none');
+        if (hatKey !== 'none') {
+          const fileKey = hatKey === 'cap_back' ? 'cap' : hatKey;
+          if (!sharedAssets.hats[fileKey]) {
+            sharedAssets.hats[fileKey] = await loadGlb(`./assets/hat_${fileKey}.glb`);
+          }
+          const src = sharedAssets.hats[fileKey];
+          if (src) {
+            const cl = src.clone(true);
+            const pr = HAT_PRESETS[hatKey] || { base: '#C92325', sec: '#FFFFFF', acc: '#FFFFFF' };
+            collectMeshes(cl).forEach((c) => {
+              const n = (c.name || '').toLowerCase();
+              let col = wantSanta ? pr.base : (this.avatarCfg.hatColor || pr.base);
+              if (n.includes('borde') || n.includes('visera') || n.includes('doblez') || n.includes('cinta')) col = wantSanta ? '#FFFFFF' : (this.avatarCfg.hatSecColor || pr.sec);
+              else if (n.includes('pompon') || n.includes('parche') || n.includes('placa')) col = wantSanta ? '#FFFFFF' : pr.acc;
+              c.material = makeToonMat(col);
+              addOutline(c, 0.032);
+            });
+            if (hatKey === 'cap_back') cl.rotation.y = Math.PI;
+            this.hatAnchor.add(cl);
+          }
+        }
+
+        // Pelo
+        this.hairAnchor.clear();
+        const hairKey = this.avatarCfg.hairStyle || 'none';
+        if (hairKey !== 'none' && hairKey !== 'curtains' && hairKey !== 'custom') {
+          if (!sharedAssets.hairs[hairKey]) {
+            sharedAssets.hairs[hairKey] = await loadGlb(`./assets/hair_${hairKey}.glb`);
+          }
+          const src = sharedAssets.hairs[hairKey];
+          if (src) {
+            const cl = src.clone(true);
+            collectMeshes(cl).forEach((c) => {
+              c.material = makeToonMat(this.avatarCfg.hairColor || '#2B211E');
+              addOutline(c, 0.032);
+            });
+            if (hatKey !== 'none') {
+              cl.scale.set(0.95, 0.72, 0.94);
+              cl.position.y = -0.06;
+            }
+            this.hairAnchor.add(cl);
+          }
+        }
+      }
+
+      applyProfile(profile) {
+        if (!profile || !profile.avatar_json) return;
+        this.avatarCfg = { ...DEFAULT_AVATAR_CONFIG, ...profile.avatar_json };
+        this.usernameLabel = profile.username || '';
+        const jObj = JERSEY_MAP[this.avatarCfg.jersey] || { bg: this.avatarCfg.body || '#FFFFFF', sec: '#FFD000' };
+        this.bodyMat.uniforms.uColor.value.set(jObj.bg || this.avatarCfg.body || '#FFFFFF');
+        this.stripeMat.color.set(jObj.sec || '#FFD000');
+        this.skinMat.uniforms.uColor.value.set(this.avatarCfg.skin || '#FFFFFF');
+        this.refreshHatAndHair();
+      }
+
+      triggerNote(midi, dur, vel, nowT) {
+        this.hasEntered = true;
+        this.lastNoteMidi = midi;
+        this.lastHitTime = nowT;
+        this.activity = Math.min(1, Math.max(this.activity, 0.55 + vel * 0.45));
+        this.activeNotes.set(midi, nowT + Math.max(0.12, dur));
+
+        if (this.role === 'drums') {
+          if (midi === 35 || midi === 36) this.drumPulse.kick = 1.0;
+          else if (midi === 38 || midi === 40) this.drumPulse.snare = 1.0;
+          else if (midi === 47 || midi === 48 || midi === 50) this.drumPulse.tomL = 1.0;
+          else if (midi === 41 || midi === 43 || midi === 45) this.drumPulse.tomR = 1.0;
+          else if (midi === 42 || midi === 44 || midi === 46) this.drumPulse.hihat = 1.0;
+          else this.drumPulse.crash = 1.0;
+        }
+      }
+
+      _drawFace(t, singingAmt) {
+        const c = this.fctx;
+        c.clearRect(0, 0, 256, 200);
+        const ink = this.avatarCfg.ink || '#111827';
+        c.strokeStyle = ink; c.fillStyle = ink;
+        c.lineCap = 'round'; c.lineJoin = 'round';
+
+        // Mejillas rosadas festivas al tocar
+        if (this.activity > 0.25) {
+          c.fillStyle = 'rgba(255, 115, 145, 0.46)';
+          c.beginPath(); c.ellipse(48, 118, 18, 9, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(208, 118, 18, 9, 0, 0, Math.PI * 2); c.fill();
+        }
+
+        const blink = (t + this.cfg.pos[0]) % 4.1 > 3.96;
+        c.fillStyle = ink; c.strokeStyle = ink;
+        const drawE = (ex, side) => {
+          if (blink) {
+            c.lineWidth = 6; c.beginPath(); c.moveTo(ex - 14, 84); c.lineTo(ex + 14, 84); c.stroke();
+            return;
+          }
+          if (this.activity > 0.72 && (this.role === 'vocal' || this.role === 'chorus')) {
+            c.lineWidth = 7; c.beginPath(); c.arc(ex, 92, 15, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+          } else {
+            // Ojos irregulares grandes tipo boceto
+            c.beginPath();
+            c.ellipse(ex, 82 + (side === 0 ? -2 : 2), side === 0 ? 9 : 11, side === 0 ? 19 : 22, side === 0 ? 0.08 : -0.06, 0, Math.PI * 2);
+            c.fill();
+          }
+        };
+        drawE(72, 0);
+        drawE(184, 1);
+
+        // Lentes simples si tiene
+        if (this.avatarCfg.glassesStyle && this.avatarCfg.glassesStyle !== 'none') {
+          c.strokeStyle = this.avatarCfg.glassesCol || '#111827';
+          c.lineWidth = 6;
+          c.strokeRect(36, 52, 74, 60);
+          c.strokeRect(146, 52, 74, 60);
+          c.beginPath(); c.moveTo(110, 78); c.lineTo(146, 78); c.stroke();
+        }
+
+        // Boca sincronizada con la música / canto!
+        c.strokeStyle = ink; c.lineWidth = 6.5;
+        if (singingAmt > 0.18) {
+          const h = 10 + singingAmt * 22;
+          c.fillStyle = '#EF3B39';
+          c.beginPath(); c.ellipse(128, 138, 14 + singingAmt * 8, h * 0.65, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+          c.beginPath(); c.arc(128, 132, 13, 0.16 * Math.PI, 0.84 * Math.PI); c.stroke();
+        }
+        this.faceTex.needsUpdate = true;
+      }
+
+      update(t, dt, nowSongT, dynamicEnter, stemEnergy = 0) {
+        // Limpiar notas expiradas
+        for (const [m, endT] of this.activeNotes.entries()) {
+          if (nowSongT > endT) this.activeNotes.delete(m);
+        }
+        if (stemEnergy > 0.12) {
+          this.hasEntered = true;
+          this.activity = Math.max(this.activity, Math.min(1, stemEnergy * 1.4));
+        }
+
+        const hasLiveNotes = this.activeNotes.size > 0;
+        if (hasLiveNotes) {
+          this.activity = Math.max(this.activity, 0.72);
+        } else {
+          this.activity = Math.max(0, this.activity - dt * 2.4);
+        }
+
+        // Entrada saltando dinámica + ocultar resto AL INSTANTE cuando enfocas a un integrante!
+        const soloFocus = $('chkSoloFocus').checked;
+        const focusRole = activeCamId === 'vocal_top' ? 'vocal' : activeCamId;
+        const hiddenByFocus = soloFocus && activeCamId !== 'wide' && focusRole !== this.role;
+        if (hiddenByFocus) {
+          this.root.visible = false;
+          this.enterScale = 0.001;
+          return;
+        }
+        const shouldShow = !dynamicEnter || this.hasEntered || !isPlaying;
+        const targetSc = shouldShow ? 1.0 : 0.001;
+        this.enterScale += (targetSc - this.enterScale) * Math.min(1, dt * 16);
+        this.root.scale.setScalar(Math.max(0.001, this.enterScale));
+        this.root.visible = this.enterScale > 0.02;
+
+        const groove = this.activity;
+        const bounce = Math.abs(Math.sin(t * 7.8)) * 0.12 * groove;
+        this.bodyPivot.position.y = bounce;
+        this.bodyPivot.rotation.z = Math.sin(t * 3.9) * 0.09 * groove;
+        this.headPivot.rotation.set(
+          Math.sin(t * 7.8) * 0.14 * groove,
+          Math.sin(t * 2.6) * 0.16 * groove,
+          Math.cos(t * 3.9) * 0.10 * groove
+        );
+
+        // Animación específica por instrumento!
+        if (this.role === 'keys') {
+          const activeList = [...this.activeNotes.keys()].sort((a, b) => a - b);
+          // En coordenadas locales del tecladista (mirando +Z): mano izq = +X (graves C4), mano der = -X (agudos C6)
+          let lx = 0.36;
+          let rx = -0.36;
+          let pressL = 0;
+          let pressR = 0;
+          if (activeList.length) {
+            const clampKey = (n) => {
+              let k = n;
+              while (k < 60) k += 12;
+              while (k > 84) k -= 12;
+              return k;
+            };
+            const lo = clampKey(activeList[0]);
+            const hi = clampKey(activeList[activeList.length - 1]);
+            const posLo = keysRig.keyPositions.get(lo) ?? 0.36;
+            const posHi = keysRig.keyPositions.get(hi) ?? -0.36;
+            if (activeList.length === 1) {
+              if (posLo >= 0) { lx = posLo; rx = -0.38; pressL = 1; }
+              else { rx = posLo; lx = 0.38; pressR = 1; }
+            } else {
+              lx = posLo; rx = posHi; pressL = 1; pressR = 1;
+            }
+          } else if (stemEnergy > 0.14) {
+            lx = 0.36 + Math.sin(t * 9) * 0.24;
+            rx = -0.36 + Math.cos(t * 11) * 0.24;
+            pressL = 0.8; pressR = 0.8;
+          }
+          // Nota: en este rig handL es lado -X (derecha del personaje) y handR es lado +X (izquierda del personaje)!
+          this.handR.position.lerp(new THREE.Vector3(lx, 0.88 - pressL * 0.08, 0.56), 0.42);
+          this.handL.position.lerp(new THREE.Vector3(rx, 0.88 - pressR * 0.08, 0.56), 0.42);
+        } else if (this.role === 'guitar') {
+          // Mano izquierda desliza por el mástil según altura MIDI real (48..84)!
+          const pitchNorm = Math.max(0, Math.min(1, (this.lastNoteMidi - 52) / 28));
+          const neckX = 0.12 + pitchNorm * 0.56;
+          const neckY = 0.50 + pitchNorm * 0.16;
+          const strum = Math.sin((t - this.lastHitTime) * 32) * Math.exp(-Math.max(0, t - this.lastHitTime) * 9) * 0.18;
+          this.handL.position.lerp(new THREE.Vector3(neckX, neckY, 0.42), 0.30);
+          this.handR.position.lerp(new THREE.Vector3(-0.22, 0.44 + strum, 0.48), 0.42);
+          this.guitarMount.rotation.z = 0.24 + Math.sin(t * 5) * 0.08 * groove;
+        } else if (this.role === 'drums') {
+          // Golpes exactos de baquetas + rebote de cada tambor!
+          const dp = this.drumPulse;
+          const hitL = Math.max(dp.snare, dp.tomL);
+          const hitR = Math.max(dp.hihat, dp.crash, dp.tomR);
+          this.handL.position.lerp(new THREE.Vector3(dp.tomL > dp.snare ? -0.26 : -0.52, 0.62 + (1 - hitL) * 0.24, 0.44), 0.45);
+          this.handR.position.lerp(new THREE.Vector3(dp.crash > 0.3 ? 0.76 : (dp.tomR > 0.3 ? 0.26 : -0.66), 0.72 + (1 - hitR) * 0.26, 0.40), 0.45);
+          this.handL.rotation.x = hitL * 0.75 - 0.2;
+          this.handR.rotation.x = hitR * 0.75 - 0.2;
+
+          // Animar las piezas de la batería
+          drumRig.kick.scale.setScalar(1.0 + dp.kick * 0.12);
+          drumRig.snare.position.y = 0.68 - dp.snare * 0.04;
+          drumRig.tomL.position.y = 0.96 - dp.tomL * 0.04;
+          drumRig.tomR.position.y = 0.96 - dp.tomR * 0.04;
+          drumRig.hihat.rotation.z = Math.sin(t * 40) * dp.hihat * 0.14;
+          drumRig.crash.rotation.z = Math.sin(t * 32) * dp.crash * 0.28;
+
+          Object.keys(dp).forEach((k) => { dp[k] = Math.max(0, dp[k] - dt * 5.2); });
+        } else if (this.role === 'vocal') {
+          this.handL.position.lerp(new THREE.Vector3(-0.34, 0.66 + groove * 0.14, 0.46), 0.22);
+          this.handR.position.lerp(new THREE.Vector3( 0.54, 0.62 + groove * 0.38, 0.36), 0.22);
+        } else {
+          // Coro con cascabeles
+          this.handL.position.lerp(new THREE.Vector3(-0.56, 0.56 + bounce * 1.4, 0.28), 0.24);
+          this.handR.position.lerp(new THREE.Vector3( 0.60, 0.66 + Math.sin(t * 14) * 0.14 * groove, 0.38), 0.30);
+        }
+
+        const singAmt = (this.role === 'vocal' || this.role === 'chorus') ? groove : (groove * 0.25);
+        this._drawFace(t, singAmt);
+      }
+    }
+
+    ROLES.forEach((r) => { members[r.id] = new BandMember(r); });
+    // Montar Teclado y Batería dentro del grupo raíz de sus respectivos músicos (alineados 100% y se ocultan juntos en modo Solo!)
+    members.keys.root.add(keysRig.group);
+    members.drums.root.add(drumRig.group);
+
+    // Cargar los GLB compartidos de Sculta
+    Promise.all([
+      loadGlb('./assets/inst_guitar.glb').then((g) => { sharedAssets.guitar = g; }),
+      loadGlb('./assets/inst_mic.glb').then((g) => { sharedAssets.mic = g; }),
+      loadGlb('./assets/inst_drumstick.glb').then((g) => { sharedAssets.drumstick = g; }),
+      loadGlb('./assets/hat_santa.glb').then((g) => { sharedAssets.hats.santa = g; }),
+    ]).then(() => {
+      Object.values(members).forEach((m) => m.attachInstrumentAssets());
+    });
+
+    // ==================== MOTOR DE AUDIO + MIDI + DEMO NAVIDEÑO ====================
+    let audioCtx = null;
+    let mixDest = null;
+    let recStreamDest = null;
+    let synth = null;
+    let currentSong = buildChristmasDemoSong();
+    let trackMap = { keys: 0, drums: 1, guitar: 2, vocal: 3, chorus: 4 };
+    let masterAudioBuffer = null;
+    let masterSource = null;
+    const stemBuffers = {}; // role -> AudioBuffer
+    const stemAnalysers = {}; // role -> { analyser, data }
+    const stemSources = {};
+
+    let isPlaying = false;
+    let songOffset = 0;
+    let playStartCtxTime = 0;
+    let lastScheduledSongT = -0.01;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        mixDest = audioCtx.createGain();
+        mixDest.gain.value = 0.85;
+        mixDest.connect(audioCtx.destination);
+        recStreamDest = audioCtx.createMediaStreamDestination();
+        mixDest.connect(recStreamDest);
+        synth = new GoofyMidiSynth(audioCtx, mixDest);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function stopAllAudioNodes() {
+      if (masterSource) { try { masterSource.stop(); } catch (_) {} masterSource = null; }
+      Object.keys(stemSources).forEach((k) => {
+        try { stemSources[k].stop(); } catch (_) {}
+        delete stemSources[k];
+      });
+    }
+
+    function startPlayback(fromSec = songOffset) {
+      ensureAudio();
+      stopAllAudioNodes();
+      songOffset = Math.max(0, Math.min(currentSong.duration - 0.1, fromSec));
+      playStartCtxTime = audioCtx.currentTime - songOffset;
+      lastScheduledSongT = songOffset - 0.005;
+      isPlaying = true;
+      $('btnPlay').textContent = 'PAUSA';
+
+      if (songOffset < 0.05) {
+        Object.values(members).forEach((m) => { m.hasEntered = false; });
+      }
+
+      if (masterAudioBuffer) {
+        const src = audioCtx.createBufferSource();
+        src.buffer = masterAudioBuffer;
+        src.connect(mixDest);
+        src.start(0, songOffset);
+        masterSource = src;
+      }
+
+      Object.keys(stemBuffers).forEach((role) => {
+        const buf = stemBuffers[role];
+        if (!buf) return;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const an = audioCtx.createAnalyser();
+        an.fftSize = 256;
+        src.connect(an);
+        an.connect(mixDest);
+        src.start(0, songOffset);
+        stemSources[role] = src;
+        stemAnalysers[role] = { an, data: new Uint8Array(an.frequencyBinCount) };
+      });
+    }
+
+    function pausePlayback() {
+      if (!isPlaying) return;
+      songOffset = getSongTime();
+      isPlaying = false;
+      stopAllAudioNodes();
+      $('btnPlay').textContent = 'PLAY';
+    }
+
+    function getSongTime() {
+      if (!isPlaying || !audioCtx) return songOffset;
+      return Math.max(0, audioCtx.currentTime - playStartCtxTime);
+    }
+
+    // ==================== DIRECTOR DE CAMARAS EPICAS ====================
+    let activeCamId = 'wide';
+    let lastAutoCut = 0;
+    let isFreeCam = false;
+    const camPosCur = new THREE.Vector3(0, 3.15, 17.6);
+    const camTgtCur = new THREE.Vector3(0, 1.55, 0.15);
+
+    // Si el usuario arrastra o hace zoom con el mouse, pasa a cámara libre sin pelear con el preset!
+    controls.addEventListener('start', () => {
+      isFreeCam = true;
+      $('chkAutoCam').checked = false;
+    });
+
+    // Todos los planos tienen línea de visión 100% despejada y encuadre completo del gorro + instrumento!
+    const CAM_PRESETS = {
+      wide:      (t) => ({ pos: [Math.sin(t * 0.20) * 1.1, 3.15, isReelMode ? 18.8 : 12.6], tgt: [0.0, 1.65, 0.15] }),
+      guitar:    (t) => ({ pos: [-6.35 + Math.sin(t * 0.55) * 0.28, 1.38, isReelMode ? 5.65 : 4.75], tgt: [-4.55, 1.38, 0.75] }),
+      keys:      (t) => ({ pos: [ 6.25 + Math.sin(t * 0.50) * 0.28, 2.95, isReelMode ? 5.25 : 4.45], tgt: [ 4.45, 1.25, 1.05] }),
+      drums:     (t) => ({ pos: [ Math.sin(t * 0.55) * 0.35, 3.25, isReelMode ? 4.85 : 3.95], tgt: [ 0.00, 2.15, -0.95] }),
+      vocal_top: (t) => ({ pos: [-2.55 + Math.sin(t * 0.50) * 0.40, 4.55, isReelMode ? 5.85 : 5.10], tgt: [-2.35, 1.32, 1.65] }),
+      chorus:    (t) => ({ pos: [ 3.25 + Math.sin(t * 0.45) * 0.28, 1.80, isReelMode ? 5.95 : 5.35], tgt: [ 2.35, 1.38, 1.65] }),
+    };
+
+    function snapToActivePreset(tVal = 0) {
+      const presetFn = CAM_PRESETS[activeCamId] || CAM_PRESETS.wide;
+      const goal = presetFn(tVal);
+      camPosCur.set(...goal.pos);
+      camTgtCur.set(...goal.tgt);
+      camera.position.copy(camPosCur);
+      controls.target.copy(camTgtCur);
+      controls.update();
+    }
+
+    function setCameraShot(camId) {
+      activeCamId = camId;
+      isFreeCam = false;
+      document.querySelectorAll('#camBar [data-cam]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.cam === camId);
+      });
+      // Corte limpio tipo videoclip (teletransporte directo, nunca atraviesa cabezas ni gorros!)
+      snapToActivePreset(typeof clock !== 'undefined' ? clock.getElapsedTime() : 0);
+      // Si volvemos a plano general o enfocamos a alguien, restaurar escala al instante para evitar parpadeos
+      const soloFocus = $('chkSoloFocus').checked;
+      const focusRole = activeCamId === 'vocal_top' ? 'vocal' : activeCamId;
+      Object.values(members).forEach((m) => {
+        const hide = soloFocus && activeCamId !== 'wide' && focusRole !== m.role;
+        if (hide) {
+          m.root.visible = false;
+          m.enterScale = 0.001;
+        } else if (!$('chkDynamicEnter').checked || m.hasEntered || !isPlaying) {
+          m.root.visible = true;
+          m.enterScale = 1.0;
+          m.root.scale.setScalar(1.0);
+        }
+      });
+    }
+
+    // ==================== UI INTEGRANTES (@usuario + pista MIDI + Stem · Material B Papel Algodón) ====================
+    const ROLE_BADGE_CLS = { guitar: 'coral', vocal: 'mint', drums: 'yellow', chorus: '', keys: 'mint' };
+    function renderMembersUI() {
+      const box = $('membersList');
+      box.innerHTML = '';
+      ROLES.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'paper-sheet bd-member-card';
+
+        const trackOpts = ['<option value="-1">Sin pista MIDI</option>']
+          .concat(currentSong.tracks.map((tr) => `<option value="${tr.index}" ${trackMap[r.id] === tr.index ? 'selected' : ''}>${tr.name} (${tr.noteCount})</option>`))
+          .join('');
+
+        div.innerHTML = `
+          <div class="bd-member-head">
+            <span class="retazo ${ROLE_BADGE_CLS[r.id] || ''}">${r.label}</span>
+            <div class="bd-meter"><i id="meter_${r.id}"></i></div>
+          </div>
+          <div class="bd-row">
+            <input type="text" class="pm-dymo-input" id="user_${r.id}" placeholder="@usuario Supabase" value="${members[r.id].usernameLabel || ''}" style="font-size:11px;padding:5px 8px;" />
+            <div class="matte-well" style="flex:0 0 auto;width:auto;"><button class="btn-matte cyan bd-btn-xs" id="loadUser_${r.id}" style="width:auto;">Cargar @</button></div>
+          </div>
+          <div class="bd-row">
+            <select class="bd-select" id="trk_${r.id}">${trackOpts}</select>
+            <div class="matte-well" style="flex:0 0 auto;width:auto;"><button class="btn-matte steel bd-btn-xs" id="stemBtn_${r.id}" style="width:auto;">+ Stem</button></div>
+            <input type="file" id="stemFile_${r.id}" accept="audio/*" hidden />
+          </div>
+        `;
+        box.appendChild(div);
+
+        div.querySelector(`#trk_${r.id}`).onchange = (e) => {
+          trackMap[r.id] = parseInt(e.target.value, 10);
+          playSfx(720, 0.018);
+        };
+        div.querySelector(`#loadUser_${r.id}`).onclick = async () => {
+          playSfx(740, 0.02);
+          const inp = div.querySelector(`#user_${r.id}`);
+          const handle = normalizeUsername(inp.value);
+          if (!handle) return;
+          const btn = div.querySelector(`#loadUser_${r.id}`);
+          btn.textContent = '...';
+          const prof = await sdk.getPublicProfile(handle);
+          if (prof) {
+            members[r.id].applyProfile(prof);
+            playSfx(880, 0.035);
+            btn.textContent = 'OK';
+            setTimeout(() => { btn.textContent = 'Cargar @'; }, 1200);
+          } else {
+            playSfx(310, 0.05);
+            btn.textContent = 'No existe';
+            setTimeout(() => { btn.textContent = 'Cargar @'; }, 1400);
+          }
+        };
+        const sf = div.querySelector(`#stemFile_${r.id}`);
+        div.querySelector(`#stemBtn_${r.id}`).onclick = () => { playSfx(680, 0.02); sf.click(); };
+        sf.onchange = async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          ensureAudio();
+          const ab = await f.arrayBuffer();
+          stemBuffers[r.id] = await audioCtx.decodeAudioData(ab);
+          const sb = div.querySelector(`#stemBtn_${r.id}`);
+          sb.textContent = 'Stem OK';
+          sb.classList.remove('steel');
+          sb.classList.add('lime');
+          playSfx(880, 0.035);
+          if (stemBuffers[r.id].duration > currentSong.duration) {
+            currentSong.duration = stemBuffers[r.id].duration;
+          }
+        };
+      });
+    }
+    renderMembersUI();
+
+    // ==================== HARDWARE UI v9.4: SFX, TEXTURAS, CUTTING MAT, LUZ Y MANITO ====================
+    let sfxCtx = null;
+    let sfxOn = true;
+    function playSfx(freq = 560, dur = 0.026) {
+      if (!sfxOn) return;
+      try {
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const now = sfxCtx.currentTime;
+        const o = sfxCtx.createOscillator();
+        const g = sfxCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(115, now + dur);
+        g.gain.setValueAtTime(0.11, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(sfxCtx.destination);
+        o.start(now); o.stop(now + dur);
+      } catch (_) {}
+    }
+
+    (function initDesignSystemV94() {
+      const root = document.documentElement.style;
+      // 1) Texturas materiales diferenciadas (alu, goma, resina, polvo, papel)
+      const mkTex = (w, h, fn) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        fn(c.getContext('2d'), w, h);
+        return `url(${c.toDataURL()})`;
+      };
+      root.setProperty('--tex-alu', mkTex(256, 256, (ctx) => {
+        for (let y = 0; y < 256; y++) {
+          const s = (Math.random() - 0.5) * 24;
+          ctx.fillStyle = s > 0 ? `rgba(255,255,255,${(s / 255).toFixed(3)})` : `rgba(18,26,36,${(-s / 290).toFixed(3)})`;
+          ctx.fillRect(0, y, 256, 1);
+        }
+      }));
+      root.setProperty('--tex-rubber', mkTex(64, 64, (ctx) => {
+        for (let i = 0; i < 420; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.30)';
+          ctx.beginPath(); ctx.arc(Math.random() * 64, Math.random() * 64, 0.8 + Math.random() * 1.4, 0, Math.PI * 2); ctx.fill();
+        }
+      }));
+      root.setProperty('--tex-resin', mkTex(160, 160, (ctx) => {
+        const img = ctx.createImageData(160, 160);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = Math.random() > 0.5 ? 255 : 20;
+          img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+          img.data[i + 3] = Math.floor(Math.random() * 10);
+        }
+        ctx.putImageData(img, 0, 0);
+      }));
+      root.setProperty('--tex-powder', mkTex(128, 128, (ctx) => {
+        for (let i = 0; i < 1400; i++) {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(18,24,36,0.075)';
+          ctx.fillRect(Math.random() * 128, Math.random() * 128, 1.4, 1.4);
+        }
+      }));
+      root.setProperty('--tex-paper', mkTex(180, 180, (ctx) => {
+        for (let i = 0; i < 900; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(120,104,78,0.045)' : 'rgba(255,252,245,0.09)';
+          ctx.fillRect(Math.random() * 180, Math.random() * 180, 1.5, 1.5);
+        }
+      }));
+
+      // 2) Cutting Mat PVC verde cuadriculado
+      const cmCanvas = $('cutmat-canvas');
+      const vpFrame = $('vp-frame');
+      function drawCuttingMat() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = vpFrame.clientWidth, h = vpFrame.clientHeight;
+        if (!w || !h) return;
+        cmCanvas.width = w * dpr; cmCanvas.height = h * dpr;
+        const ctx = cmCanvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const bg = ctx.createRadialGradient(w * 0.25, h * 0.14, 60, w * 0.5, h * 0.5, Math.max(w, h) * 0.92);
+        bg.addColorStop(0, '#217962'); bg.addColorStop(0.55, '#165c49'); bg.addColorStop(1, '#0d3b2f');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        const m = 18, step = 28;
+        ctx.strokeStyle = 'rgba(226, 248, 239, 0.44)'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+        for (let x = m, col = 0; x <= w - m; x += step, col++) {
+          const maj = col % 5 === 0;
+          ctx.beginPath(); ctx.moveTo(x, m); ctx.lineTo(x, h - m);
+          ctx.strokeStyle = maj ? 'rgba(226, 248, 239, 0.28)' : 'rgba(226, 248, 239, 0.11)';
+          ctx.lineWidth = maj ? 1.1 : 0.7; ctx.stroke();
+        }
+        for (let y = m, row = 0; y <= h - m; y += step, row++) {
+          const maj = row % 5 === 0;
+          ctx.beginPath(); ctx.moveTo(m, y); ctx.lineTo(w - m, y);
+          ctx.strokeStyle = maj ? 'rgba(226, 248, 239, 0.28)' : 'rgba(226, 248, 239, 0.11)';
+          ctx.lineWidth = maj ? 1.1 : 0.7; ctx.stroke();
+        }
+      }
+      new ResizeObserver(drawCuttingMat).observe(vpFrame);
+      drawCuttingMat();
+
+      // 3) Luz direccional 135° reactiva al cursor (pausada en reposo o pestaña oculta)
+      let tLx = -0.60, tLy = -0.60, cLx = -0.60, cLy = -0.60;
+      window.addEventListener('pointermove', (e) => {
+        tLx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+        tLy = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+      });
+      function tickLight() {
+        if (!document.hidden && Math.abs(tLx - cLx) + Math.abs(tLy - cLy) > 0.001) {
+          cLx += (tLx - cLx) * 0.10; cLy += (tLy - cLy) * 0.10;
+          root.setProperty('--lx', cLx.toFixed(3));
+          root.setProperty('--ly', cLy.toFixed(3));
+        }
+        requestAnimationFrame(tickLight);
+      }
+      requestAnimationFrame(tickLight);
+
+      // 4) Tornillos giratorios + SFX + Modo Candy + Switches mecánicos sincronizados
+      $('sw-sfx').onclick = () => {
+        sfxOn = !sfxOn;
+        $('sw-sfx').classList.toggle('on', sfxOn);
+        if (sfxOn) playSfx(820, 0.028);
+      };
+      $('sw-candy').onclick = () => {
+        const on = $('sw-candy').classList.toggle('on');
+        $('candy-box').classList.toggle('concrete', !on);
+        playSfx(on ? 780 : 420, 0.03);
+      };
+      document.querySelectorAll('.screw-steel').forEach((s) => {
+        let a = 0;
+        s.addEventListener('click', () => {
+          a += 45; s.style.transform = `rotate(${a}deg)`;
+          playSfx(1350, 0.015);
+        });
+      });
+
+      // Sincronizar interruptores .sw3d con checkboxes ocultos
+      document.querySelectorAll('[data-sync-chk]').forEach((sw) => {
+        const chk = $(sw.dataset.syncChk);
+        if (!chk) return;
+        const syncVisual = () => sw.classList.toggle('on', chk.checked);
+        sw.addEventListener('click', (e) => {
+          e.preventDefault();
+          chk.checked = !chk.checked;
+          syncVisual();
+          chk.dispatchEvent(new Event('change'));
+          playSfx(chk.checked ? 740 : 540, 0.022);
+        });
+        chk.addEventListener('change', syncVisual);
+      });
+
+      // Selector segmentado Escenario -> #selStage
+      document.querySelectorAll('#stageSeg .seg-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('#stageSeg .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          $('selStage').value = btn.dataset.stage;
+          $('selStage').dispatchEvent(new Event('change'));
+          playSfx(680, 0.022);
+        };
+      });
+
+      // Selector segmentado Formato 9:16 vs 16:9
+      document.querySelectorAll('#aspectSeg .seg-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const wantReel = btn.dataset.aspect === 'reel';
+          document.querySelectorAll('#aspectSeg .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          if (wantReel !== isReelMode) $('btnToggleAspect').click();
+          playSfx(680, 0.022);
+        };
+      });
+
+      // 5) Manito animada oficial en cabecera (4 gestos al pasar el mouse)
+      const badge = $('h-hand'), hRoot = $('hand3d-root');
+      const f = [0, 1, 2, 3].map((i) => $(`h3-f${i}`)), th = $('h3-th');
+      const P = [28.25, 40.2, 52.3, 64.15];
+      const REST = { hr: -20, hy: 0, fl: [1, 1, 1, 1], fr: [-2, -0.5, 0.5, 2], tr: 42, tl: 1 };
+      const G = [
+        { hr: -16, hy: -2, fl: [1, 1, 1, 1], fr: [-5, -1.5, 1.5, 5], tr: 46, tl: 1, wa: 12, wf: 11 },
+        { hr: -6, hy: -2, fl: [.14, .14, 1.03, 1.05], fr: [0, 0, -10, 12], tr: -18, tl: .32, wa: 3, wf: 5 },
+        { hr: -8, hy: -3, fl: [1.06, .14, .14, 1.05], fr: [-11, 0, 0, 11], tr: 48, tl: .92, wa: 5, wf: 9 },
+        { hr: -22, hy: -2, fl: [1.08, .14, .14, .14], fr: [-18, 0, 0, 0], tr: 54, tl: 1.05, wa: 10, wf: 10 },
+      ];
+      let gIdx = 0, hov = false, lastNow = performance.now();
+      const cur = { hr: REST.hr, hy: REST.hy, fl: [...REST.fl], fr: [...REST.fr], tr: REST.tr, tl: REST.tl, wm: 0 };
+      badge.addEventListener('mouseenter', () => { hov = true; playSfx(820, 0.015); });
+      badge.addEventListener('mouseleave', () => { hov = false; gIdx = (gIdx + 1) % G.length; });
+      function loopHand(now) {
+        if (!document.hidden) {
+          const dt = Math.min((now - lastNow) / 1000, 0.05);
+          const k = Math.min(1, dt * 11), g = hov ? G[gIdx] : REST;
+          cur.hr += (g.hr - cur.hr) * k; cur.hy += (g.hy - cur.hy) * k;
+          cur.tr += (g.tr - cur.tr) * k; cur.tl += (g.tl - cur.tl) * k;
+          cur.wm += ((hov ? 1 : 0) - cur.wm) * Math.min(1, dt * 8);
+          for (let i = 0; i < 4; i++) {
+            cur.fl[i] += (g.fl[i] - cur.fl[i]) * Math.min(1, dt * 13);
+            cur.fr[i] += (g.fr[i] - cur.fr[i]) * Math.min(1, dt * 12);
+          }
+          const w = Math.sin((now / 1000) * G[gIdx].wf) * G[gIdx].wa * cur.wm;
+          hRoot.setAttribute('transform', `translate(0,${cur.hy.toFixed(2)}) rotate(${(cur.hr + w).toFixed(2)},48,86)`);
+          for (let i = 0; i < 4; i++) f[i].setAttribute('transform', `translate(${P[i]},54) rotate(${cur.fr[i].toFixed(2)}) scale(1,${cur.fl[i].toFixed(3)}) translate(${-P[i]},-54)`);
+          th.setAttribute('transform', `translate(64.5,73) rotate(${cur.tr.toFixed(2)}) scale(1,${cur.tl.toFixed(3)}) translate(-64.5,-73)`);
+        }
+        lastNow = now;
+        requestAnimationFrame(loopHand);
+      }
+      requestAnimationFrame(loopHand);
+    })();
+
+    // ==================== EVENTOS DE UI ====================
+    $('btnPlay').onclick = () => { playSfx(520, 0.035); (isPlaying ? pausePlayback() : startPlayback(songOffset >= currentSong.duration - 0.2 ? 0 : songOffset)); };
+    $('btnStop').onclick = () => { playSfx(420, 0.025); pausePlayback(); songOffset = 0; $('rngSeek').value = 0; Object.values(members).forEach((m) => { m.hasEntered = false; }); };
+    $('rngSeek').oninput = (e) => {
+      const sec = (parseInt(e.target.value, 10) / 1000) * currentSong.duration;
+      if (isPlaying) startPlayback(sec);
+      else songOffset = sec;
+    };
+
+    $('btnLoadDemo').onclick = () => {
+      pausePlayback();
+      masterAudioBuffer = null;
+      currentSong = buildChristmasDemoSong();
+      trackMap = { keys: 0, drums: 1, guitar: 2, vocal: 3, chorus: 4 };
+      songOffset = 0;
+      $('chkSynth').checked = true;
+      $('chkSynth').dispatchEvent(new Event('change'));
+      $('songInfo').textContent = `Cargado: ${currentSong.name}`;
+      playSfx(760, 0.025);
+      renderMembersUI();
+    };
+
+    $('btnPickMidi').onclick = () => $('fileMidi').click();
+    $('fileMidi').onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        pausePlayback();
+        const parsed = parseMidiArrayBuffer(await f.arrayBuffer());
+        currentSong = { name: f.name, duration: parsed.duration, tracks: parsed.tracks };
+        // Auto-asignación inteligente de pistas MIDI a roles
+        trackMap = { guitar: -1, keys: -1, drums: -1, vocal: -1, chorus: -1 };
+        const used = new Set();
+        const assign = (role, pred) => {
+          const found = parsed.tracks.find((tr) => !used.has(tr.index) && pred(tr));
+          if (found) { trackMap[role] = found.index; used.add(found.index); }
+        };
+        assign('drums', (tr) => tr.isDrum);
+        assign('keys', (tr) => /piano|key|teclad|organ|synth|ep/i.test(tr.name));
+        assign('guitar', (tr) => /guit|bass|bajo/i.test(tr.name));
+        assign('vocal', (tr) => /voc|lead|melod|voz|miau|cat/i.test(tr.name));
+        assign('chorus', (tr) => /choir|coro|bell|campan|pad|string/i.test(tr.name));
+        // Asignar pistas sobrantes a roles vacíos
+        ROLES.forEach((r) => {
+          if (trackMap[r.id] === -1) {
+            const next = parsed.tracks.find((tr) => !used.has(tr.index));
+            if (next) { trackMap[r.id] = next.index; used.add(next.index); }
+          }
+        });
+        songOffset = 0;
+        $('songInfo').textContent = `MIDI cargado: ${f.name} (${parsed.tracks.length} pistas)`;
+        renderMembersUI();
+      } catch (err) {
+        alert('Error al leer MIDI: ' + err.message);
+      }
+    };
+
+    $('btnPickMaster').onclick = () => $('fileMaster').click();
+    $('fileMaster').onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      ensureAudio();
+      pausePlayback();
+      masterAudioBuffer = await audioCtx.decodeAudioData(await f.arrayBuffer());
+      if (masterAudioBuffer.duration > currentSong.duration) currentSong.duration = masterAudioBuffer.duration;
+      $('chkSynth').checked = false;
+      $('chkSynth').dispatchEvent(new Event('change'));
+      $('songInfo').textContent = `Audio Master listo: ${f.name} (sincronizado con MIDI)`;
+      playSfx(880, 0.035);
+    };
+
+    // Web MIDI en vivo (para conectar LYNX SHARE vía loopMIDI!)
+    $('btnWebMidi').onclick = async () => {
+      if (!navigator.requestMIDIAccess) {
+        alert('Tu navegador no soporta Web MIDI API (usa Chrome o Edge).');
+        return;
+      }
+      try {
+        const midi = await navigator.requestMIDIAccess();
+        let count = 0;
+        midi.inputs.forEach((inp) => {
+          count++;
+          inp.onmidimessage = (msg) => {
+            const [st, d1, d2] = msg.data;
+            const cmd = st & 0xf0;
+            const ch = st & 0x0f;
+            if (cmd === 0x90 && d2 > 0) {
+              const role = ch === 9 ? 'drums' : (ch === 0 ? 'keys' : (ch === 1 ? 'guitar' : (ch === 2 ? 'vocal' : 'chorus')));
+              members[role].triggerNote(d1, 0.35, d2 / 127, clock.getElapsedTime());
+            }
+          };
+        });
+        $('btnWebMidi').textContent = count > 0 ? `MIDI Vivo (${count})` : 'Sin puerto MIDI';
+        if (count > 0) $('btnWebMidi').classList.add('green');
+      } catch (err) {
+        alert('No se pudo conectar Web MIDI: ' + err.message);
+      }
+    };
+
+    // Escenario y Gorros
+    $('selStage').onchange = (e) => {
+      const v = e.target.value;
+      if (v === 'chroma') {
+        barGroup.visible = false;
+        scene.background = new THREE.Color('#00FF00');
+        scene.fog = null;
+      } else {
+        barGroup.visible = true;
+        xmasGroup.visible = (v === 'bar_xmas');
+        scene.background = new THREE.Color('#130D14');
+        scene.fog = new THREE.Fog('#130D14', 11, 24);
+      }
+    };
+    $('chkSantaAll').onchange = () => Object.values(members).forEach((m) => m.refreshHatAndHair());
+
+    // Formato 9:16 vs 16:9
+    let isReelMode = true;
+    $('btnToggleAspect').onclick = () => {
+      isReelMode = !isReelMode;
+      vp.classList.toggle('is-reel', isReelMode);
+      $('btnToggleAspect').textContent = isReelMode ? 'Formato: 9:16 Reels' : 'Formato: 16:9 Horizontal';
+      setTimeout(() => {
+        resizeRenderer();
+        if (!isFreeCam) snapToActivePreset(clock.getElapsedTime());
+      }, 30);
+    };
+
+    $('chkSoloFocus').onchange = () => {
+      const soloFocus = $('chkSoloFocus').checked;
+      const focusRole = activeCamId === 'vocal_top' ? 'vocal' : activeCamId;
+      Object.values(members).forEach((m) => {
+        const hide = soloFocus && activeCamId !== 'wide' && focusRole !== m.role;
+        m.root.visible = !hide;
+        m.enterScale = hide ? 0.001 : 1.0;
+        m.root.scale.setScalar(m.enterScale);
+      });
+    };
+
+    // Cámaras
+    $('chkAutoCam').onchange = () => {
+      if ($('chkAutoCam').checked) {
+        isFreeCam = false;
+        snapToActivePreset(clock.getElapsedTime());
+      }
+    };
+    document.querySelectorAll('#camBar [data-cam]').forEach((b) => {
+      b.onclick = () => {
+        playSfx(680, 0.02);
+        $('chkAutoCam').checked = false;
+        setCameraShot(b.dataset.cam);
+      };
+    });
+
+    // Atajos de teclado
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const map = { '1': 'wide', '2': 'guitar', '3': 'keys', '4': 'drums', '5': 'vocal_top', '6': 'chorus' };
+      if (map[e.key]) { $('chkAutoCam').checked = false; setCameraShot(map[e.key]); }
+      if (e.code === 'Space') { e.preventDefault(); $('btnPlay').click(); }
+    });
+
+    // Grabador Reel .webm CON AUDIO MEZCLADO!
+    let recorder = null;
+    let recChunks = [];
+    $('btnRecord').onclick = () => {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        return;
+      }
+      ensureAudio();
+      const canvasStream = renderer.domElement.captureStream(30);
+      const combined = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...recStreamDest.stream.getAudioTracks(),
+      ]);
+      recChunks = [];
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+      recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6500000 });
+      recorder.ondataavailable = (ev) => { if (ev.data.size) recChunks.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(recChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `banda_chavalitos_reel_${Date.now()}.webm`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        $('btnRecord').textContent = 'grabar reel .webm.';
+        $('btnRecord').classList.remove('red');
+        $('btnRecord').classList.add('lime');
+        $('recIndicator').hidden = true;
+      };
+      recorder.start();
+      playSfx(520, 0.04);
+      $('btnRecord').textContent = 'detener y descargar.';
+      $('btnRecord').classList.remove('lime');
+      $('btnRecord').classList.add('red');
+      $('recIndicator').hidden = false;
+      if (!isPlaying) startPlayback(0);
+    };
+
+    // ==================== BUCLE PRINCIPAL DE ANIMACION + PS1/PS2 ====================
+    const clock = new THREE.Clock();
+    let lastJitterStep = -1;
+    let lastRenderTime = 0;
+
+    function fmtTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.getElapsedTime();
+
+      // 1) Disparar notas MIDI exactas en ventana [lastScheduledSongT, songT]
+      const songT = getSongTime();
+      if (isPlaying) {
+        if (songT >= currentSong.duration) {
+          pausePlayback();
+          songOffset = 0;
+        } else {
+          const useSynth = $('chkSynth').checked;
+          ROLES.forEach((r) => {
+            const trIdx = trackMap[r.id];
+            if (trIdx < 0 || !currentSong.tracks[trIdx]) return;
+            const notes = currentSong.tracks[trIdx].notes;
+            for (let i = 0; i < notes.length; i++) {
+              const n = notes[i];
+              if (n.time > lastScheduledSongT && n.time <= songT) {
+                const wasHidden = !members[r.id].hasEntered;
+                members[r.id].triggerNote(n.note, n.dur, n.velocity, songT);
+                if (useSynth && synth) synth.triggerRoleNote(r.id, n.note, n.dur, n.velocity);
+                // Si entra un músico nuevo y Auto-Director está activo, enfocamos su plano épico!
+                if (wasHidden && $('chkAutoCam').checked && (t - lastAutoCut) > 1.8) {
+                  lastAutoCut = t;
+                  setCameraShot(r.id === 'vocal' ? 'vocal_top' : r.id);
+                }
+              }
+            }
+          });
+          lastScheduledSongT = songT;
+        }
+      }
+
+      // Actualizar barra de tiempo
+      $('lblTime').textContent = `${fmtTime(songT)} / ${fmtTime(currentSong.duration)}`;
+      if (isPlaying) $('rngSeek').value = String(Math.round((songT / Math.max(1, currentSong.duration)) * 1000));
+
+      // 2) Actualizar los 5 músicos + medidores + teclas reales del piano
+      const dynEnter = $('chkDynamicEnter').checked;
+      let hottestRole = 'wide';
+      let hottestAct = 0.25;
+
+      ROLES.forEach((r) => {
+        let stemLvl = 0;
+        const sa = stemAnalysers[r.id];
+        if (isPlaying && sa) {
+          sa.an.getByteTimeDomainData(sa.data);
+          let sum = 0;
+          for (let i = 0; i < sa.data.length; i++) sum += Math.abs(sa.data[i] - 128);
+          stemLvl = Math.min(1, (sum / sa.data.length) / 22);
+        }
+        members[r.id].update(t, dt, songT, dynEnter, stemLvl);
+        const mEl = $(`meter_${r.id}`);
+        if (mEl) mEl.style.width = `${Math.round(members[r.id].activity * 100)}%`;
+        if (members[r.id].activity > hottestAct) {
+          hottestAct = members[r.id].activity;
+          hottestRole = r.id;
+        }
+      });
+
+      // Actualizar las 25 teclas 3D individuales del teclado!
+      const pressedKeys = new Set();
+      for (const m of members.keys.activeNotes.keys()) {
+        let k = m;
+        while (k < 60) k += 12;
+        while (k > 84) k -= 12;
+        pressedKeys.add(k);
+      }
+      keysRig.keyMeshes.forEach((mesh, midi) => {
+        const down = pressedKeys.has(midi);
+        const tgtY = mesh.userData.restY - (down ? 0.032 : 0);
+        mesh.position.y += (tgtY - mesh.position.y) * 0.45;
+        mesh.material.color.set(down ? (mesh.userData.isBlack ? '#38BDF8' : '#FFD000') : mesh.userData.baseCol);
+      });
+
+      // 3) Animar ambiente del Bar Pa´l Maestro (luces navideñas, nieve, focos, neón)
+      const kickPulse = members.drums.drumPulse.kick;
+      neonSign.scale.setScalar(1.0 + kickPulse * 0.045);
+      spotBeams.forEach((b, idx) => {
+        b.rotation.z = Math.sin(t * 0.9 + idx * 2.1) * 0.14;
+        b.material.opacity = 0.09 + kickPulse * 0.06;
+      });
+      if (xmasGroup.visible) {
+        bulbMeshes.forEach((b, idx) => {
+          const on = ((Math.floor(t * 2.8) + idx) % 2) === 0;
+          b.material.color.set(on ? b.userData.baseCol : '#334155');
+        });
+        snowFlakes.forEach((f) => {
+          f.position.y -= f.userData.vy * dt;
+          f.position.x += Math.sin(t * 1.4 + f.userData.ph) * 0.008;
+          if (f.position.y < -0.1) f.position.y = 5.6;
+        });
+      }
+
+      // 4) Auto-Director cinematográfico
+      if (isPlaying && $('chkAutoCam').checked && (t - lastAutoCut) > 4.2) {
+        lastAutoCut = t;
+        const shots = ['wide', 'guitar', 'keys', 'drums', 'vocal_top', 'chorus'];
+        const pick = hottestRole !== 'wide' && Math.random() < 0.72
+          ? (hottestRole === 'vocal' ? 'vocal_top' : hottestRole)
+          : shots[Math.floor(Math.random() * shots.length)];
+        setCameraShot(pick);
+      }
+
+      // Movimiento suave dentro del plano activo (o cámara libre si el usuario arrastró!)
+      if (!isFreeCam) {
+        const presetFn = CAM_PRESETS[activeCamId] || CAM_PRESETS.wide;
+        const goal = presetFn(t);
+        const shake = activeCamId === 'drums' ? kickPulse * 0.06 : 0;
+        camPosCur.lerp(new THREE.Vector3(goal.pos[0] + (Math.random() - 0.5) * shake, goal.pos[1] + (Math.random() - 0.5) * shake, goal.pos[2]), 0.14);
+        camTgtCur.lerp(new THREE.Vector3(...goal.tgt), 0.16);
+        camera.position.copy(camPosCur);
+        controls.target.copy(camTgtCur);
+      }
+      controls.update();
+
+      // 5) Posterize Time 12 FPS (receta @mosyenboy!)
+      if ($('chkPosterize12').checked && (t - lastRenderTime) < (1 / 12)) {
+        return;
+      }
+      lastRenderTime = t;
+
+      // 6) Pipeline PS1/PS2 Pixel Jitter (receta exacta: posterizeTime(8); base + random(-7, 7)!)
+      const psBase = parseInt($('selPsRes').value, 10);
+      if (psBase > 0) {
+        const jStep = Math.floor(t * 8);
+        if (jStep !== lastJitterStep) {
+          lastJitterStep = jStep;
+          const amp = $('chkPsJitter').checked ? 7 : 0;
+          const jw = Math.max(48, Math.round(psBase + (Math.random() * 2 - 1) * amp));
+          const jh = Math.max(48, Math.round(jw / Math.max(0.25, camera.aspect)));
+          if (psRenderTarget.width !== jw || psRenderTarget.height !== jh) {
+            psRenderTarget.setSize(jw, jh);
+          }
+        }
+        renderer.setRenderTarget(psRenderTarget);
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCam);
+      } else {
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+      }
+    }
+    animate();
+  </script>
+</body>
+</html>
