@@ -311,7 +311,7 @@
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
   <link href='https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
-  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261225' rel='stylesheet'/>
+  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261225b' rel='stylesheet'/>
 
   <!-- Skin mínimo requerido por Blogger -->
   <b:skin><![CDATA[
@@ -503,8 +503,7 @@
               </div>
             </div>
 
-            <!-- Fallback semántico indexable por Google (reemplazado dinámicamente por palmaestro-ui.js?v=20261225) -->
-            <div class='pm-tools-groups' id='pm-tools-slot'>
+            <!-- Fallback semántico indexable por Google (reemplazado dinámicamente por palmaestro-ui.js?v=20261225b'pm-tools-groups' id='pm-tools-slot'>
               <section class='pm-tool-group' id='creadores'>
                 <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Creadores</h3>
                 <ul class='pm-seo-fallback'>
@@ -762,9 +761,22 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class='pm-footer'>
-      <div><strong>Pa´l Maestro</strong> · Hecho en Chile con mate, planos y herramientas propias.</div>
-      <div class='pm-tech-italic' style='color:#7DD3FC;'>
-        <a href='https://www.palmaestro.xyz'>palmaestro.xyz</a> · <a href='https://www.instagram.com/pal_maestro/' rel='noopener' target='_blank'>Instagram</a> · <a href='https://www.tiktok.com/@pal_maestro' rel='noopener' target='_blank'>TikTok</a>
+      <div class='pm-footer-brand'>
+        <div class='pm-footer-badges'>
+          <span class='retazo yellow'>SERIE PM-CL · MESÓN DIGITAL</span>
+          <span class='t-mono' style='font-size:10px;color:#86efac;letter-spacing:0.08em;'>● TALLER ABIERTO 24/7</span>
+        </div>
+        <div class='title-mix' style='font-size:22px;color:#ffffff;margin-top:8px;'>
+          <span class='t-allo-caps' style='color:#ffffff;'>PA´L</span>
+          <span class='t-allo-round' style='color:#ffffff;'>maestro.</span>
+          <span class='t-serif-ital' style='color:#ffd43b;'>hecho en Chile</span>
+        </div>
+        <p class='pm-footer-copy'>Armado entre mate a 80°C, escuadra, planos y herramientas propias que no te cobran ni te llenan de publicidad. <span class='t-hand' style='font-size:19px;color:#ffd43b;'>“Mide dos veces, corta una.”</span></p>
+      </div>
+      <div class='pm-footer-links'>
+        <a class='btn-matte mustard' href='https://www.instagram.com/pal_maestro/' rel='noopener' style='width:auto;font-size:12px;padding:7px 13px;' target='_blank'>Instagram @pal_maestro ↗</a>
+        <a class='btn-matte cyan' href='https://www.tiktok.com/@pal_maestro' rel='noopener' style='width:auto;font-size:12px;padding:7px 13px;' target='_blank'>TikTok @pal_maestro ↗</a>
+        <a class='btn-matte dark' href='https://shewinho.github.io/palmaestro-web/app/' style='width:auto;font-size:12px;padding:7px 13px;'>App Celular Offline</a>
       </div>
     </footer>
   </div>
@@ -791,7 +803,7 @@
 
   <!-- Scripts compartidos desde tu repositorio GitHub -->
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js?v=20261217'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261225'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261225b'/>
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js?v=20261217'/>
 </body>
 </html>

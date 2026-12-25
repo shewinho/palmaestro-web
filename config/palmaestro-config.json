@@ -130,19 +130,6 @@
       "icon": "download"
     },
     {
-      "id": "banda-chavalitos",
-      "category": "creadores",
-      "title": "Banda Chavalitos 3D",
-      "tech": "MIDI exacto (LYNX SHARE / Web MIDI) · Teclas y batería 3D · Look PS1/PS2 · Reels 9:16",
-      "description": "Arma tu banda navideña o de bar con Chavalit@s reales (@usuario), sincronizada nota a nota por MIDI y lista para grabar Reels.",
-      "url": "https://shewinho.github.io/palmaestro-web/apps/carnet/banda-3d.html",
-      "badge": "3D + MIDI",
-      "badgeColor": "#8DC42C",
-      "badgeText": "#111F02",
-      "theme": "green",
-      "icon": "layers"
-    },
-    {
       "id": "cubicacion",
       "category": "chasquilla",
       "title": "Cubicación Maestra",

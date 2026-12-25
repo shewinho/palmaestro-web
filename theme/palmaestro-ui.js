@@ -1560,10 +1560,30 @@
   }
 
   function wireCategoryTabs(tools, categories) {
-    // Escucha cambios de hash (#creadores, #chasquilla, #datazos) desde el menú superior y la barra inferior móvil
+    function syncTabUi(filter) {
+      const f = filter || 'all';
+      document.querySelectorAll('#pm-cat-tabs .pm-cat-tab').forEach((btn) => {
+        const active = (btn.getAttribute('data-filter') || 'all') === f;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('#pm-cat-tabs .pm-cat-tab').forEach((btn) => {
+      if (btn.dataset.pmTabBound) return;
+      btn.dataset.pmTabBound = '1';
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        syncTabUi(filter);
+        if (window.pmPlaySfx) window.pmPlaySfx(680, 0.022);
+        renderTools(tools, categories, filter, true);
+      });
+    });
+
     function applyHashFilter(shouldScroll) {
       const hash = (window.location.hash || '').replace('#', '');
       if (['creadores', 'chasquilla', 'datazos'].includes(hash)) {
+        syncTabUi(hash);
         renderTools(tools, categories, hash, true);
         if (shouldScroll) {
           setTimeout(() => {
@@ -2427,6 +2447,7 @@
   window.__pmV94Loaded = true;
 
   const PREVIEW_CDN = 'https://shewinho.github.io/palmaestro-web/theme/previews/';
+  const PREVIEW_VER = '?v=20261225b';
   let sfxOn = true;
   let ac = null;
 
@@ -2503,6 +2524,32 @@
       }
       root.setProperty('--tex-paper', `url(${c5.toDataURL()})`);
     } catch (_) {}
+
+
+    // Mejorar personalidad del footer (placa técnica de taller chileno)
+    const foot = document.querySelector('footer.pm-footer');
+    if (foot && !foot.dataset.pmV94Footer) {
+      foot.dataset.pmV94Footer = '1';
+      foot.innerHTML = `
+        <div class="pm-footer-brand">
+          <div class="pm-footer-badges">
+            <span class="retazo yellow">SERIE PM-CL · MESÓN DIGITAL</span>
+            <span class="t-mono" style="font-size:10px;color:#86efac;letter-spacing:0.08em;">● TALLER ABIERTO 24/7</span>
+          </div>
+          <div class="title-mix" style="font-size:22px;color:#ffffff;margin-top:8px;">
+            <span class="t-allo-caps" style="color:#ffffff;">PA´L</span>
+            <span class="t-allo-round" style="color:#ffffff;">maestro.</span>
+            <span class="t-serif-ital" style="color:#ffd43b;">hecho en Chile</span>
+          </div>
+          <p class="pm-footer-copy">Armado entre mate a 80°C, escuadra, planos y herramientas propias que no te cobran ni te llenan de publicidad. <span class="t-hand" style="font-size:19px;color:#ffd43b;">“Mide dos veces, corta una.”</span></p>
+        </div>
+        <div class="pm-footer-links">
+          <a class="btn-matte mustard" style="width:auto;font-size:12px;padding:7px 13px;" href="https://www.instagram.com/pal_maestro/" target="_blank" rel="noopener">Instagram @pal_maestro ↗</a>
+          <a class="btn-matte cyan" style="width:auto;font-size:12px;padding:7px 13px;" href="https://www.tiktok.com/@pal_maestro" target="_blank" rel="noopener">TikTok @pal_maestro ↗</a>
+          <a class="btn-matte dark" style="width:auto;font-size:12px;padding:7px 13px;" href="https://shewinho.github.io/palmaestro-web/app/">App Celular Offline</a>
+        </div>
+      `;
+    }
 
     // Tornillos en el chasis .pm-shell
     const shell = document.querySelector('.pm-shell');
@@ -2645,7 +2692,7 @@
     const catNames = {};
     (categories || []).forEach((c) => { catNames[c.id] = c.shortTitle || c.title; });
 
-    const allApps = tools.map((t) => {
+    const allApps = tools.filter((t) => t.id !== 'banda-chavalitos' && !/banda-3d/i.test(t.url || '')).map((t) => {
       const id = t.id || 'tool';
       const imgs = [1, 2, 3].map((n) => `${id}-${n}.webp`);
       if (id === 'cubicacion') imgs.splice(0, 2, 'cubicacion-2.webp', 'cubicacion-1.webp');
@@ -2966,17 +3013,17 @@
       document.getElementById('pm-m-desc').textContent = app.desc;
       document.getElementById('pm-m-link').href = app.url;
       const mainImg = document.getElementById('pm-m-img');
-      mainImg.src = PREVIEW_CDN + app.imgs[0]; mainImg.alt = app.title;
+      mainImg.src = PREVIEW_CDN + app.imgs[0] + PREVIEW_VER; mainImg.alt = app.title;
       const thumbs = document.getElementById('pm-m-thumbs');
       thumbs.innerHTML = app.imgs.map((f, i) => `
-        <button type="button" data-f="${f}" class="${i === 0 ? 'is-active' : ''}"><img src="${PREVIEW_CDN + f}" alt="Vista ${i+1}" loading="lazy" /></button>
+        <button type="button" data-f="${f}" class="${i === 0 ? 'is-active' : ''}"><img src="${PREVIEW_CDN + f + PREVIEW_VER}" alt="Vista ${i+1}" loading="lazy" /></button>
       `).join('');
       thumbs.querySelectorAll('button').forEach((tb) => {
         tb.addEventListener('click', () => {
           playSfx(780, 0.018);
           thumbs.querySelectorAll('button').forEach((x) => x.classList.remove('is-active'));
           tb.classList.add('is-active');
-          mainImg.src = PREVIEW_CDN + tb.dataset.f;
+          mainImg.src = PREVIEW_CDN + tb.dataset.f + PREVIEW_VER;
         });
       });
     }
@@ -2987,10 +3034,10 @@
       cfViewport.innerHTML = filtered.map((app, i) => `
         <div class="cf-card" data-cf-idx="${i}">
           <div class="cf-face">
-            <img src="${PREVIEW_CDN + app.imgs[0]}" alt="${app.title}" width="424" height="238" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" />
+            <img src="${PREVIEW_CDN + app.imgs[0] + PREVIEW_VER}" alt="${app.title}" width="424" height="238" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" />
           </div>
           <div class="cf-shadow"></div>
-          <div class="cf-reflect"><img src="${PREVIEW_CDN + app.imgs[0]}" alt="" loading="lazy" decoding="async" /></div>
+          <div class="cf-reflect"><img src="${PREVIEW_CDN + app.imgs[0] + PREVIEW_VER}" alt="" loading="lazy" decoding="async" /></div>
         </div>
       `).join('');
       cfViewport.querySelectorAll('.cf-card').forEach((c) => {
@@ -3005,7 +3052,7 @@
         return `
           <article class="mob-card" data-mob-idx="${i}">
             <div style="aspect-ratio:16/9;background:#101c20;overflow:hidden;">
-              <img src="${PREVIEW_CDN + app.imgs[0]}" alt="${app.title}" width="288" height="162" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              <img src="${PREVIEW_CDN + app.imgs[0] + PREVIEW_VER}" alt="${app.title}" width="288" height="162" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
             </div>
             <div style="padding:11px;display:flex;flex-direction:column;gap:5px;">
               <div style="display:flex;align-items:center;justify-content:space-between;">
