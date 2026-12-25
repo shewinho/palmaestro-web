@@ -512,31 +512,38 @@
 
     function paintCarnetHeaderBtn(btn, badge) {
       if (!btn) return;
+      btn.classList.add('pm-user-avatar-chip');
       if (badge && (badge.username || badge.nickname)) {
+        btn.classList.remove('is-guest');
         const handle = badge.username ? `@${String(badge.username).slice(0, 16)}` : String(badge.nickname).slice(0, 16);
-        const safePhoto = badge.avatarPhoto && /^data:image\/(webp|png|jpeg);base64,/i.test(badge.avatarPhoto) ? badge.avatarPhoto : '';
-        const avatarHtml = safePhoto
-          ? `<img src="${safePhoto}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.8px solid #1F2536;background:#fff;flex-shrink:0;" />`
-          : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-        btn.innerHTML = `${avatarHtml}<span>${escapeHtml(handle)}</span>`;
+        const rawPhoto = badge.avatarPhoto || badge.photoUrl || '';
+        const safePhoto = (/^data:image\/(webp|png|jpeg);base64,/i.test(rawPhoto) || /^https:\/\//i.test(rawPhoto)) ? rawPhoto : '';
+        const avatarInner = safePhoto
+          ? `<img src="${safePhoto}" alt="Avatar de ${escapeHtml(handle)}" />`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#165747" stroke-width="2.4" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+        btn.innerHTML = `<span class="pm-avatar-bezel"><span class="pm-avatar-photo-wrap">${avatarInner}</span><span class="pm-avatar-status-dot" aria-hidden="true"></span></span><span class="pm-avatar-meta"><span class="pm-avatar-handle">${escapeHtml(handle)}</span><span class="pm-avatar-sub">MI CARNET</span></span>`;
         btn.title = 'Abrir mi Cuenta y Carnet Pa´l Maestro';
       } else {
-        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Iniciar sesión</span>`;
+        btn.classList.add('is-guest');
+        btn.innerHTML = `<span class="pm-avatar-bezel"><span class="pm-avatar-photo-wrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1d7286" stroke-width="2.4" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span></span><span class="pm-avatar-meta"><span class="pm-avatar-handle">Mi Carnet</span><span class="pm-avatar-sub">ENTRAR</span></span>`;
         btn.title = 'Iniciar sesión o crear Cuenta Pa´l Maestro';
       }
     }
 
-    if (nav && cfg && cfg.carnetReady && !document.getElementById('pm-nav-carnet-btn')) {
+    if (cfg && cfg.carnetReady && !document.getElementById('pm-nav-carnet-btn')) {
       const carnetUrl = (cfg && cfg.carnetUrl) || 'https://www.palmaestro.xyz/p/carnet.html';
       const btn = document.createElement('a');
       btn.id = 'pm-nav-carnet-btn';
-      btn.className = 'pm-btn pm-tool-link';
+      btn.className = 'pm-tool-link pm-user-avatar-chip';
       btn.href = carnetUrl;
-      btn.style.cssText = 'background:#FFD000;color:#1F2536;padding:6px 13px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;';
       paintCarnetHeaderBtn(btn, readCarnetBadge());
-      const searchForm = nav.querySelector('.pm-search-form');
-      if (searchForm) nav.insertBefore(btn, searchForm);
-      else nav.appendChild(btn);
+      const headerRight = document.querySelector('.pm-header-right');
+      if (headerRight) headerRight.insertBefore(btn, headerRight.firstChild);
+      else if (nav) {
+        const searchForm = nav.querySelector('.pm-search-form');
+        if (searchForm) nav.insertBefore(btn, searchForm);
+        else nav.appendChild(btn);
+      }
 
       if (!window.__pmCarnetBadgeBound) {
         window.__pmCarnetBadgeBound = true;
@@ -1218,6 +1225,7 @@
 
   /* ==================== MENÚ WII COVERFLOW + DOCK DE SECCIONES (BOCETO 1) ==================== */
   function renderTools(tools, categories, activeFilter, resetIndex) {
+    if (window.__pmV94 && window.__pmV94.mountV94Showcase) { window.__pmV94.mountV94Showcase(tools, categories, activeFilter); return; }
     const slot = document.getElementById('pm-tools-slot');
     if (!slot || !Array.isArray(tools)) return;
     const toolboxCard = slot.closest('.pm-toolbox-card');
@@ -1834,6 +1842,7 @@
   }
 
   function initMateCounter(baseCount) {
+    if (window.__pmV94 && window.__pmV94.mountOdometerMates) { window.__pmV94.mountOdometerMates(baseCount); return; }
     const led = document.getElementById('pm-led-counter');
     const btn = document.getElementById('pm-btn-mate');
     if (!led || !btn) return;
@@ -2353,6 +2362,7 @@
   }
 
   async function boot() {
+    if (window.__pmV94 && window.__pmV94.initHardwareEnvironment) window.__pmV94.initHardwareEnvironment();
     initBoilFilters();
     initHandLogo();
     initRansomWordmark();
@@ -2410,6 +2420,815 @@
     }
     wireLoaderTransitions();
   }
+
+/* ==================== CONSOLA MAESTRA v9.4 (PERILLA WEBGL 3D 1:1 + VISOR 16:9 + ODÓMETRO + AVATAR CLARO) ==================== */
+(function initPalMaestroV94Engine() {
+  if (window.__pmV94Loaded) return;
+  window.__pmV94Loaded = true;
+
+  const PREVIEW_CDN = 'https://shewinho.github.io/palmaestro-web/theme/previews/';
+  let sfxOn = true;
+  let ac = null;
+
+  function playSfx(freq, dur) {
+    if (!sfxOn) return;
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const now = ac.currentTime;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq || 560, now);
+      o.frequency.exponentialRampToValueAtTime(115, now + (dur || 0.026));
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.026));
+      o.connect(g);
+      g.connect(ac.destination);
+      o.start(now);
+      o.stop(now + (dur || 0.026));
+    } catch (_) {}
+  }
+  window.pmPlaySfx = playSfx;
+
+  /* 1. Texturas físicas diferenciadas + Luz direccional pausable + Tornillos + Switch SFX */
+  function initHardwareEnvironment() {
+    const root = document.documentElement.style;
+    try {
+      // Aluminio cepillado
+      const c1 = document.createElement('canvas'); c1.width = 256; c1.height = 256;
+      const x1 = c1.getContext('2d');
+      for (let y = 0; y < 256; y++) {
+        const s = (Math.random() - 0.5) * 22;
+        x1.fillStyle = s > 0 ? `rgba(255,255,255,${(s/255).toFixed(3)})` : `rgba(18,26,36,${(-s/290).toFixed(3)})`;
+        x1.fillRect(0, y, 256, 1);
+      }
+      root.setProperty('--tex-alu', `url(${c1.toDataURL()})`);
+
+      // Goma vulcanizada
+      const c2 = document.createElement('canvas'); c2.width = 64; c2.height = 64;
+      const x2 = c2.getContext('2d');
+      for (let i = 0; i < 360; i++) {
+        x2.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.30)';
+        x2.beginPath(); x2.arc(Math.random()*64, Math.random()*64, 0.8 + Math.random()*1.3, 0, Math.PI*2); x2.fill();
+      }
+      root.setProperty('--tex-rubber', `url(${c2.toDataURL()})`);
+
+      // Resina ABS
+      const c3 = document.createElement('canvas'); c3.width = 160; c3.height = 160;
+      const x3 = c3.getContext('2d');
+      const img = x3.createImageData(160, 160);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.random() > 0.5 ? 255 : 20;
+        img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = Math.floor(Math.random()*10);
+      }
+      x3.putImageData(img, 0, 0);
+      root.setProperty('--tex-resin', `url(${c3.toDataURL()})`);
+
+      // Recubrimiento en polvo
+      const c4 = document.createElement('canvas'); c4.width = 128; c4.height = 128;
+      const x4 = c4.getContext('2d');
+      for (let i = 0; i < 1200; i++) {
+        x4.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(18,24,36,0.075)';
+        x4.fillRect(Math.random()*128, Math.random()*128, 1.4, 1.4);
+      }
+      root.setProperty('--tex-powder', `url(${c4.toDataURL()})`);
+
+      // Papel algodón técnico
+      const c5 = document.createElement('canvas'); c5.width = 180; c5.height = 180;
+      const x5 = c5.getContext('2d');
+      for (let i = 0; i < 900; i++) {
+        x5.fillStyle = i % 2 === 0 ? 'rgba(120,104,78,0.045)' : 'rgba(255,252,245,0.09)';
+        x5.fillRect(Math.random()*180, Math.random()*180, 1.5, 1.5);
+      }
+      root.setProperty('--tex-paper', `url(${c5.toDataURL()})`);
+    } catch (_) {}
+
+    // Tornillos en el chasis .pm-shell
+    const shell = document.querySelector('.pm-shell');
+    if (shell && !shell.querySelector(':scope > .screw-steel')) {
+      ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
+        const s = document.createElement('span');
+        s.className = `screw-steel ${pos}`;
+        let ang = 0;
+        s.addEventListener('click', () => { ang += 45; s.style.transform = `rotate(${ang}deg)`; playSfx(1350, 0.015); });
+        shell.appendChild(s);
+      });
+    }
+
+    // Reordenar portada: Hero #herramientas arriba, ¿Cachai o no? inmediatamente debajo
+    const hero = document.getElementById('herramientas');
+    const daily = document.getElementById('pm-cachai-daily-home');
+    if (hero && daily && daily.parentNode === hero.parentNode && daily.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      daily.parentNode.insertBefore(hero, daily);
+    }
+
+    // Inyectar contenedor derecho en .pm-header-top para Avatar + SFX + Menú
+    const headerTop = document.querySelector('.pm-header-top');
+    if (headerTop && !headerTop.querySelector('.pm-header-right')) {
+      const right = document.createElement('div');
+      right.className = 'pm-header-right';
+      const sfxWrap = document.createElement('div');
+      sfxWrap.className = 'well-powder pm-sfx-wrap';
+      sfxWrap.style.cssText = 'display:inline-flex;align-items:center;gap:7px;padding:5px 10px;';
+      sfxWrap.innerHTML = '<span class="engraved-alu">SFX</span><button id="pm-sw-sfx" class="sw3d on" type="button" aria-label="Activar o silenciar sonido mecánico"><span class="sw3d-ball"></span></button>';
+      right.appendChild(sfxWrap);
+      const toggle = document.getElementById('pm-menu-toggle');
+      if (toggle) right.appendChild(toggle);
+      headerTop.appendChild(right);
+
+      const swSfx = document.getElementById('pm-sw-sfx');
+      if (swSfx) {
+        swSfx.addEventListener('click', () => {
+          sfxOn = !sfxOn;
+          swSfx.classList.toggle('on', sfxOn);
+          if (sfxOn) playSfx(820, 0.028);
+        });
+      }
+    }
+
+    // Luz direccional compartida (pausada en reposo y cuando document.hidden)
+    let targetLx = -0.60, targetLy = -0.60, curLx = -0.60, curLy = -0.60;
+    window.addEventListener('pointermove', (e) => {
+      targetLx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+      targetLy = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+    }, { passive: true });
+    function tickLight() {
+      if (!document.hidden && Math.abs(targetLx - curLx) + Math.abs(targetLy - curLy) > 0.0008) {
+        curLx += (targetLx - curLx) * 0.10;
+        curLy += (targetLy - curLy) * 0.10;
+        root.setProperty('--lx', curLx.toFixed(3));
+        root.setProperty('--ly', curLy.toFixed(3));
+        if (window.__pmGlState) {
+          window.__pmGlState.mouseX = curLx;
+          window.__pmGlState.mouseY = curLy;
+        }
+      }
+      requestAnimationFrame(tickLight);
+    }
+    requestAnimationFrame(tickLight);
+  }
+
+  /* 2. Odómetro Mecánico 3D para Mates Servidos */
+  function mountOdometerMates(baseCount) {
+    const el = document.getElementById('pm-led-counter');
+    const btn = document.getElementById('pm-btn-mate');
+    if (!el) return;
+    let mates = Number(localStorage.getItem('pm_mates_count') || baseCount || 4821);
+    if (!Number.isFinite(mates) || mates < (baseCount || 4821)) mates = baseCount || 4821;
+
+    el.className = 'odometer-box';
+    el.setAttribute('aria-label', 'Contador mecánico de mates servidos');
+    el.innerHTML = String(mates).padStart(6, '0').split('').map((d, idx) =>
+      `<span class="odo-digit${idx === 5 ? ' is-tenths' : ''}">${d}</span>`
+    ).join('');
+
+    function renderOdo(val, animate) {
+      const digits = String(val).padStart(6, '0').split('');
+      const spans = el.querySelectorAll('.odo-digit');
+      digits.forEach((d, idx) => {
+        if (spans[idx] && spans[idx].textContent !== d) {
+          spans[idx].textContent = d;
+          if (animate) {
+            spans[idx].classList.add('roll');
+            setTimeout(() => spans[idx].classList.remove('roll'), 160);
+          }
+        }
+      });
+    }
+
+    if (btn && !btn.dataset.pmOdoBound) {
+      btn.dataset.pmOdoBound = '1';
+      btn.className = 'btn-matte orange';
+      btn.style.cssText = 'width:auto;padding:8px 14px;font-size:12.5px;';
+      btn.addEventListener('click', () => {
+        mates++;
+        try { localStorage.setItem('pm_mates_count', String(mates)); } catch (_) {}
+        playSfx(940, 0.022);
+        setTimeout(() => playSfx(620, 0.018), 35);
+        renderOdo(mates, true);
+      });
+    }
+  }
+
+  /* 3. Consola Maestra v9.4 (Perilla WebGL 3D 1:1 + Visor 16:9 + Directorio ABS + Modal + Móvil) */
+  function buildHandHeightmapCanvas() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, 512, 512);
+    function rr(x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+      ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+      ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); ctx.fill();
+    }
+    function drawHand() {
+      ctx.save(); ctx.translate(256, 266); ctx.rotate(-17*Math.PI/180); ctx.scale(3.65, 3.65); ctx.translate(-48.5, -55);
+      ctx.fillStyle = '#ffffff';
+      rr(23.5, 29, 9.5, 31, 4.75); rr(35.2, 19, 10.0, 41, 5.0); rr(47.3, 16, 10.0, 44, 5.0); rr(59.4, 22, 9.5, 38, 4.75);
+      ctx.beginPath(); ctx.moveTo(23.5,52); ctx.quadraticCurveTo(23.5,48,46.2,48); ctx.quadraticCurveTo(68.9,48,68.9,52);
+      ctx.lineTo(68.9,71); ctx.quadraticCurveTo(68.9,87,53,87); ctx.lineTo(39.5,87); ctx.quadraticCurveTo(23.5,87,23.5,71); ctx.closePath(); ctx.fill();
+      rr(33.5, 78, 25.5, 16, 6);
+      ctx.save(); ctx.translate(64.5, 73); ctx.rotate(42*Math.PI/180); ctx.translate(-64.5, -73); rr(59, 42, 11, 36, 5.5); ctx.restore();
+      ctx.restore();
+    }
+    ctx.filter = 'blur(5.0px)'; drawHand();
+    ctx.filter = 'blur(1.4px)'; drawHand();
+    ctx.filter = 'none';
+    return c;
+  }
+
+  function mountV94Showcase(tools, categories, activeFilter) {
+    const slot = document.getElementById('pm-tools-slot');
+    if (!slot || !Array.isArray(tools) || !tools.length) return;
+
+    const accentByTheme = { orange: '#b53d0c', red: '#b82225', blue: '#1d7286', green: '#8dc42c', yellow: '#e0b434' };
+    const catNames = {};
+    (categories || []).forEach((c) => { catNames[c.id] = c.shortTitle || c.title; });
+
+    const allApps = tools.map((t) => {
+      const id = t.id || 'tool';
+      const imgs = [1, 2, 3].map((n) => `${id}-${n}.webp`);
+      if (id === 'cubicacion') imgs.splice(0, 2, 'cubicacion-2.webp', 'cubicacion-1.webp');
+      if (id === 'ferre-de-julio') imgs.splice(0, 3, 'ferre-de-julio-3.webp', 'ferre-de-julio-1.webp', 'ferre-de-julio-2.webp');
+      return {
+        id,
+        cat: t.category || 'creadores',
+        catLabel: catNames[t.category] || 'Herramientas',
+        title: t.title || id,
+        badge: t.badge || 'Gratis',
+        accent: accentByTheme[t.theme] || '#1d7286',
+        lightText: t.theme === 'green' || t.theme === 'yellow',
+        tech: t.tech || '',
+        desc: t.description || '',
+        url: t.url || '#',
+        imgs
+      };
+    });
+
+    let currentCat = activeFilter || 'all';
+    let filtered = currentCat === 'all' ? [...allApps] : allApps.filter((a) => a.cat === currentCat);
+    if (!filtered.length) filtered = [...allApps];
+    let activeIdx = Math.min(Math.floor(filtered.length / 2), filtered.length - 1);
+    const dimIdx = filtered.findIndex((a) => a.id === 'dimensionador');
+    if (currentCat === 'all' && dimIdx >= 0) activeIdx = dimIdx;
+
+    let drag = false, startY = 0, startIdx = 0, startPointerDeg = 0, movedDuringDrag = false;
+    const glState = window.__pmGlState = {
+      angle: 0, targetAngle: 0, mouseX: -0.60, mouseY: -0.60,
+      knobColor: [0.90, 0.43, 0.22], chassisColor: [0.80, 0.82, 0.86],
+      reliefSign: 1.0, needsRender: true
+    };
+
+    slot.innerHTML = `
+      <div class="pm-v94-showcase">
+        <div id="candy-box" class="resin-3d concrete pm-v94-dial-box">
+          <span class="screw-steel tl"></span><span class="screw-steel tr"></span>
+          <span class="screw-steel bl"></span><span class="screw-steel br"></span>
+
+          <div class="knob-desk-head" style="display:flex;align-items:center;justify-content:space-between;padding:0 6px;">
+            <span class="engraved-plum" style="font-size:10px;">CONTROL · PM3D</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#161b24;">
+              <span class="led-3d"></span>
+              <span class="t-mono" style="font-size:9.5px;font-weight:800;color:#fff;letter-spacing:0.1em;">ACTIVO</span>
+            </div>
+          </div>
+
+          <div class="knob-desk-arrow" style="display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span class="t-hand" style="font-size:21px;color:#161b24;transform:rotate(-1deg);">¡gira la manito!</span>
+            <svg width="24" height="18" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+              <path d="M3 4 C 14 2, 22 7, 21 18" stroke="#161b24" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M16 14 L 21 19 L 25 13" stroke="#161b24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="knob-col-wrap">
+            <div id="gl-knob-wrap" class="gl-knob-wrap" role="slider" tabindex="0" aria-label="Selector giratorio de aplicaciones" aria-valuemin="1" aria-valuemax="${filtered.length}" aria-valuenow="${activeIdx + 1}" title="Gira la manito o usa flechas ← →">
+              <canvas id="knob-gl" width="432" height="432"></canvas>
+            </div>
+            <div class="knob-desk-ticks" style="display:flex;align-items:center;justify-content:space-between;padding:0 14px;margin-top:6px;">
+              <span class="t-mono engraved-plum" style="font-size:11px;">01</span>
+              <span class="t-mono engraved-plum" style="font-size:9.5px;">DIAL SELECTOR</span>
+              <span id="dial-max-lbl" class="t-mono engraved-plum" style="font-size:11px;">${String(filtered.length).padStart(2,'0')}</span>
+            </div>
+          </div>
+
+          <div class="retazo-plate" style="padding:8px 12px;text-align:center;">
+            <div class="t-mono" style="font-size:9px;font-weight:700;color:#475569;letter-spacing:0.08em;margin-bottom:2px;">HERRAMIENTA SELECCIONADA</div>
+            <div id="knob-tool-name" class="t-allo-round" style="font-size:15px;font-weight:900;color:#11141a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+          </div>
+
+          <div class="knob-controls-row" style="display:grid;grid-template-columns:7fr 5fr;gap:8px;align-items:stretch;">
+            <div class="oled-step">
+              <button id="btn-prev" class="st-btn" type="button" aria-label="Aplicación anterior">‹</button>
+              <div style="text-align:center;padding:0 4px;">
+                <div id="oled-num" class="t-mono" style="font-size:19px;font-weight:900;color:#d8ff96;line-height:1;">01</div>
+                <div id="oled-sub" class="t-mono" style="font-size:8.5px;font-weight:700;color:#d8ff96;letter-spacing:0.08em;margin-top:2px;">DE ${filtered.length} APPS</div>
+              </div>
+              <button id="btn-next" class="st-btn" type="button" aria-label="Siguiente aplicación">›</button>
+            </div>
+            <div class="color-on-box" style="border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,0.9);border:1px solid rgba(22,27,36,0.18);">
+              <span class="t-mono" style="font-size:8.5px;font-weight:800;color:#161b24;letter-spacing:0.06em;">MODO CANDY</span>
+              <button id="sw-candy" class="sw3d" type="button" aria-label="Activar modo edición Candy"><span class="sw3d-ball"></span></button>
+            </div>
+          </div>
+
+          <div class="knob-desk-ticks" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,0.10);border:1px solid rgba(255,255,255,0.30);">
+            <span id="knob-cat-code" class="t-mono" style="font-size:9.5px;font-weight:800;color:#161b24;">MOD · CHASQUILLA</span>
+            <span class="t-mono" style="font-size:9.5px;font-weight:700;color:#161b24;">RUEDA / ← →</span>
+          </div>
+        </div>
+
+        <div class="pm-v94-stage-col">
+          <div class="cf-stage-frame" id="cf-stage">
+            <div class="cf-horizon"></div>
+            <div class="cf-floor-sheen"></div>
+            <div class="cf-viewport" id="cf-viewport"></div>
+            <div class="cf-footer">
+              <div class="cf-footer-info">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <span id="cf-active-badge" class="t-mono" style="font-size:10px;font-weight:800;text-transform:uppercase;padding:2px 8px;border-radius:6px;"></span>
+                  <span id="cf-active-cat" class="t-mono" style="font-size:10px;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.06em;"></span>
+                </div>
+                <div id="cf-active-title" class="cf-footer-title"></div>
+                <p id="cf-active-desc" class="cf-footer-desc"></p>
+                <div id="cf-active-chips" class="cf-footer-chips"></div>
+              </div>
+              <div class="cf-footer-actions">
+                <div class="matte-well dark" style="padding:5px;"><button id="cf-open-btn" type="button" class="btn-matte lime" style="font-size:13px;padding:10px 14px;">abrir ficha ↗</button></div>
+                <div class="cf-nav-pair">
+                  <div class="matte-well" style="padding:2px;"><button id="cf-prev-btn" type="button" class="btn-matte dark" style="font-size:12px;padding:6px;">‹ Ant.</button></div>
+                  <div class="matte-well" style="padding:2px;"><button id="cf-next-btn" type="button" class="btn-matte dark" style="font-size:12px;padding:6px;">Sig. ›</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mob-carousel-wrap">
+            <div style="padding:10px 14px 0;display:flex;align-items:center;justify-content:space-between;">
+              <span class="t-mono" style="font-size:10px;font-weight:700;color:#86efac;">DESLIZA ← → O TOCA PARA VER</span>
+              <span id="mob-count-pill" class="t-mono" style="font-size:10px;font-weight:800;color:#fff;">01 / ${filtered.length}</span>
+            </div>
+            <div id="mob-snap-track" class="mob-snap-track"></div>
+            <div style="padding:4px 14px 12px;">
+              <div class="matte-well dark" style="padding:4px;"><button id="mob-open-btn" type="button" class="btn-matte lime" style="font-size:14px;padding:10px;">abrir ficha ↗</button></div>
+            </div>
+          </div>
+
+          <div class="pm-v94-rail-row">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span id="prog-counter" class="t-mono" style="font-size:11px;font-weight:800;color:#141820;">01 / ${filtered.length}</span>
+              <div id="prog-rail" class="prog-rail"></div>
+            </div>
+            <div class="matte-well" style="padding:3px;">
+              <button id="btn-toggle-dir" type="button" class="btn-matte steel" style="font-size:12px;padding:6px 12px;width:auto;" aria-expanded="false" aria-controls="dir-panel">
+                <span>Ver directorio ordenado (${allApps.length})</span>
+                <span id="dir-caret">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dir-panel" class="dir-panel" aria-label="Directorio ordenado de aplicaciones">
+            <div class="dir-grid" id="dir-grid"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Modal único reutilizable
+    let modal = document.getElementById('pm-v94-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'pm-v94-modal';
+      modal.className = 'app-modal-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = `
+        <div class="app-modal-card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(17,20,26,0.12);padding-bottom:12px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span id="pm-m-badge" class="t-mono" style="font-size:10px;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:6px;"></span>
+                <span id="pm-m-cat" class="engraved-alu"></span>
+              </div>
+              <h2 id="pm-m-title" style="font-size:24px;font-weight:900;margin:6px 0 0;color:#11141a;"></h2>
+            </div>
+            <div class="matte-well" style="padding:3px;flex-shrink:0;"><button id="pm-m-close" type="button" class="btn-matte dark" style="font-size:12px;padding:6px 12px;">✕ Cerrar</button></div>
+          </div>
+          <div class="app-modal-grid">
+            <div>
+              <div style="border-radius:16px;overflow:hidden;background:#101c20;border:2px solid #263038;aspect-ratio:16/10;position:relative;">
+                <img id="pm-m-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              </div>
+              <div id="pm-m-thumbs" class="app-modal-thumbs"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div class="paper-sheet" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+                <div class="engraved-alu">ESPECIFICACIONES TÉCNICAS</div>
+                <div id="pm-m-tech" class="t-mono" style="font-size:11.5px;font-weight:700;color:#114d3d;"></div>
+                <p id="pm-m-desc" style="font-size:13.5px;color:#1e1b16;margin:0;line-height:1.55;"></p>
+                <div class="t-hand" style="font-size:18px;color:#9c2a12;">Gratis, directo en tu navegador y hecha en Chile.</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="matte-well dark" style="padding:5px;"><a id="pm-m-link" href="#" class="btn-matte lime pm-tool-link" style="font-size:15px;padding:12px;">abrir herramienta →</a></div>
+                <div class="cf-nav-pair">
+                  <div class="matte-well" style="padding:3px;"><button id="pm-m-prev" type="button" class="btn-matte steel" style="font-size:12px;">← Anterior</button></div>
+                  <div class="matte-well" style="padding:3px;"><button id="pm-m-next" type="button" class="btn-matte steel" style="font-size:12px;">Siguiente →</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    const knobWrap = document.getElementById('gl-knob-wrap');
+    const cfViewport = document.getElementById('cf-viewport');
+    const mobTrack = document.getElementById('mob-snap-track');
+    const progRail = document.getElementById('prog-rail');
+    const dirGrid = document.getElementById('dir-grid');
+
+    // WebGL 3D Manito Knob (pausado cuando quieto o document.hidden)
+    (function initGL() {
+      const canvas = document.getElementById('knob-gl');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+      if (!gl) return;
+      const vs = `attribute vec2 aPos; varying vec2 vUv; void main(){ vUv=aPos; gl_Position=vec4(aPos,0.0,1.0); }`;
+      const fs = `
+        precision highp float; varying vec2 vUv;
+        uniform float uAngle; uniform vec2 uLight; uniform vec3 uKnobCol; uniform vec3 uBaseCol; uniform float uReliefSign; uniform sampler2D uHandTex;
+        float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123); }
+        mat2 rot2(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+        float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0); }
+        float sampleHandRelief(vec3 q){
+          float r=length(q.xy); float capMask=smoothstep(0.365,0.325,r)*smoothstep(0.06,0.16,q.z);
+          if(capMask<=0.001) return 0.0;
+          vec2 uv=vec2(q.x/0.72+0.5, 0.5-q.y/0.72);
+          return texture2D(uHandTex, clamp(uv,0.0,1.0)).r*capMask;
+        }
+        float sampleRadialTicks(vec3 p){
+          float r=length(p.xy); if(r<0.74||r>0.94) return 0.0;
+          float topAng=atan(p.x,p.y); if(abs(topAng)>2.40) return 0.0;
+          float stepA=0.1570796; float idx=clamp(floor(topAng/stepA+0.5),-15.0,15.0);
+          float tickAng=idx*stepA; vec2 dir=vec2(sin(tickAng),cos(tickAng)), tanv=vec2(cos(tickAng),-sin(tickAng));
+          float tr=dot(p.xy,dir), tt=abs(dot(p.xy,tanv));
+          float rem=mod(idx+15.0+0.5,5.0)-0.5; float isMaj=1.0-step(0.15,abs(rem));
+          float rMin=0.785, rMax=mix(0.865,0.908,isMaj), tHalf=mix(0.0075,0.0115,isMaj);
+          float inR=smoothstep(rMin-0.009,rMin+0.006,tr)*(1.0-smoothstep(rMax-0.006,rMax+0.009,tr));
+          float inT=1.0-smoothstep(tHalf*0.35,tHalf+0.007,tt);
+          return inR*inT*mix(0.015,0.022,isMaj);
+        }
+        vec2 mapScene(vec3 p){
+          float rXY=length(p.xy); float socketDip=smoothstep(0.75,0.67,rXY)*0.15; float tickDip=sampleRadialTicks(p);
+          vec2 res=vec2(p.z+0.18+socketDip+tickDip, tickDip>0.005?4.0:1.0);
+          vec3 q=p; q.xy=rot2(-uAngle)*q.xy;
+          float hNorm=clamp((q.z+0.28)/0.48,0.0,1.0); float ang=atan(q.y,q.x);
+          float rad=mix(0.64,0.535,hNorm)+0.029*cos(24.0*ang)*smoothstep(0.94,0.56,hNorm);
+          vec2 dCyl=vec2(length(q.xy)-rad, abs(q.z+0.04)-0.215);
+          float dKnob=min(max(dCyl.x,dCyl.y),0.0)+length(max(dCyl,0.0))-0.042;
+          dKnob-=0.016*(1.0-smoothstep(0.0,0.50,rXY))*smoothstep(0.08,0.22,p.z);
+          float handH=sampleHandRelief(q); dKnob+=handH*0.032*uReliefSign;
+          float dNotch=sdBox(q-vec3(0.0,0.445,0.218),vec3(0.025,0.072,0.038))-0.007;
+          float knobMat=handH>0.28?5.0:2.0;
+          if(-dNotch>dKnob){ dKnob=-dNotch; knobMat=3.0; }
+          if(dKnob<res.x) res=vec2(dKnob,knobMat);
+          return res;
+        }
+        vec3 calcNormal(vec3 p){ vec2 e=vec2(0.0020,-0.0020); return normalize(e.xyy*mapScene(p+e.xyy).x+e.yyx*mapScene(p+e.yyx).x+e.yxy*mapScene(p+e.yxy).x+e.xxx*mapScene(p+e.xxx).x); }
+        float softShadow(vec3 ro, vec3 rd){ float res=1.0,t=0.02; for(int i=0;i<24;i++){ float h=mapScene(ro+rd*t).x; if(h<0.001) return 0.0; res=min(res,8.0*h/t); t+=clamp(h*0.72,0.010,0.09); if(t>1.6) break; } return clamp(res,0.0,1.0); }
+        float calcAO(vec3 p, vec3 n){ float occ=0.0,sca=1.0; for(int i=0;i<5;i++){ float h=0.015+0.040*float(i); occ+=(h-mapScene(p+h*n).x)*sca; sca*=0.72; } return clamp(1.0-2.8*occ,0.0,1.0); }
+        void main(){
+          float edgeMask=smoothstep(0.995,0.87,length(vUv)); if(edgeMask<=0.001) discard;
+          vec3 ro=vec3(0.0,-0.18,2.55), ta=vec3(0.0), fw=normalize(ta-ro), rt=normalize(cross(fw,vec3(0.0,1.0,0.0))), up=cross(rt,fw);
+          vec3 rd=normalize(vUv.x*0.96*rt+vUv.y*0.96*up+2.15*fw);
+          float t=0.0, mat=0.0;
+          for(int i=0;i<78;i++){ vec2 h=mapScene(ro+rd*t); if(h.x<0.0010){ mat=h.y; break; } t+=h.x*0.62; if(t>5.0) break; }
+          vec3 p=ro+rd*t, n=calcNormal(p), qM=p; if(mat>1.5) qM.xy=rot2(-uAngle)*qM.xy;
+          float g1=hash(floor(qM.xy*185.0)), g2=hash(floor(qM.xy*185.0+vec2(17.0,31.0)));
+          vec3 microN=normalize(n+vec3(g1-0.5,g2-0.5,0.0)*(mat<1.5?0.022:0.028));
+          vec3 lightDir=normalize(vec3(uLight.x*1.45,-uLight.y*1.45,2.20)), fillDir=normalize(vec3(-uLight.x*0.85,uLight.y*0.75,1.15));
+          float diff=max(dot(microN,lightDir),0.0), fill=max(dot(microN,fillDir),0.0)*0.26, sh=softShadow(p+n*0.007,lightDir), ao=calcAO(p,n);
+          vec3 hVec=normalize(lightDir-rd); float spec=pow(max(dot(microN,hVec),0.0),22.0)*0.28*sh, fres=pow(1.0-max(dot(n,-rd),0.0),3.2)*0.18;
+          if(mat<1.5){ spec=0.0; fres=0.0; }
+          vec3 albedo=uBaseCol;
+          if(mat>1.5&&mat<2.5) albedo=uKnobCol;
+          if(mat>2.5&&mat<3.5) albedo=vec3(0.06,0.03,0.08);
+          if(mat>3.5&&mat<4.5) albedo=uBaseCol*0.18;
+          if(mat>4.5){ vec3 qH=p; qH.xy=rot2(-uAngle)*qH.xy; float hh=sampleHandRelief(qH); albedo=uReliefSign>0.0?mix(uKnobCol,uKnobCol*0.50,smoothstep(0.26,0.78,hh)):mix(uKnobCol,min(uKnobCol*1.10,vec3(0.98)),smoothstep(0.28,0.80,hh)); }
+          if(mat<1.5) albedo=mix(albedo,albedo*0.26,smoothstep(0.75,0.62,length(p.xy)));
+          vec3 col=albedo*(0.31*ao+0.78*diff*(0.28+0.72*sh)+fill*ao)+vec3(1.0,0.98,0.96)*(spec+fres*ao*0.50);
+          col=pow(clamp(col,0.0,1.0),vec3(0.95));
+          float outAlpha=1.0;
+          if(mat<1.5){ float rBase=length(p.xy), socketA=smoothstep(0.76,0.70,rBase), shadowA=(1.0-sh)*0.58*smoothstep(0.98,0.78,rBase); outAlpha=clamp(max(socketA,shadowA),0.0,1.0); if(socketA<0.5) col=uBaseCol*0.15; }
+          gl_FragColor=vec4(col,outAlpha*edgeMask);
+        }`;
+      function comp(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+      const prog=gl.createProgram(); gl.attachShader(prog,comp(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,comp(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); gl.useProgram(prog);
+      const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const loc=gl.getAttribLocation(prog,'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      const tex=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,buildHandHeightmapCanvas());
+      const uAngle=gl.getUniformLocation(prog,'uAngle'), uLight=gl.getUniformLocation(prog,'uLight'), uKnobCol=gl.getUniformLocation(prog,'uKnobCol'), uBaseCol=gl.getUniformLocation(prog,'uBaseCol'), uReliefSign=gl.getUniformLocation(prog,'uReliefSign');
+      gl.uniform1i(gl.getUniformLocation(prog,'uHandTex'),0);
+
+      let lastMX = 99, lastMY = 99;
+      function drawGL() {
+        if (!document.body.contains(canvas)) return;
+        const aDiff = Math.abs(glState.targetAngle - glState.angle);
+        const lDiff = Math.abs(glState.mouseX - lastMX) + Math.abs(glState.mouseY - lastMY);
+        if (!document.hidden && (aDiff > 0.0005 || lDiff > 0.001 || glState.needsRender)) {
+          const snapSpeed = drag ? 1.0 : 0.58;
+          glState.angle += (glState.targetAngle - glState.angle) * snapSpeed;
+          if (Math.abs(glState.targetAngle - glState.angle) < 0.001) glState.angle = glState.targetAngle;
+          lastMX = glState.mouseX; lastMY = glState.mouseY; glState.needsRender = false;
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform1f(uAngle, glState.angle); gl.uniform2f(uLight, glState.mouseX, glState.mouseY);
+          gl.uniform3fv(uKnobCol, glState.knobColor); gl.uniform3fv(uBaseCol, glState.chassisColor);
+          gl.uniform1f(uReliefSign, glState.reliefSign);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        requestAnimationFrame(drawGL);
+      }
+      requestAnimationFrame(drawGL);
+    })();
+
+    function renderModal() {
+      const app = filtered[activeIdx]; if (!app) return;
+      const b = document.getElementById('pm-m-badge');
+      b.textContent = app.badge; b.style.background = app.accent; b.style.color = app.lightText ? '#111f02' : '#ffffff';
+      document.getElementById('pm-m-cat').textContent = app.catLabel;
+      document.getElementById('pm-m-title').textContent = app.title;
+      document.getElementById('pm-m-tech').textContent = app.tech;
+      document.getElementById('pm-m-desc').textContent = app.desc;
+      document.getElementById('pm-m-link').href = app.url;
+      const mainImg = document.getElementById('pm-m-img');
+      mainImg.src = PREVIEW_CDN + app.imgs[0]; mainImg.alt = app.title;
+      const thumbs = document.getElementById('pm-m-thumbs');
+      thumbs.innerHTML = app.imgs.map((f, i) => `
+        <button type="button" data-f="${f}" class="${i === 0 ? 'is-active' : ''}"><img src="${PREVIEW_CDN + f}" alt="Vista ${i+1}" loading="lazy" /></button>
+      `).join('');
+      thumbs.querySelectorAll('button').forEach((tb) => {
+        tb.addEventListener('click', () => {
+          playSfx(780, 0.018);
+          thumbs.querySelectorAll('button').forEach((x) => x.classList.remove('is-active'));
+          tb.classList.add('is-active');
+          mainImg.src = PREVIEW_CDN + tb.dataset.f;
+        });
+      });
+    }
+    function openModal() { playSfx(520, 0.04); renderModal(); modal.classList.add('open'); }
+    function closeModal() { playSfx(400, 0.025); modal.classList.remove('open'); }
+
+    function buildDom() {
+      cfViewport.innerHTML = filtered.map((app, i) => `
+        <div class="cf-card" data-cf-idx="${i}">
+          <div class="cf-face">
+            <img src="${PREVIEW_CDN + app.imgs[0]}" alt="${app.title}" width="424" height="238" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" />
+          </div>
+          <div class="cf-shadow"></div>
+          <div class="cf-reflect"><img src="${PREVIEW_CDN + app.imgs[0]}" alt="" loading="lazy" decoding="async" /></div>
+        </div>
+      `).join('');
+      cfViewport.querySelectorAll('.cf-card').forEach((c) => {
+        c.addEventListener('click', () => {
+          const i = Number(c.dataset.cfIdx);
+          if (i === activeIdx) openModal(); else setIdx(i, false);
+        });
+      });
+
+      mobTrack.innerHTML = filtered.map((app, i) => {
+        const chips = app.tech.split('·').slice(0, 2).map((t) => `<span class="pm-chip" style="font-size:9.5px;">${t.trim()}</span>`).join('');
+        return `
+          <article class="mob-card" data-mob-idx="${i}">
+            <div style="aspect-ratio:16/9;background:#101c20;overflow:hidden;">
+              <img src="${PREVIEW_CDN + app.imgs[0]}" alt="${app.title}" width="288" height="162" loading="${Math.abs(i - activeIdx) <= 1 ? 'eager' : 'lazy'}" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <div style="padding:11px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="t-mono" style="font-size:9px;font-weight:800;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:${app.accent};color:${app.lightText?'#111f02':'#fff'};">${app.badge}</span>
+                <span class="t-mono" style="font-size:9.5px;font-weight:700;color:#86efac;">${String(i+1).padStart(2,'0')}</span>
+              </div>
+              <div style="font-size:14px;font-weight:900;color:#fff;line-height:1.2;">${app.title}</div>
+              <p class="cf-footer-desc" style="font-size:11.5px;">${app.desc}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">${chips}</div>
+            </div>
+          </article>`;
+      }).join('');
+      mobTrack.querySelectorAll('.mob-card').forEach((c) => {
+        c.addEventListener('click', () => {
+          const i = Number(c.dataset.mobIdx);
+          if (i === activeIdx) openModal(); else setIdx(i, false);
+        });
+      });
+
+      progRail.innerHTML = filtered.map((app, i) => `<button type="button" class="prog-pip" data-pidx="${i}" aria-label="Ir a ${app.title}"></button>`).join('');
+      progRail.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setIdx(Number(b.dataset.pidx), false)));
+
+      const groups = [
+        { id: 'creadores', label: 'Maestros Creadores', color: '#b82225' },
+        { id: 'chasquilla', label: 'Maestros Chasquilla', color: '#1d7286' },
+        { id: 'datazos', label: 'Datazos Maestros', color: '#96720f' }
+      ];
+      dirGrid.innerHTML = groups.map((g) => {
+        const items = allApps.filter((a) => a.cat === g.id);
+        return `<div>
+          <div style="display:flex;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid rgba(17,20,26,0.14);">
+            <span style="width:9px;height:9px;border-radius:50%;background:${g.color};"></span>
+            <span class="t-mono" style="font-size:10.5px;font-weight:800;text-transform:uppercase;">${g.label}</span>
+          </div>
+          ${items.map((a, idx) => `<button type="button" class="dir-row" data-dir-id="${a.id}"><span class="dir-num t-mono" style="font-size:10px;color:#475569;">${String(idx+1).padStart(2,'0')}</span><span>${a.title}</span></button>`).join('')}
+        </div>`;
+      }).join('');
+      dirGrid.querySelectorAll('.dir-row').forEach((r) => {
+        r.addEventListener('mouseenter', () => {
+          const idx = filtered.findIndex((a) => a.id === r.dataset.dirId);
+          if (idx >= 0 && idx !== activeIdx) setIdx(idx, false);
+        });
+        r.addEventListener('click', () => {
+          const idx = filtered.findIndex((a) => a.id === r.dataset.dirId);
+          if (idx >= 0) { setIdx(idx, false); openModal(); }
+          else { const found = allApps.find((a) => a.id === r.dataset.dirId); if (found) window.location.href = found.url; }
+        });
+      });
+    }
+
+    let skipMobSync = false;
+    function update(scrollMob) {
+      const spreadX = 278;
+      cfViewport.querySelectorAll('.cf-card').forEach((card, i) => {
+        const diff = i - activeIdx, abs = Math.abs(diff);
+        card.classList.toggle('is-center', diff === 0);
+        if (abs > 2) {
+          card.style.opacity = '0'; card.style.pointerEvents = 'none';
+          card.style.transform = `translate3d(${Math.sign(diff)*(spreadX*2.1)}px,0,-240px) rotateY(${Math.sign(diff)*-48}deg) scale(0.74)`;
+          return;
+        }
+        const tx = diff === 0 ? 0 : Math.sign(diff)*(spreadX*0.92 + (abs - 1)*(spreadX*0.42));
+        const tz = diff === 0 ? 72 : -85 - (abs - 1)*60;
+        const ry = diff === 0 ? 0 : Math.sign(diff)*(-34 - (abs - 1)*10);
+        const sc = diff === 0 ? 1.0 : Math.max(0.76, 0.84 - (abs - 1)*0.08);
+        const op = diff === 0 ? 1 : Math.max(0.28, 0.72 - (abs - 1)*0.34);
+        const br = diff === 0 ? 1 : Math.max(0.58, 0.78 - (abs - 1)*0.16);
+        card.style.opacity = String(op); card.style.pointerEvents = 'auto';
+        card.style.zIndex = String(30 - abs); card.style.filter = `brightness(${br})`;
+        card.style.transform = `translate3d(${tx}px,0,${tz}px) rotateY(${ry}deg) scale(${sc})`;
+      });
+
+      const mCards = mobTrack.querySelectorAll('.mob-card');
+      mCards.forEach((c, i) => c.classList.toggle('is-active', i === activeIdx));
+      if (scrollMob && mCards[activeIdx]) {
+        skipMobSync = true;
+        const c = mCards[activeIdx];
+        mobTrack.scrollTo({ left: Math.max(0, c.offsetLeft - (mobTrack.clientWidth - c.clientWidth)/2), behavior: 'smooth' });
+        setTimeout(() => { skipMobSync = false; }, 380);
+      }
+
+      const app = filtered[activeIdx]; if (!app) return;
+      const denom = Math.max(1, filtered.length - 1);
+      glState.targetAngle = (-135 + (activeIdx / denom) * 270) * Math.PI / 180;
+      glState.needsRender = true;
+
+      knobWrap.setAttribute('aria-valuemax', String(filtered.length));
+      knobWrap.setAttribute('aria-valuenow', String(activeIdx + 1));
+      knobWrap.setAttribute('aria-valuetext', app.title);
+
+      const idxStr = String(activeIdx + 1).padStart(2, '0');
+      const totStr = String(filtered.length).padStart(2, '0');
+      document.getElementById('knob-tool-name').textContent = app.title.toLowerCase() + '.';
+      document.getElementById('knob-cat-code').textContent = `MOD · ${app.cat.toUpperCase()}`;
+      document.getElementById('oled-num').textContent = idxStr;
+      document.getElementById('oled-sub').textContent = `DE ${totStr} APPS`;
+      document.getElementById('dial-max-lbl').textContent = totStr;
+      document.getElementById('prog-counter').textContent = `${idxStr} / ${totStr}`;
+      document.getElementById('mob-count-pill').textContent = `${idxStr} / ${totStr}`;
+
+      const badge = document.getElementById('cf-active-badge');
+      badge.textContent = app.badge; badge.style.background = app.accent; badge.style.color = app.lightText ? '#111f02' : '#ffffff';
+      document.getElementById('cf-active-cat').textContent = app.catLabel;
+      document.getElementById('cf-active-title').textContent = app.title;
+      document.getElementById('cf-active-desc').textContent = app.desc;
+      document.getElementById('cf-active-chips').innerHTML = app.tech.split('·').slice(0, 3).map((t) => `<span class="pm-chip">${t.trim()}</span>`).join('');
+
+      progRail.querySelectorAll('.prog-pip').forEach((p, i) => p.classList.toggle('is-active', i === activeIdx));
+      dirGrid.querySelectorAll('.dir-row').forEach((r) => r.classList.toggle('is-active', r.dataset.dirId === app.id));
+    }
+
+    function setIdx(idx, silent) {
+      const cl = Math.max(0, Math.min(filtered.length - 1, Math.round(idx)));
+      if (cl === activeIdx && !silent) return;
+      activeIdx = cl;
+      update(true);
+      if (!silent) playSfx(920, 0.016);
+    }
+    function step(delta) { setIdx((activeIdx + delta + filtered.length) % filtered.length, false); }
+
+    // Arrastre angular relativo sin salto inicial + teclado ARIA slider
+    function pointerAngleDeg(clientX, clientY) {
+      const rect = knobWrap.getBoundingClientRect();
+      return Math.atan2(clientX - (rect.left + rect.width / 2), -(clientY - (rect.top + rect.height / 2))) * (180 / Math.PI);
+    }
+    knobWrap.addEventListener('pointerdown', (e) => {
+      drag = true; movedDuringDrag = false; startY = e.clientY; startIdx = activeIdx;
+      startPointerDeg = pointerAngleDeg(e.clientX, e.clientY);
+      knobWrap.setPointerCapture(e.pointerId);
+    });
+    knobWrap.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (Math.abs(e.clientY - startY) > 4 || Math.abs(e.movementX) > 2) movedDuringDrag = true;
+      const rect = knobWrap.getBoundingClientRect();
+      const dist = Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2));
+      let nextIdx;
+      if (dist > 36) {
+        let deltaDeg = pointerAngleDeg(e.clientX, e.clientY) - startPointerDeg;
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+        nextIdx = startIdx + Math.round(deltaDeg / (270 / Math.max(1, filtered.length - 1)));
+      } else {
+        nextIdx = startIdx + (startY - e.clientY) / 18;
+      }
+      setIdx(nextIdx, false);
+    });
+    knobWrap.addEventListener('pointerup', () => { if (drag && !movedDuringDrag) step(1); drag = false; glState.needsRender = true; });
+    knobWrap.addEventListener('pointercancel', () => { drag = false; glState.needsRender = true; });
+    knobWrap.addEventListener('wheel', (e) => { e.preventDefault(); step(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    knobWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); step(-1); }
+      if (e.key === 'Home') { e.preventDefault(); setIdx(0, false); }
+      if (e.key === 'End') { e.preventDefault(); setIdx(filtered.length - 1, false); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => step(-1));
+    document.getElementById('btn-next').addEventListener('click', () => step(1));
+    document.getElementById('cf-prev-btn').addEventListener('click', () => step(-1));
+    document.getElementById('cf-next-btn').addEventListener('click', () => step(1));
+    document.getElementById('cf-open-btn').addEventListener('click', openModal);
+    document.getElementById('mob-open-btn').addEventListener('click', openModal);
+
+    const swCandy = document.getElementById('sw-candy');
+    const candyBox = document.getElementById('candy-box');
+    let candyOn = false;
+    swCandy.addEventListener('click', () => {
+      candyOn = !candyOn;
+      swCandy.classList.toggle('on', candyOn);
+      candyBox.classList.toggle('concrete', !candyOn);
+      glState.chassisColor = candyOn ? [0.72, 0.52, 0.84] : [0.80, 0.82, 0.86];
+      glState.needsRender = true;
+      playSfx(candyOn ? 780 : 420, 0.03);
+    });
+
+    const dirPanel = document.getElementById('dir-panel');
+    const btnDir = document.getElementById('btn-toggle-dir');
+    btnDir.addEventListener('click', () => {
+      const open = dirPanel.classList.toggle('open');
+      btnDir.setAttribute('aria-expanded', String(open));
+      document.getElementById('dir-caret').textContent = open ? '▴' : '▾';
+      playSfx(740, 0.02);
+    });
+
+    let mobTimer = null;
+    mobTrack.addEventListener('scroll', () => {
+      if (skipMobSync) return;
+      clearTimeout(mobTimer);
+      mobTimer = setTimeout(() => {
+        const center = mobTrack.scrollLeft + mobTrack.clientWidth / 2;
+        let best = activeIdx, bestD = Infinity;
+        mobTrack.querySelectorAll('.mob-card').forEach((c, i) => {
+          const d = Math.abs((c.offsetLeft + c.clientWidth / 2) - center);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        if (best !== activeIdx) { activeIdx = best; update(false); playSfx(900, 0.014); }
+      }, 65);
+    }, { passive: true });
+
+    document.getElementById('pm-m-close').onclick = closeModal;
+    document.getElementById('pm-m-prev').onclick = () => { step(-1); renderModal(); };
+    document.getElementById('pm-m-next').onclick = () => { step(1); renderModal(); };
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+    // Conectar buscador Dymo en vivo al dial si estamos en portada
+    const searchInput = document.getElementById('pm-search-input');
+    if (searchInput && !searchInput.dataset.pmV94Bound) {
+      searchInput.dataset.pmV94Bound = '1';
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) return;
+        const idx = filtered.findIndex((a) => (a.title + ' ' + a.tech + ' ' + a.desc).toLowerCase().includes(q));
+        if (idx >= 0) setIdx(idx, true);
+      });
+    }
+
+    buildDom();
+    update(false);
+  }
+
+  window.__pmV94 = { initHardwareEnvironment, mountOdometerMates, mountV94Showcase };
+})();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

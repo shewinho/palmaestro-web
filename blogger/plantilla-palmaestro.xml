@@ -103,7 +103,7 @@
   <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://shewinho.github.io' rel='preconnect'/>
   <link href='https://script.google.com' rel='dns-prefetch'/>
-  <link as='font' crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/joshpuckett/allo@main/fonts/web/AlloVariable.woff2' rel='preload' type='font/woff2'/>
+  <link as='font' crossorigin='anonymous' href='https://cdn.jsdelivr.net/npm/allo-font@1.2.5/fonts/webfonts/AlloVariable.woff2' rel='preload' type='font/woff2'/>
 
   <!-- Datos estructurados SEO 100% válidos (sin CDATA para compatibilidad total con Google Schema Validator) -->
   <script type='application/ld+json'>
@@ -308,7 +308,10 @@
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9992214889101486'/>
 
   <!-- Estética compartida desde tu repositorio GitHub (shewinho/palmaestro-web) -->
-  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261217' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
+  <link href='https://shewinho.github.io/palmaestro-web/theme/palmaestro-theme.css?v=20261225' rel='stylesheet'/>
 
   <!-- Skin mínimo requerido por Blogger -->
   <b:skin><![CDATA[
@@ -322,7 +325,6 @@
 
   <!-- ==================== CINTA DE OBRA / MARQUESINA ANIMADA ==================== -->
   <div class='pm-marquee-bar'>
-    <div class='pm-hazard'/>
     <div class='pm-marquee-view'>
       <div class='pm-marquee-track' id='pm-marquee-track'>
         <span>• MESÓN DIGITAL DE PA´L MAESTRO · HECHO EN CHILE</span>
@@ -501,7 +503,7 @@
               </div>
             </div>
 
-            <!-- Fallback semántico indexable por Google (reemplazado dinámicamente por palmaestro-ui.js) -->
+            <!-- Fallback semántico indexable por Google (reemplazado dinámicamente por palmaestro-ui.js?v=20261225) -->
             <div class='pm-tools-groups' id='pm-tools-slot'>
               <section class='pm-tool-group' id='creadores'>
                 <h3 class='pm-title-xl pm-group-title'>Herramientas para Maestros Creadores</h3>
@@ -789,7 +791,7 @@
 
   <!-- Scripts compartidos desde tu repositorio GitHub -->
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/loader/palmaestro-loader.js?v=20261217'/>
-  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261217'/>
+  <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-ui.js?v=20261225'/>
   <script defer='defer' src='https://shewinho.github.io/palmaestro-web/theme/palmaestro-assistant.js?v=20261217'/>
 </body>
 </html>

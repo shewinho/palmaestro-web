@@ -157,7 +157,7 @@ body {
 .pm-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .pm-btn:disabled { opacity: 0.48; cursor: not-allowed; }
 .pm-btn.yellow { background: var(--yellow); color: var(--ink); }
-.pm-btn.red { background: var(--red); color: #FFFFFF; }
+.pm-btn.red { background: #C92325; color: #FFFFFF; }
 .pm-btn.green { background: var(--green); color: var(--ink); }
 .pm-btn.blue { background: var(--blue); color: var(--ink); }
 .pm-btn.navy { background: var(--navy); color: #FFFFFF; }
@@ -394,7 +394,7 @@ body {
   font-size: 16px;
   box-shadow: 2.5px 2.5px 0 var(--ink);
 }
-.timer-num.urgent { background: var(--red); color: #FFFFFF; animation: pulseUrg 0.5s infinite; }
+.timer-num.urgent { background: #C92325; color: #FFFFFF; animation: pulseUrg 0.5s infinite; }
 @keyframes pulseUrg { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
 
 /* Alternativas */
@@ -450,12 +450,12 @@ body {
   color: #15803D;
 }
 .alt-btn.is-wrong {
-  background: var(--red);
+  background: #C92325;
   color: #FFFFFF;
 }
 .alt-btn.is-wrong .alt-key {
   background: #FFFFFF;
-  color: var(--red);
+  color: #C92325;
 }
 .alt-btn.is-hidden {
   display: none;
@@ -855,6 +855,8 @@ body.in-iframe .app-shell { padding-top: 12px; padding-bottom: 24px; }
   .quiz-stage { padding: 14px; }
 }
 </style>
+  <link rel="stylesheet" href="../theme/palmaestro-theme.css?v=20261225" />
+  <link rel="stylesheet" href="../theme/palmaestro-app-skin.css?v=20261225" />
 </head>
 <body>
 

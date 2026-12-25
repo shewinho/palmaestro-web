@@ -1,0 +1,345 @@
+/* ============================================================================
+   PA'L MAESTRO · ADAPTADOR MAESTRO PARA APPS Y PWA (palmaestro-app-skin.css · v9.4)
+   Aplica los 3 Materiales Oficiales, Botones Mate, Tabs LED y Avatar Claro
+   a las 15 aplicaciones de /apps/ y la PWA de /app/ sin romper su lógica JS.
+   ============================================================================ */
+
+/* 1. REMAPEO DE VARIABLES DE APPS AL DESIGN SYSTEM v9.4 */
+:root {
+  --ea-ink: #11141a;
+  --ea-muted: #475569;
+  --ea-paper: #dcdfe4;
+  --ea-card: #f7f4ec;
+  --ea-red: #b82225;
+  --ea-yellow: #e0b434;
+  --ea-blue: #1d7286;
+  --ea-orange: #b53d0c;
+  --ea-green: #8dc42c;
+  --ea-border: 1px solid rgba(255, 255, 255, 0.82);
+  --ea-shadow: 0 10px 22px rgba(16, 22, 32, 0.16), inset 1px 1px 0 rgba(255, 255, 255, 0.85);
+  --ea-shadow-sm: 0 4px 10px rgba(16, 22, 32, 0.14), inset 1px 1px 0 rgba(255, 255, 255, 0.82);
+
+  --yn-ink: #11141a;
+  --yn-muted: #475569;
+  --yn-paper: #dcdfe4;
+  --yn-card: #f7f4ec;
+  --yn-red: #b82225;
+  --yn-red-dark: #98181b;
+  --yn-yellow: #e0b434;
+  --yn-blue: #1d7286;
+  --yn-orange: #b53d0c;
+  --yn-green: #8dc42c;
+  --yn-green-dark: #598410;
+  --yn-border: 1px solid rgba(255, 255, 255, 0.82);
+  --yn-shadow: 0 10px 22px rgba(16, 22, 32, 0.16), inset 1px 1px 0 rgba(255, 255, 255, 0.85);
+  --yn-shadow-sm: 0 4px 10px rgba(16, 22, 32, 0.14), inset 1px 1px 0 rgba(255, 255, 255, 0.82);
+
+  --cr-paper: #dcdfe4;
+  --cr-white: #f7f4ec;
+  --cr-ink: #11141a;
+  --cr-navy: #141820;
+  --cr-yellow: #e0b434;
+  --cr-red: #b82225;
+  --cr-sky: #1d7286;
+  --cr-green: #8dc42c;
+  --cr-muted: #475569;
+  --cr-border: 1px solid rgba(255, 255, 255, 0.84);
+  --cr-shadow: 0 10px 22px rgba(16, 22, 32, 0.18), inset 1px 1px 0 rgba(255, 255, 255, 0.86);
+  --cr-shadow-sm: 0 4px 10px rgba(16, 22, 32, 0.14), inset 1px 1px 0 rgba(255, 255, 255, 0.82);
+
+  --rt-surface: #f7f4ec;
+  --rt-soft: #dcdfe4;
+}
+
+/* 2. LIENZO BASE DE APPS EMBEBIDAS EN IFRAME O STANDALONE */
+body {
+  font-family: var(--f-allo, 'Allo', system-ui, sans-serif);
+  color: #11141a;
+  background-color: #d6dae0 !important;
+  background-image: linear-gradient(180deg, #dde1e7 0%, #cfd4dc 100%) !important;
+}
+
+/* 3. MATERIAL A · CABECERAS Y PANELES ABS MOLDEADOS (TODAS LAS APPS + PWA) */
+.dm-header, .cm-header, .rt-header, .tm-header, .dv-header, .gl-header,
+.ea-header, .pf-header, .ps-header, .yn-header, .cr-header, .pk-header,
+.fj-hero, .pma-topbar, .pma-hero-banner {
+  border-radius: 20px !important;
+  background-color: #dcdfe4 !important;
+  background-image: linear-gradient(160deg, #e7eaef 0%, #d8dce2 58%, #cfd4dc 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow:
+    0 10px 22px rgba(16, 22, 32, 0.16),
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset -1.5px -1.5px 3px rgba(20, 26, 36, 0.10) !important;
+  color: #11141a !important;
+}
+
+.dm-card, .cm-card, .rt-card, .tm-card, .dv-card, .gl-card,
+.ea-panel, .pf-card, .ps-card, .yn-options-card, .yn-drop-card,
+.cr-card, .pk-card, .pk-room-card, .fj-vcard, .fj-state-card,
+.pma-tool-card, .pma-daily-card, .pma-modal {
+  border-radius: 18px !important;
+  background-color: #f7f4ec !important;
+  background-image: linear-gradient(180deg, #fcfaf4 0%, #f1ece0 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    0 8px 18px rgba(16, 22, 32, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #14120f !important;
+}
+
+/* Paneles de control / barras laterales en Material A (ABS Gris Hormigón) */
+.tm-sidebar, .pk-side-panel, .pk-seats-panel, .rt-presets-bar,
+.pf-presets-bar, .ps-presets-bar, .yn-toolbar, .fj-search-box,
+.pma-search-wrap, .pma-nav {
+  border-radius: 18px !important;
+  background-color: #cfd4dc !important;
+  background-image: linear-gradient(160deg, #dfe3e9 0%, #cbd0d9 58%, #bfc5ce 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    0 8px 18px rgba(16, 22, 32, 0.16),
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 4. MATERIAL C · VISORES TÉCNICOS, PLANOS 2D/3D Y LIENZOS */
+.rt-stage-card, .rt-box-3d, .pf-stage-card, .ps-stage-card,
+.ea-stage-col .ea-panel, .pk-stage-wrap, .pk-screen-box,
+.dm-sheet-card, .pma-tool-stage {
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.28),
+    0 8px 20px rgba(16, 22, 32, 0.18) !important;
+}
+.rt-box-3d, .pf-canvas-wrap, .ps-canvas-wrap, .pk-screen-box {
+  background-color: #132226 !important;
+  background-image:
+    radial-gradient(85% 65% at 50% 25%, rgba(45, 138, 126, 0.28) 0%, transparent 72%),
+    linear-gradient(rgba(134, 239, 172, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134, 239, 172, 0.06) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 24px 24px, 24px 24px !important;
+}
+
+/* 5. SELECTORES SEGMENTADOS CON LED VERDE (TABS EN TODAS LAS APPS) */
+.cm-tabs, .rt-tabs, .dv-mode-tabs, .ea-tabs, .ps-cat-tabs, .cr-tabs, .pk-nav-tabs, .pk-side-tabs {
+  padding: 4px !important;
+  border-radius: 16px !important;
+  background-color: #bcc2cc !important;
+  background-image: linear-gradient(180deg, #b0b7c2 0%, #c8cdd6 100%) !important;
+  box-shadow: inset 2px 3px 6px rgba(16, 22, 32, 0.28), 0 1px 0 rgba(255, 255, 255, 0.82) !important;
+  border: none !important;
+}
+.cm-tab, .rt-tab-btn, .dv-mode-btn, .ea-tab, .ps-cat-tab, .cr-tab, .pk-side-tab,
+.tm-cat-btn, .gl-cat-btn, .fj-chip {
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  font-family: var(--f-allo, 'Allo', sans-serif) !important;
+  font-weight: 800 !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 90ms ease !important;
+}
+.cm-tab.is-active, .rt-tab-btn.is-active, .dv-mode-btn.is-active, .ea-tab.is-active,
+.ps-cat-tab.is-active, .cr-tab.is-active, .pk-side-tab.is-active,
+.tm-cat-btn.is-active, .gl-cat-btn.is-active, .fj-chip.is-active,
+.pma-nav-item.is-active {
+  background-color: #176678 !important;
+  background-image: linear-gradient(180deg, #258ba1 0%, #176678 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(8, 42, 52, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+}
+.cm-tab.is-active::before, .rt-tab-btn.is-active::before, .ea-tab.is-active::before,
+.cr-tab.is-active::before, .dv-mode-btn.is-active::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 6px #86efac;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* 6. BOTONES EN RELIEVE MATE (CERO BORDES NEGROS CÓMIC, WCAG AA) */
+.dm-chip-btn, .cm-chip-btn, .rt-btn, .tm-chip-btn, .tm-btn-excel, .tm-btn-add, .tm-btn-wa,
+.dv-chip-btn, .dv-btn-main, .dv-btn-sec, .gl-chip-btn, .gl-copy-btn,
+.ea-btn, .ea-chip-btn, .pf-btn, .pf-chip-btn, .ps-btn, .ps-chip-btn,
+.yn-chip-btn, .yn-btn-yellow, .yn-btn-red, .yn-btn-green, .yn-btn-ghost, .btn-go, .btn-dl,
+.cr-btn-primary, .cr-btn-sec, .cr-btn-story, .cr-mini-btn, .pk-btn, .fj-btn,
+.pma-cta-btn, .pma-install-btn, .pma-back-btn, .pma-ext-btn, .pma-opt-btn {
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.16) !important;
+  font-family: var(--f-allo, 'Allo', sans-serif) !important;
+  font-weight: 900 !important;
+  box-shadow:
+    inset 1px 1.5px 1px rgba(255, 255, 255, 0.28),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.16),
+    0 3px 0 rgba(16, 22, 32, 0.34),
+    0 5px 10px rgba(16, 22, 32, 0.18) !important;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease !important;
+}
+.cr-btn-primary, .dv-btn-main, .ea-btn-primary, .pf-btn-green, .ps-btn-green,
+.yn-btn-green, .btn-go, .tm-btn-excel, .pma-cta-btn {
+  background-color: #8dc42c !important;
+  background-image: linear-gradient(170deg, #9dd33b 0%, #8dc42c 52%, #7ab01e 100%) !important;
+  color: #111f02 !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.32), 0 3.5px 0 #598410, 0 6px 12px rgba(16,22,32,0.22) !important;
+}
+.cr-btn-sec, .dv-btn-sec, .ea-btn-ghost, .yn-btn-ghost, .pma-back-btn, .pma-opt-btn {
+  background-color: #dadde4 !important;
+  background-image: linear-gradient(170deg, #e8ebf0 0%, #dadde4 52%, #c9ced7 100%) !important;
+  color: #11141a !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.5), 0 3px 0 #969eaa, 0 5px 10px rgba(16,22,32,0.16) !important;
+}
+.cr-btn-story, .ea-btn-yellow, .yn-btn-yellow, .pma-install-btn {
+  background-color: #e0b434 !important;
+  background-image: linear-gradient(170deg, #ecc44c 0%, #e0b434 52%, #cca022 100%) !important;
+  color: #191102 !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.35), 0 3px 0 #96720f, 0 5px 10px rgba(16,22,32,0.18) !important;
+}
+.ea-btn-blue, .ps-btn-blue, .tm-btn-add, .pf-btn-pri, .ps-btn-pri {
+  background-color: #1d7286 !important;
+  background-image: linear-gradient(170deg, #268499 0%, #1d7286 52%, #156072 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.25), 0 3px 0 #0c414e, 0 5px 10px rgba(16,22,32,0.20) !important;
+}
+.ea-btn-red, .pf-btn-red, .ps-btn-red, .yn-btn-red, .cr-btn-danger-sm {
+  background-color: #b82225 !important;
+  background-image: linear-gradient(170deg, #cc3336 0%, #b82225 52%, #a1191c 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.22), 0 3px 0 #700e10, 0 5px 10px rgba(16,22,32,0.20) !important;
+}
+
+/* 7. INPUTS HUNDIDOS Y PLACAS TROQUELADAS */
+input[type="text"], input[type="number"], input[type="email"], input[type="password"],
+input[type="search"], input[type="url"], select, textarea {
+  border-radius: 10px !important;
+  border: 1px solid rgba(17, 20, 26, 0.20) !important;
+  box-shadow: inset 1.5px 2px 5px rgba(16, 22, 32, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  font-family: var(--f-mono, ui-monospace, monospace);
+}
+
+/* 8. PRIORIDAD DE USUARIO: PREVISUALIZACIÓN CLARA Y CRISTALINA DEL AVATAR (CARNET + PALCO) */
+.cr-stage-card {
+  background-color: #cfd4dc !important;
+  background-image: linear-gradient(160deg, #dfe3e9 0%, #cbd0d9 58%, #b9c0cb 100%) !important;
+}
+.cr-viewport-wrap {
+  /* Escenario de estudio luminoso limpio: el avatar 3D Chavalit@ destaca 100% claro */
+  border: 2px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 18px !important;
+  background-color: #f3f7f8 !important;
+  background-image:
+    radial-gradient(75% 70% at 50% 34%, #ffffff 0%, #e7f0f2 62%, #d5e2e6 100%),
+    linear-gradient(rgba(22, 87, 71, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 87, 71, 0.06) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 24px 24px, 24px 24px !important;
+  box-shadow:
+    inset 0 4px 14px rgba(16, 28, 36, 0.16),
+    0 2px 0 rgba(255, 255, 255, 0.88) !important;
+}
+.cr-viewport-hint {
+  background: rgba(20, 24, 32, 0.78) !important;
+  font-family: var(--f-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.04em;
+}
+.cr-avatar-ring {
+  width: 82px !important;
+  height: 82px !important;
+  flex: 0 0 82px !important;
+  padding: 3px;
+  border: none !important;
+  background: conic-gradient(from 30deg, #b8c0cc, #ffffff, #7e8999, #eef2f6, #b8c0cc) !important;
+  box-shadow: 0 5px 14px rgba(16, 22, 32, 0.26) !important;
+}
+.cr-avatar-ring img {
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  filter: none !important;
+}
+.cr-photo-slot {
+  background: #edf1f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 1.5px 2px 6px rgba(16, 22, 32, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  padding: 16px !important;
+}
+.cr-preview-circle-wrap,
+.cr-preview-square-wrap {
+  width: 136px !important;
+  height: 136px !important;
+  padding: 4px;
+  border: none !important;
+  background: conic-gradient(from 30deg, #b8c0cc, #ffffff, #7e8999, #eef2f6, #b8c0cc) !important;
+  box-shadow: 0 6px 16px rgba(16, 22, 32, 0.24) !important;
+}
+.cr-preview-circle-wrap img { border-radius: 50%; background: #ffffff; object-position: center 20% !important; }
+.cr-preview-square-wrap img { border-radius: 11px; background: #ffffff; object-position: center 20% !important; }
+.cr-carnet-frame {
+  border: 2px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(16, 22, 32, 0.22) !important;
+}
+.cr-header-user-btn,
+.pk-user-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #e6eaf0 100%) !important;
+  color: #11141a !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 12px rgba(16, 22, 32, 0.18) !important;
+  border-radius: 999px !important;
+}
+.cr-header-user-btn img,
+.pk-user-pill img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 1px 4px rgba(16, 22, 32, 0.30) !important;
+}
+
+/* 9. MÓVIL NATIVO EN TODAS LAS APPS (TOUCH >= 44px, CERO DESBORDES) */
+@media (max-width: 767px) {
+  .dm-chip-btn, .cm-chip-btn, .rt-btn, .tm-chip-btn, .dv-btn-main, .cr-btn-primary, .cr-btn-sec, .pma-cta-btn {
+    min-height: 44px !important;
+  }
+  .cr-preview-circle-wrap, .cr-preview-square-wrap {
+    width: 120px !important;
+    height: 120px !important;
+  }
+}
+
+/* 10. PULIDO DE CONTRASTE WCAG AA VERIFICADO (PWA + TÉRMICA 3D) */
+.pma-topbar small,
+.pma-topbar .pma-sub,
+.pma-topbar .pma-status,
+.pma-topbar p,
+.pma-hero-banner p,
+.pma-hero-banner .pma-hero-sub {
+  color: #242b36 !important;
+  opacity: 1 !important;
+}
+.pma-hero-banner h1,
+.pma-hero-banner h2,
+.pma-topbar strong,
+.pma-topbar h1 {
+  color: #11141a !important;
+}
+.rt-btn-primary,
+.rt-btn.rt-btn-primary,
+.rt-header-actions .rt-btn:first-child {
+  background-color: #1d7286 !important;
+  background-image: linear-gradient(170deg, #268499 0%, #1d7286 52%, #156072 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,0.25), 0 3px 0 #0c414e, 0 5px 10px rgba(16,22,32,0.20) !important;
+}
+.rt-header-actions .rt-btn:first-child svg { stroke: #ffffff !important; }
+
+.pma-topbar div, .pma-topbar span { color: #1e2532 !important; }
+.pma-topbar .pma-install-btn, .pma-topbar .pma-install-btn * { color: #191102 !important; }
