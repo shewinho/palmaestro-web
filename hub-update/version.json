@@ -1,5 +1,5 @@
 {
-  "version": "1.0.5",
-  "notes": "1) Arregla RustCord y Arke (siempre versión Windows x64, nunca ARM64).\n2) Arregla YouTFast instalando automáticamente yt-dlp + Deno y agregándolos al PATH.\n3) Instalador Standalone silencioso oficial para Brave.",
+  "version": "1.0.6",
+  "notes": "Arregla el botón 'Solo yt-dlp + Deno' en Actualizador para que descargue e instale yt-dlp y Deno directo desde GitHub sin depender de Python ni Winget.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
