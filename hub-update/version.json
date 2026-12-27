@@ -1,5 +1,5 @@
 {
-  "version": "1.0.4",
-  "notes": "Arregla RustCord y Arke (bloquea instaladores ARM64 para descargar siempre la versión Windows x64 correcta) + instalador Standalone de Brave.",
+  "version": "1.0.5",
+  "notes": "1) Arregla RustCord y Arke (siempre versión Windows x64, nunca ARM64).\n2) Arregla YouTFast instalando automáticamente yt-dlp + Deno y agregándolos al PATH.\n3) Instalador Standalone silencioso oficial para Brave.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
