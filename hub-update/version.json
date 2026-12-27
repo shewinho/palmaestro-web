@@ -1,5 +1,5 @@
 {
-  "version": "1.0.9",
-  "notes": "Nuevo botón 'Diagnosticar y arreglar Wi-Fi' en Velocidad: revisa hardware/driver/eventos reales de desconexión, guarda Diagnostico_WiFi.txt en el Escritorio, desactiva el ahorro de energía del Wi-Fi y repara DNS/Winsock sin borrar contraseñas.",
+  "version": "1.0.10",
+  "notes": "Corrige el cierre rápido del script de Diagnóstico Wi-Fi (encoding UTF-8 BOM para PowerShell 5.1 + pausa al finalizar para leer el veredicto).",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
