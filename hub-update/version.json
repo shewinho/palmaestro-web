@@ -1,5 +1,5 @@
 {
-  "version": "1.0.3",
-  "notes": "Corrige el error 0x80040c01 al instalar Brave usando el instalador Standalone oficial silencioso desde GitHub.",
+  "version": "1.0.4",
+  "notes": "Arregla RustCord y Arke (bloquea instaladores ARM64 para descargar siempre la versión Windows x64 correcta) + instalador Standalone de Brave.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
