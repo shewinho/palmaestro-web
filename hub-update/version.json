@@ -1,5 +1,5 @@
 {
-  "version": "1.0.7",
-  "notes": "Nuevo botón 'Reducir procesos (Admin)' en Velocidad: agrupa svchost (baja ~60-100 procesos), desactiva telemetría, Edge en segundo plano y servicios basura de HP/Adobe/McAfee/BlueStacks sin afectar Wi-Fi, audio ni Office.",
+  "version": "1.0.8",
+  "notes": "Registra Smooth automáticamente en el arranque de Windows (HKCU\\Run) y lo inicia si está detenido.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
