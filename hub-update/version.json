@@ -1,5 +1,5 @@
 {
-  "version": "1.0.8",
-  "notes": "Registra Smooth automáticamente en el arranque de Windows (HKCU\\Run) y lo inicia si está detenido.",
+  "version": "1.0.9",
+  "notes": "Nuevo botón 'Diagnosticar y arreglar Wi-Fi' en Velocidad: revisa hardware/driver/eventos reales de desconexión, guarda Diagnostico_WiFi.txt en el Escritorio, desactiva el ahorro de energía del Wi-Fi y repara DNS/Winsock sin borrar contraseñas.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
