@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
-  "notes": "Arregla el botón 'Solo yt-dlp + Deno' en Actualizador para que descargue e instale yt-dlp y Deno directo desde GitHub sin depender de Python ni Winget.",
+  "version": "1.0.7",
+  "notes": "Nuevo botón 'Reducir procesos (Admin)' en Velocidad: agrupa svchost (baja ~60-100 procesos), desactiva telemetría, Edge en segundo plano y servicios basura de HP/Adobe/McAfee/BlueStacks sin afectar Wi-Fi, audio ni Office.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
