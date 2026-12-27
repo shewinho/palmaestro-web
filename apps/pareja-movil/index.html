@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#121B1F" />
+  <title>Chavalito En Vivo · Pareja y Tareas</title>
+  <style>
+    :root { --bg:#0d1417; --card:#152126; --lime:#8DC42C; --txt:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at top, #183630 0%, var(--bg) 60%); color:var(--txt); display:flex; align-items:center; justify-content:center; padding:18px; }
+    .card { width:100%; max-width:400px; background:var(--card); border:1px solid rgba(141,196,44,.35); border-radius:22px; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; }
+    .tab { flex:1; background:#0f191d; color:var(--muted); border:1px solid #263941; border-radius:12px; padding:8px; font-weight:700; font-size:13px; cursor:pointer; }
+    .tab.active { background:var(--lime); color:#111f02; border-color:var(--lime); }
+    .pane { display:none; }
+    .pane.active { display:block; }
+    .top { display:flex; align-items:center; gap:14px; }
+    .av-wrap { position:relative; width:70px; height:70px; flex-shrink:0; }
+    .av { width:70px; height:70px; border-radius:50%; object-fit:cover; border:2.5px solid var(--lime); background:#1f2f36; }
+    .dot { position:absolute; right:2px; bottom:2px; width:15px; height:15px; border-radius:50%; background:#4CC38A; border:2.5px solid var(--card); }
+    .name { font-size:18px; font-weight:800; }
+    .act { font-size:14px; font-weight:600; color:#D8FF96; margin-top:3px; }
+    .ago { font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .bubble { margin:14px 0 12px; background:rgba(255,255,255,.07); border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.4; min-height:44px; }
+    .row { display:flex; gap:8px; }
+    input[type=text], input:not([type]) { flex:1; background:#0f191d; color:#fff; border:1px solid #2b3f47; border-radius:12px; padding:10px 12px; font-size:14px; outline:none; }
+    button.go { background:var(--lime); color:#111f02; font-weight:800; border:none; border-radius:12px; padding:10px 15px; font-size:14px; cursor:pointer; }
+    .prog-txt { font-size:12px; color:#D8FF96; font-weight:700; margin-bottom:6px; }
+    .prog-bar { width:100%; height:9px; background:#0f191d; border-radius:6px; overflow:hidden; margin-bottom:12px; }
+    .prog-fill { height:100%; width:0%; background:var(--lime); transition:width .25s ease; }
+    .t-list { margin-top:12px; display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto; }
+    .t-item { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.05); padding:10px 12px; border-radius:12px; font-size:13.5px; }
+    .t-item.done span { text-decoration:line-through; color:var(--muted); }
+    .t-item input[type=checkbox] { width:18px; height:18px; accent-color:var(--lime); }
+    .t-del { margin-left:auto; background:transparent; border:none; color:#94a3b8; font-size:16px; cursor:pointer; }
+    .cfg-btn { background:transparent; border:none; color:var(--muted); font-size:12px; padding:10px 0 0; width:100%; text-align:center; cursor:pointer; }
+    .cfg { margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,.08); display:none; flex-direction:column; gap:8px; }
+    .cfg.open { display:flex; }
+    label { font-size:11.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tabs">
+      <button id="tabCouple" class="tab active" onclick="showTab('couple')">💛 Pareja</button>
+      <button id="tabTasks" class="tab" onclick="showTab('tasks')">✅ Mis Tareas</button>
+    </div>
+
+    <div id="paneCouple" class="pane active">
+      <div class="top">
+        <div class="av-wrap">
+          <img id="av" class="av" alt="Chavalito" />
+          <div id="dot" class="dot"></div>
+        </div>
+        <div>
+          <div id="name" class="name">@shewito</div>
+          <div id="act" class="act">Conectando...</div>
+          <div id="ago" class="ago">Cargando estado en vivo</div>
+        </div>
+      </div>
+      <div id="msg" class="bubble">💌 Aún sin mensajitos hoy</div>
+      <div class="row">
+        <input id="inp" placeholder="Mándale un mensajito..." />
+        <button class="go" onclick="sendMsg()">Enviar</button>
+      </div>
+    </div>
+
+    <div id="paneTasks" class="pane">
+      <div id="progTxt" class="prog-txt">0 de 0 completadas (0%)</div>
+      <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+      <div class="row">
+        <input id="tInp" placeholder="Nueva tarea o trabajo..." />
+        <button class="go" onclick="addTask()">+</button>
+      </div>
+      <div id="tList" class="t-list"></div>
+    </div>
+
+    <button class="cfg-btn" onclick="document.getElementById('cfg').classList.toggle('open')">⚙ Configurar sala y usuarios</button>
+    <div id="cfg" class="cfg">
+      <label>Tu @usuario</label><input id="cMe" />
+      <label>@usuario de tu pareja</label><input id="cPartner" />
+      <label>Código secreto de sala (igual en PC y celular)</label><input id="cRoom" />
+      <button class="go" onclick="saveCfg()">Guardar</button>
+    </div>
+  </div>
+<script>
+const store = k => localStorage.getItem(k);
+let me = store('pm_me') || 'novia';
+let partner = store('pm_partner') || 'shewito';
+let room = store('pm_room') || 'pareja-palmaestro';
+let sbUrl = '', sbKey = '', tasks = [];
+document.getElementById('cMe').value = me;
+document.getElementById('cPartner').value = partner;
+document.getElementById('cRoom').value = room;
+
+function showTab(t) {
+  document.getElementById('tabCouple').classList.toggle('active', t==='couple');
+  document.getElementById('tabTasks').classList.toggle('active', t==='tasks');
+  document.getElementById('paneCouple').classList.toggle('active', t==='couple');
+  document.getElementById('paneTasks').classList.toggle('active', t==='tasks');
+  if (t==='tasks') loadTasks();
+}
+
+async function init() {
+  const cfg = await fetch('https://shewinho.github.io/palmaestro-web/config/palmaestro-config.json').then(r=>r.json());
+  sbUrl = cfg.supabaseUrl.replace(/\/$/,'');
+  sbKey = cfg.supabaseAnonKey;
+  await loadAvatar();
+  await poll();
+  await loadTasks();
+  setInterval(() => { poll(); loadTasks(); }, 15000);
+}
+function sbHeaders(extra) {
+  const h = { apikey: sbKey, ...(extra || {}) };
+  if (sbKey && !sbKey.startsWith('sb_publishable_')) h.Authorization = 'Bearer ' + sbKey;
+  return h;
+}
+async function loadAvatar() {
+  const r = await fetch(`${sbUrl}/rest/v1/profiles?username=ilike.${encodeURIComponent(partner)}&select=nickname,avatar_photo&limit=1`,
+    { headers: sbHeaders() });
+  const arr = await r.json();
+  if (arr[0]) {
+    document.getElementById('name').textContent = arr[0].nickname || ('@'+partner);
+    if (arr[0].avatar_photo) document.getElementById('av').src = arr[0].avatar_photo;
+  }
+}
+async function poll() {
+  try {
+    const r = await fetch(`${sbUrl}/rest/v1/chavalito_couple?room_code=eq.${encodeURIComponent(room)}&username=eq.${encodeURIComponent(partner.toLowerCase())}&limit=1`,
+      { headers: sbHeaders() });
+    if (!r.ok) { document.getElementById('ago').textContent = 'Activa la tabla en Supabase (supabase_pareja.sql)'; return; }
+    const arr = await r.json();
+    if (arr[0]) {
+      const d = arr[0];
+      document.getElementById('act').textContent = `${d.activity_emoji || '✨'} ${d.activity || 'Disponible'}`;
+      const mins = Math.floor((Date.now() - new Date(d.updated_at).getTime()) / 60000);
+      document.getElementById('ago').textContent = mins < 2 ? 'En línea ahora' : (mins < 60 ? `Hace ${mins} min` : `Hace ${Math.floor(mins/60)} h`);
+      document.getElementById('dot').style.background = mins < 10 ? '#4CC38A' : '#94A3B8';
+      if (d.last_message) document.getElementById('msg').textContent = '💌 ' + d.last_message;
+    }
+  } catch(e) {}
+}
+async function sendMsg() {
+  const inp = document.getElementById('inp');
+  const txt = inp.value.trim();
+  if (!txt || !sbUrl) return;
+  inp.value = '';
+  document.getElementById('msg').textContent = 'Tú enviaste: ' + txt;
+  await fetch(`${sbUrl}/rest/v1/chavalito_couple?on_conflict=room_code,username`, {
+    method: 'POST',
+    headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+    body: JSON.stringify({ room_code: room, username: me.toLowerCase(), display_name: me, activity: 'Desde el celular', activity_emoji: '📱', last_message: txt, message_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+  });
+}
+async function loadTasks() {
+  if (!sbUrl) return;
+  try {
+    const r = await fetch(`${sbUrl}/rest/v1/chavalito_tasks?room_code=eq.${encodeURIComponent(room)}&order=created_at.desc&limit=50`,
+      { headers: sbHeaders() });
+    if (!r.ok) return;
+    tasks = await r.json();
+    renderTasks();
+  } catch(e) {}
+}
+function renderTasks() {
+  const total = tasks.length, done = tasks.filter(x=>x.done).length;
+  const pct = total ? Math.round(done*100/total) : 0;
+  document.getElementById('progTxt').textContent = `${done} de ${total} completadas (${pct}%)`;
+  document.getElementById('progFill').style.width = pct + '%';
+  const el = document.getElementById('tList');
+  el.innerHTML = '';
+  if (!total) { el.innerHTML = '<div style="color:#94a3b8;font-size:13px">Sin tareas pendientes aún.</div>'; return; }
+  tasks.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 't-item' + (t.done ? ' done' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!t.done;
+    cb.onchange = () => toggleTask(t);
+    const sp = document.createElement('span'); sp.textContent = t.title;
+    const del = document.createElement('button'); del.className = 't-del'; del.textContent = '×';
+    del.onclick = () => deleteTask(t.id);
+    div.append(cb, sp, del);
+    el.appendChild(div);
+  });
+}
+async function addTask() {
+  const inp = document.getElementById('tInp');
+  const title = inp.value.trim();
+  if (!title || !sbUrl) return;
+  inp.value = '';
+  const item = { id: crypto.randomUUID ? crypto.randomUUID().replace(/-/g,'') : String(Date.now()), room_code: room, username: me.toLowerCase(), title, done: false };
+  tasks.unshift(item); renderTasks();
+  await fetch(`${sbUrl}/rest/v1/chavalito_tasks?on_conflict=id`, {
+    method: 'POST',
+    headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+    body: JSON.stringify(item)
+  });
+}
+async function toggleTask(t) {
+  t.done = !t.done; renderTasks();
+  await fetch(`${sbUrl}/rest/v1/chavalito_tasks?on_conflict=id`, {
+    method: 'POST',
+    headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+    body: JSON.stringify({ id: t.id, room_code: room, username: me.toLowerCase(), title: t.title, done: t.done })
+  });
+}
+async function deleteTask(id) {
+  tasks = tasks.filter(x=>x.id!==id); renderTasks();
+  await fetch(`${sbUrl}/rest/v1/chavalito_tasks?id=eq.${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: sbHeaders()
+  });
+}
+function saveCfg() {
+  me = document.getElementById('cMe').value.trim().replace(/^@/,'');
+  partner = document.getElementById('cPartner').value.trim().replace(/^@/,'');
+  room = document.getElementById('cRoom').value.trim();
+  localStorage.setItem('pm_me', me);
+  localStorage.setItem('pm_partner', partner);
+  localStorage.setItem('pm_room', room);
+  document.getElementById('cfg').classList.remove('open');
+  loadAvatar(); poll(); loadTasks();
+}
+init();
+</script>
+</body>
+</html>
