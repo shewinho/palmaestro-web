@@ -1,5 +1,5 @@
 {
-  "version": "1.0.10",
-  "notes": "Corrige el cierre rápido del script de Diagnóstico Wi-Fi (encoding UTF-8 BOM para PowerShell 5.1 + pausa al finalizar para leer el veredicto).",
+  "version": "1.1.0",
+  "notes": "Nuevo Compa Maestro estilo Mesón Gráfico (burbuja WhatsApp con estado conectado real, diálogo iMessage animado y ventanita Windows 95) + IA gratuita ya conectada sin configurar nada (dudas del PC, abrir webs/apps, buscar videos, ordenar Escritorio/Descargas con Deshacer y modo Ver Pantalla) + 11 poses 3D.",
   "download_url": "https://shewinho.github.io/palmaestro-web/hub-update/HubMaestro_Update.zip"
 }
